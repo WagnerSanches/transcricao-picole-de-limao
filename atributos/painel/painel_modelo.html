@@ -1,285 +1,441 @@
-<title>Raio-X Picolé de Limão</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quem azedou o picolé? · Raio-X do Picolé de Limão</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Layout: coluna editorial de 1120px; barra de filtros fixa no topo; cada seção = uma pergunta sobre as histórias, com gráficos que filtram tudo ao clicar. */
+/* Estrutura: abertura → história guiada (scrollytelling, gráfico fixo + passos) → "agora é com você" → explorador com filtros → método.
+   Papéis de cor: ROSA = o que está em foco (destaque da cena, seleção); AMARELO→GRAFITE = escala de resultado (venceu → perdeu);
+   tons de cinza = gênero; grafite = contagem neutra. */
 :root {
   --bg: #fdf8ec; --surface: #ffffff; --ink: #121012; --ink2: #4a4247; --muted: #7a6f75;
   --line: #efe4cf; --axis: #d8c9b0; --accent: #c4005d; --lime: #fdd600; --lime-soft: #fff3b0;
   --pink: #ff1981; --yellow: #fdd600; --black: #121012;
-  --bar: #e4006f; --bar-off: #f4d3e2;
-  --s1: #2a2428; --on-s1: #ffffff; --s2: #e4006f; --on-s2: #ffffff; --s3: #fdd600; --on-s3: #121012;
-  --pos: #fdd600; --on-pos: #121012; --pos2: #ffeb8a; --on-pos2: #121012; --neu: #e6e0dc; --on-neu: #121012; --cinza: #8f868b; --on-cinza: #121012; --neg: #e4006f; --on-neg: #ffffff; --neg2: #85003f; --on-neg2: #ffffff;
+  --foco: #e4006f; --on-foco: #ffffff; --foco2: #ff8cc0; --foco-soft: #fde0ee;
+  --bar: #3a3237; --bar-off: #e9dfe3;
+  --uni: #3a3237; --uni-off: #e7dccf; --agua: #eef3f6;
+  --gf: #4a4247; --on-gf: #ffffff; --gm: #c9bcc2; --on-gm: #121012; --gg: #d8c9b0; --on-gg: #121012;
+  --pos: #fdd600; --on-pos: #121012; --pos2: #ffeb8a; --on-pos2: #121012; --neu: #e6e0dc; --on-neu: #121012;
+  --cinza: #a39aa0; --on-cinza: #121012; --neg: #4a4247; --on-neg: #ffffff; --neg2: #121012; --on-neg2: #ffffff;
   --seq0: #fff0f6; --seq1: #9c004f; --on-hi: #ffffff;
   --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --shadow: 0 1px 2px rgba(18,16,18,.08), 0 8px 24px rgba(18,16,18,.08);
+  --shadow: 0 1px 2px rgba(18,16,18,.08), 0 8px 24px rgba(18,16,18,.10);
+  --nav: 46px;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #141013; --surface: #1d171b; --ink: #f6eef2; --ink2: #cfc3c9; --muted: #998c93;
   --line: #33282f; --axis: #4b3e47; --accent: #ff5ca8; --lime: #fdd600; --lime-soft: #3a300a;
-  --pink: #ff1981; --yellow: #fdd600; --black: #121012;
-  --bar: #ff3d95; --bar-off: #45303c;
-  --s1: #ebe3e7; --on-s1: #121012; --s2: #ff3d95; --on-s2: #121012; --s3: #fdd600; --on-s3: #121012;
-  --pos: #fdd600; --on-pos: #121012; --pos2: #b89c00; --on-pos2: #121012; --neu: #3a3337; --on-neu: #ffffff; --cinza: #8a8186; --on-cinza: #121012; --neg: #ff3d95; --on-neg: #121012; --neg2: #a3005a; --on-neg2: #ffffff;
+  --foco: #ff3d95; --on-foco: #121012; --foco2: #a3005a; --foco-soft: #3d1a2b;
+  --bar: #d9ced3; --bar-off: #3a3036; --uni: #d9ced3; --uni-off: #362c32; --agua: #18202a;
+  --gf: #d9ced3; --on-gf: #121012; --gm: #6f6469; --on-gm: #ffffff; --gg: #8a7a5f; --on-gg: #ffffff;
+  --pos: #fdd600; --on-pos: #121012; --pos2: #b89c00; --on-pos2: #121012; --neu: #3a3337; --on-neu: #ffffff;
+  --cinza: #6f6469; --on-cinza: #ffffff; --neg: #d9ced3; --on-neg: #121012; --neg2: #ffffff; --on-neg2: #121012;
   --seq0: #2a1d24; --seq1: #ff5ca8; --on-hi: #121012;
-  --shadow: 0 1px 2px rgba(0,0,0,.3); color-scheme: dark; } }
-:root[data-theme="dark"] {
-  --bg: #141013; --surface: #1d171b; --ink: #f6eef2; --ink2: #cfc3c9; --muted: #998c93;
-  --line: #33282f; --axis: #4b3e47; --accent: #ff5ca8; --lime: #fdd600; --lime-soft: #3a300a;
-  --pink: #ff1981; --yellow: #fdd600; --black: #121012;
-  --bar: #ff3d95; --bar-off: #45303c;
-  --s1: #ebe3e7; --on-s1: #121012; --s2: #ff3d95; --on-s2: #121012; --s3: #fdd600; --on-s3: #121012;
-  --pos: #fdd600; --on-pos: #121012; --pos2: #b89c00; --on-pos2: #121012; --neu: #3a3337; --on-neu: #ffffff; --cinza: #8a8186; --on-cinza: #121012; --neg: #ff3d95; --on-neg: #121012; --neg2: #a3005a; --on-neg2: #ffffff;
-  --seq0: #2a1d24; --seq1: #ff5ca8; --on-hi: #121012;
-  --shadow: 0 1px 2px rgba(0,0,0,.3); color-scheme: dark; }
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35); color-scheme: dark; } }
 
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
-.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+html { scroll-padding-top: calc(var(--nav) + 8px); }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3, h4 { font-family: var(--display); text-wrap: balance; margin: 0; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 .kicker { font-size: 12px; text-transform: uppercase; letter-spacing: .09em; font-weight: 600; color: var(--accent); }
 .num { font-variant-numeric: tabular-nums; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Navegação fixa */
+.topo-nav { position: sticky; top: 0; z-index: 30; height: var(--nav); background: color-mix(in oklab, var(--surface) 94%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.topo-nav .wrap { height: 100%; display: flex; align-items: center; gap: 18px; }
+.topo-nav .marca { font-family: var(--display); font-weight: 800; font-size: 15px; white-space: nowrap; margin-right: auto; }
+.topo-nav .marca i { font-style: normal; background: var(--yellow); color: var(--black); padding: 0 .25em; border-radius: .2em; }
+.topo-nav a { color: var(--ink2); text-decoration: none; font-size: 14px; font-weight: 600; padding: 4px 2px; border-bottom: 2px solid transparent; white-space: nowrap; }
+.topo-nav a.on { color: var(--ink); border-color: var(--foco); }
 
 /* Abertura */
 .banda { background-color: var(--pink); background-image: radial-gradient(rgba(255,255,255,.55) 2.5px, transparent 3px); background-size: 26px 26px; border-bottom: 3px solid var(--black); }
-header.hero { padding-block: 56px 36px; color: var(--black); }
+header.hero { padding-block: 64px 56px; color: var(--black); }
 .hero .kicker { color: var(--black); background: var(--yellow); border: 2px solid var(--black); border-radius: 999px; padding: 3px 12px; display: inline-block; }
-.hero h1 { font-size: clamp(38px, 7vw, 76px); line-height: .98; font-weight: 800; letter-spacing: -.02em; margin-top: 14px; color: var(--black); }
-.hero h1 mark { background: var(--yellow); color: var(--black); padding: 0 .12em; border-radius: .18em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.hero p.recorte { margin: 14px 0 0; font-size: 18px; font-weight: 500; color: var(--black); max-width: 62ch; }
-.hero p.lede { max-width: 62ch; color: var(--black); font-size: 17px; margin: 18px 0 0; background: #fff; border: 2px solid var(--black); border-radius: 18px 18px 18px 4px; padding: 12px 16px; box-shadow: 4px 4px 0 var(--black); }
-.tiles { display: grid; grid-template-columns: 1.3fr repeat(4, 1fr); gap: 12px; margin-top: 32px; }
-.tile { background: var(--yellow); color: var(--black); border: 2px solid var(--black); border-radius: 16px; box-shadow: 4px 4px 0 var(--black); padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.tile .v { font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1.05; }
-.tile.big { background: var(--black); color: var(--yellow); }
-.tile.big .v { font-size: 56px; }
-.tile.big .l { color: #fff; opacity: .9; }
-.tile .l { font-size: 13px; color: var(--black); line-height: 1.35; }
+.hero h1 { font-size: clamp(42px, 8vw, 92px); line-height: .95; font-weight: 800; letter-spacing: -.025em; margin-top: 16px; color: var(--black); }
+.hero h1 mark { background: var(--yellow); color: var(--black); padding: 0 .12em; border-radius: .18em; }
+.hero p.recorte { margin: 18px 0 0; font-size: 18px; font-weight: 500; line-height: 1.5; color: #fff; background: var(--black); border-radius: 12px; padding: 12px 16px; max-width: 58ch; }
+.hero p.recorte b { color: var(--yellow); font-weight: 700; }
+.citacao { margin: 30px 0 0; max-width: 60ch; background: #fff; color: var(--black); border: 2px solid var(--black); border-radius: 18px 18px 18px 4px; padding: 16px 20px; box-shadow: 4px 4px 0 var(--black); }
+.citacao .quem { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; color: #85003f; }
+.citacao p { margin: 6px 0 0; font-size: 18px; }
+.citacao button { margin-top: 10px; border: 0; background: none; padding: 0; color: #85003f; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.desca { margin-top: 30px; font-weight: 600; color: var(--black); font-size: 15px; display: inline-flex; gap: 8px; align-items: center; }
+.desca span { display: inline-block; animation: pulo 1.6s ease-in-out infinite; }
+@keyframes pulo { 50% { transform: translateY(5px); } }
 
-/* Barra de filtros */
-.filtros { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in oklab, var(--surface) 92%, transparent); backdrop-filter: blur(8px); border-block: 1px solid var(--line); }
+/* História guiada */
+.historia { position: relative; }
+.scrolly { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 40px; align-items: start; }
+.passos { padding-block: 0 50vh; position: relative; z-index: 2; }
+/* cada passo ocupa uma tela inteira; a cena só troca quando a caixa de texto chega à metade da tela (ver passoAtivo) */
+.passo-h { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; }
+.caixa { background: var(--surface); border: 2px solid var(--ink); border-radius: 18px 18px 18px 4px; box-shadow: 4px 4px 0 var(--ink); padding: 18px 20px; opacity: .35; transition: opacity .35s; }
+.passo-h.ativo .caixa { opacity: 1; }
+.caixa .ato { font-size: 12px; text-transform: uppercase; letter-spacing: .09em; font-weight: 700; color: var(--accent); }
+.caixa h2 { font-size: clamp(24px, 3vw, 31px); line-height: 1.08; font-weight: 800; letter-spacing: -.01em; margin: 6px 0 10px; }
+.caixa p { margin: 0 0 10px; color: var(--ink2); font-size: 16px; }
+.caixa p:last-child { margin-bottom: 0; }
+.caixa strong { color: var(--ink); }
+.caixa em.f { font-style: normal; background: var(--foco); color: var(--on-foco); padding: 0 .25em; border-radius: .2em; font-weight: 600; }
+.caixa em.a { font-style: normal; background: var(--yellow); color: var(--black); padding: 0 .25em; border-radius: .2em; font-weight: 600; }
+.ex { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; border: 1px solid var(--axis); background: var(--bg); border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.ex:hover { border-color: var(--foco); }
+.ex b { color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+details.como { margin-top: 10px; font-size: 14px; color: var(--ink2); border-top: 1px dashed var(--axis); padding-top: 8px; }
+details.como summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+details.como p { font-size: 14px; margin: 6px 0 0; }
+
+.palco { position: sticky; top: calc(var(--nav) + 3vh); height: calc(94vh - var(--nav)); min-height: 420px; }
+.palco svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.palco .tit-cena { position: absolute; left: 0; top: 0; font-size: 13px; color: var(--muted); font-weight: 600; }
+.u { transition: transform .9s cubic-bezier(.3,.7,.2,1), fill .5s, opacity .5s; cursor: pointer; }
+.sem-trans .u, .sem-trans .sk-col, .sem-trans .sk-lk { transition: none !important; }
+.u.hl, .uu.hl { stroke: var(--foco); stroke-width: 2.5px; vector-effect: non-scaling-stroke; }
+svg.sem-u .u { pointer-events: none; }
+.anot { transition: opacity .4s; }
+.anot text, .sk text, .ice text { font-family: var(--body); fill: var(--ink2); }
+.anot, .sk, .ice { font-size: 12px; }
+.anot .forte, .sk .forte, .ice .forte { fill: var(--ink); font-weight: 600; }
+.anot .grande { font-family: var(--display); font-weight: 800; font-size: 18px; fill: var(--ink); }
+.halo { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.sk-col, .sk-lk { transition: opacity .6s; opacity: 0; pointer-events: none; animation: surgir .5s ease both; }
+.sk-col.vis, .sk-lk.vis { opacity: 1; pointer-events: auto; }
+.sk-lk path { fill: var(--ink); fill-opacity: .1; cursor: pointer; transition: fill-opacity .2s; }
+.sk-lk path:hover { fill-opacity: .22; }
+.sk-hl path { fill: var(--foco); fill-opacity: .78; pointer-events: none; animation: surgir .6s ease both; }
+.sk-col rect, .sk-col text[data-sk] { cursor: pointer; }
+.sk text { user-select: none; -webkit-user-select: none; }
+.sk-col text[data-sk]:hover { fill: var(--accent); }
+.sk-sel { stroke: var(--foco) !important; stroke-width: 2.5px !important; }
+.sk-dica { font-size: 13px !important; color: var(--muted) !important; margin: 10px 0 0 !important; }
+.sentido { margin-top: 12px; background: var(--foco-soft); border-radius: 10px; padding: 10px 12px; }
+.sentido b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); margin-bottom: 4px; }
+.caixa .sentido p { margin: 0; color: var(--ink); font-size: 15px; }
+.sk-info { margin-top: 10px; background: var(--foco-soft); border-radius: 10px; padding: 10px 12px; font-size: 14px; color: var(--ink); }
+.sk-info p.def { margin: 0 0 6px !important; font-size: 14px !important; color: var(--ink) !important; }
+.sk-info ul { margin: 0 0 8px; padding-left: 18px; }
+.sk-info .acoes { display: flex; flex-wrap: wrap; gap: 6px; }
+.sk-info button { border: 1px solid var(--ink); background: var(--surface); border-radius: 999px; padding: 3px 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
+@keyframes surgir { from { opacity: 0; } }
+.ice rect { cursor: pointer; }
+
+/* Etapa 0: do áudio à ficha */
+.pipe { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: center; pointer-events: none; opacity: 0; transition: opacity .4s; }
+.pipe.on { opacity: 1; pointer-events: auto; }
+.pcard { background: var(--surface); border: 2px solid var(--ink); border-radius: 16px; padding: 14px; box-shadow: 4px 4px 0 var(--ink); min-width: 0; opacity: 0; transform: translateY(12px); }
+.pipe.on .pcard { animation: entra .6s ease forwards; }
+.pipe.on .pcard:nth-child(2) { animation-delay: .35s; }
+.pipe.on .pcard:nth-child(3) { animation-delay: .7s; }
+@keyframes entra { to { opacity: 1; transform: none; } }
+.pcard .et { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; color: var(--accent); }
+.pcard h4 { font-size: 16px; margin: 2px 0 10px; }
+.pcard .onda { display: flex; gap: 2px; align-items: center; height: 70px; }
+.pcard .onda i { flex: 1; background: var(--ink); border-radius: 2px; }
+.pcard .trans { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12.5px; line-height: 1.5; color: var(--ink2); background: var(--bg); border-radius: 8px; padding: 10px; }
+.pcard .trans mark { background: var(--lime-soft); color: var(--ink); }
+.pcard dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font-size: 13px; }
+.pcard dt { color: var(--muted); }
+.pcard dd { margin: 0; font-weight: 600; }
+.pcard small { display: block; color: var(--muted); font-size: 12px; margin-top: 8px; }
+
+/* Transição para o explorador */
+.vire { padding-block: 72px 24px; }
+.vire h2 { font-size: clamp(32px, 5vw, 54px); font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.vire p { color: var(--ink2); max-width: 62ch; font-size: 17px; }
+.presets { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.preset { border: 2px solid var(--ink); background: var(--surface); border-radius: 999px; padding: 8px 16px; font-weight: 600; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); text-align: left; }
+.preset:hover { background: var(--lime-soft); }
+.preset:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+
+/* Barra de filtros (só no explorador) */
+.filtros { position: sticky; top: var(--nav); z-index: 20; background: color-mix(in oklab, var(--surface) 94%, transparent); backdrop-filter: blur(8px); border-block: 1px solid var(--line); }
 .filtros .wrap { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding-block: 10px; }
 .filtros .conta { font-weight: 600; white-space: nowrap; }
-.filtros .chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 200px; min-width: 0; }
-.chip-f { display: inline-flex; align-items: center; gap: 6px; background: var(--lime-soft); border: 1px solid var(--lime); border-radius: 999px; padding: 3px 6px 3px 11px; font-size: 13px; cursor: pointer; }
+.filtros .chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 200px; min-width: 0; align-items: center; }
+.chip-f { display: inline-flex; align-items: center; gap: 6px; background: var(--foco-soft); border: 1px solid var(--foco); border-radius: 999px; padding: 3px 6px 3px 11px; font-size: 13px; cursor: pointer; }
 .chip-f b { font-weight: 600; }
 .chip-f span.x { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); font-size: 12px; }
+.selo { font-size: 12px; font-weight: 700; background: var(--yellow); color: var(--black); border-radius: 6px; padding: 2px 8px; white-space: nowrap; }
 .dica { color: var(--muted); font-size: 13px; }
 .busca { flex: 0 1 260px; min-width: 0; }
 .busca input { width: 100%; font: inherit; font-size: 14px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); }
 .limpar { border: 0; background: none; color: var(--accent); font-weight: 600; cursor: pointer; padding: 4px 6px; }
 
-/* Seções */
-section.bloco { padding-block: 48px 8px; }
-.bloco > .wrap > header { display: grid; gap: 6px; margin-bottom: 22px; max-width: 70ch; }
+/* Explorador */
+section.bloco { padding-block: 40px 8px; }
+.bloco > .wrap > header { display: grid; gap: 6px; margin-bottom: 22px; max-width: 72ch; }
 .bloco h2 { font-size: clamp(26px, 3.6vw, 36px); line-height: 1.1; font-weight: 700; letter-spacing: -.01em; }
 .leitura { color: var(--ink2); margin: 0; font-size: 16px; }
 .leitura strong { color: var(--ink); }
 .grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .painel { background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: 20px; min-width: 0; }
 .painel.largo { grid-column: 1 / -1; }
-.painel h3 { font-size: 17px; font-weight: 700; margin-bottom: 2px; }
-.painel .sub { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
+.painel h3 { font-size: 18px; font-weight: 700; margin-bottom: 2px; }
+.painel .sub { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+.painel .nota { color: var(--muted); font-size: 12.5px; margin: 12px 0 0; }
+.painel svg { display: block; width: 100%; overflow: visible; }
+.painel svg text { font-family: var(--body); fill: var(--ink2); font-size: 12px; }
 
-/* Barras horizontais */
 .barras { display: grid; gap: 2px; }
-.barra { display: grid; grid-template-columns: minmax(96px, 30%) minmax(0, 1fr) 64px; align-items: center; gap: 10px; border: 0; background: none; padding: 4px 4px; border-radius: 6px; cursor: pointer; text-align: left; }
+.barra { display: grid; grid-template-columns: minmax(96px, 32%) minmax(0, 1fr) 64px; align-items: center; gap: 10px; border: 0; background: none; padding: 4px 4px; border-radius: 6px; cursor: pointer; text-align: left; }
 .barra:hover { background: var(--lime-soft); }
 .barra .bl { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .barra .bt { height: 18px; display: flex; align-items: center; }
-.barra .bf { height: 16px; background: var(--bar); border-radius: 0 4px 4px 0; min-width: 2px; transition: width .35s ease; }
+.barra .bf { height: 14px; background: var(--bar); border-radius: 0 4px 4px 0; min-width: 2px; transition: width .35s ease; }
 .barra .bv { font-size: 13px; color: var(--ink2); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .barra .bv small { color: var(--muted); }
 .barras.sel .barra.off .bf { background: var(--bar-off); }
 .barras.sel .barra.off .bl { color: var(--muted); }
+.barra.on .bf { background: var(--foco); }
 .barra.on .bl { font-weight: 600; }
-.barras.fixa .barra { cursor: default; }
 .ver-mais { justify-self: start; margin: 6px 4px 0; border: 1px solid var(--axis); background: var(--surface); color: var(--accent); border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
-.ver-mais:hover { border-color: var(--accent); background: var(--lime-soft); }
 
-/* Barra segmentada */
-.seg-bar { display: flex; gap: 2px; height: 28px; }
+.seg-bar { display: flex; gap: 2px; height: 30px; }
 .seg { border: 0; border-radius: 4px; min-width: 0; padding: 0 8px; font-size: 13px; font-weight: 600; text-align: left; cursor: pointer; white-space: nowrap; overflow: hidden; transition: flex-grow .35s ease, opacity .2s; }
+.seg.on { box-shadow: inset 0 0 0 3px var(--foco); }
 .seg-bar.sel .seg.off { opacity: .3; }
-.legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 13px; color: var(--ink2); }
+.legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 13px; color: var(--ink2); }
 .legenda span { display: inline-flex; align-items: center; gap: 6px; }
 .legenda i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 .seg-grupo { display: grid; gap: 18px; }
-.seg-grupo h4 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--ink2); }
+.seg-grupo h4 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--ink2); font-family: var(--body); }
 
-/* Mapa de calor */
-.calor-scroll { overflow-x: auto; }
-.calor { display: grid; gap: 2px; min-width: 480px; }
-.calor .cab { font-size: 12px; color: var(--muted); text-align: center; line-height: 1.2; padding: 0 2px 6px; align-self: end; }
-.calor .rot { font-size: 14px; padding-right: 8px; align-self: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.calor .rot small { color: var(--muted); }
-.cel { border: 0; border-radius: 4px; height: 36px; font-size: 13px; font-variant-numeric: tabular-nums; cursor: pointer; }
-.cel.on { outline: 2px solid var(--ink); outline-offset: -2px; }
+.pack-c { cursor: pointer; }
+.pack-c circle { fill: var(--bar); transition: fill .2s; }
+.pack-c.off circle { fill: var(--bar-off); }
+.pack-c.on circle { fill: var(--foco); }
+.pack-c:hover circle { stroke: var(--foco); stroke-width: 2px; }
+.pack-c text { fill: var(--surface) !important; font-weight: 600; pointer-events: none; }
+.pack-c.off text { fill: var(--ink2) !important; }
+.pk-wrap { display: flex; flex-wrap: wrap; gap: 26px 26px; justify-content: center; align-items: flex-start; }
+.pk { display: grid; justify-items: center; gap: 8px; min-width: 0; width: var(--mw); }
+.pk-svg { display: flex; align-items: flex-end; justify-content: center; }
+.painel .pk svg { width: auto; overflow: visible; }
+.pk-t { border: 0; background: none; font-weight: 700; font-size: 14px; cursor: pointer; padding: 2px 8px; border-radius: 6px; }
+.pk-t:hover { background: var(--lime-soft); }
+.pk.on .pk-t { background: var(--foco); color: var(--on-foco); }
+.pk-l { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+.pk-c { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 1px 9px; font-size: 12px; cursor: pointer; white-space: nowrap; }
+.pk-c:hover { border-color: var(--foco); }
+.pk-c b { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.pk-c.on { background: var(--foco); color: var(--on-foco); border-color: var(--foco); }
+.pk-c.on b { color: inherit; }
+.pk-c.off { opacity: .45; }
+.pack-g { cursor: pointer; }
+.pack-g text.t { font-weight: 700; fill: var(--ink) !important; font-size: 13px !important; }
+.pack-g.on text.t { fill: var(--accent) !important; }
 
-/* Barras 100% empilhadas */
-.pilhas { display: grid; gap: 10px; }
-.pilha { display: grid; grid-template-columns: minmax(110px, 28%) minmax(0, 1fr); gap: 10px; align-items: center; }
-.pilha .rot { font-size: 14px; }
-.pilha .rot small { color: var(--muted); display: block; font-size: 12px; }
+.coo { display: grid; gap: 2px; font-size: 12px; overflow-x: auto; }
+.coo .cab { writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; color: var(--muted); padding: 4px 0; align-self: end; justify-self: center; max-height: 120px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.coo .rot { text-align: right; padding-right: 8px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; align-self: center; }
+.coo .cel { border: 0; border-radius: 4px; min-height: 30px; font-variant-numeric: tabular-nums; cursor: pointer; font-size: 12px; }
+.coo .cel.on { outline: 3px solid var(--foco); outline-offset: -3px; }
+.coo .diag { min-height: 30px; border-radius: 4px; border: 1px dashed var(--axis); display: grid; place-items: center; color: var(--muted); font-size: 11px; }
 
-/* Colunas */
-.colunas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; align-items: end; height: 180px; border-bottom: 1px solid var(--axis); }
-.col { border: 0; background: none; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; cursor: pointer; padding: 0; }
-.col .cv { font-size: 13px; color: var(--ink2); font-variant-numeric: tabular-nums; }
-.col .cf { width: min(56px, 70%); background: var(--bar); border-radius: 4px 4px 0 0; transition: height .35s ease; }
-.colunas.sel .col.off .cf { background: var(--bar-off); }
-.col-rot { display: grid; grid-template-columns: repeat(5, 1fr); text-align: center; font-size: 13px; color: var(--ink2); margin-top: 6px; }
-.escala-nota { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 4px; }
+.facetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px 18px; }
+.faceta h4 { font-family: var(--body); font-size: 13px; font-weight: 600; margin: 0 0 6px; display: flex; justify-content: space-between; gap: 8px; }
+.faceta h4 button { border: 0; background: none; padding: 0; cursor: pointer; font-weight: 600; text-align: left; }
+.faceta h4 button:hover { color: var(--accent); }
+.faceta.on h4 button { color: var(--accent); }
+.faceta h4 span { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.uu { cursor: pointer; }
 
-/* Pontos (média de intensidade) */
-.pontos { display: grid; gap: 2px; }
-.ponto { display: grid; grid-template-columns: minmax(110px, 32%) minmax(0, 1fr) 40px; gap: 10px; align-items: center; border: 0; background: none; padding: 3px 4px; border-radius: 6px; cursor: pointer; text-align: left; }
-.ponto:hover { background: var(--lime-soft); }
-.ponto .pl { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ponto .pt { position: relative; height: 20px; }
-.ponto .pt::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--line); }
-.ponto .pd { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--s2); box-shadow: 0 0 0 2px var(--surface); transition: left .35s ease; }
-.ponto .pv { font-size: 13px; color: var(--ink2); text-align: right; font-variant-numeric: tabular-nums; }
-.ponto.on .pl { font-weight: 600; }
-.pontos.sel .ponto.off .pd { background: var(--bar-off); }
-.eixo-pontos { display: grid; grid-template-columns: minmax(110px, 32%) minmax(0, 1fr) 40px; gap: 10px; padding: 0 4px; font-size: 12px; color: var(--muted); }
-.eixo-pontos div { display: flex; justify-content: space-between; }
+.int-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; align-items: end; }
+.int-col { display: grid; gap: 6px; justify-items: center; min-width: 0; }
+.int-col svg { width: 100%; }
+.int-col button { border: 1px solid var(--axis); background: var(--surface); border-radius: 999px; padding: 2px 12px; font-weight: 700; cursor: pointer; font-variant-numeric: tabular-nums; }
+.int-col.on button { background: var(--foco); color: var(--on-foco); border-color: var(--foco); }
+.int-col small { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 
-/* Histórias */
+/* Fichas em lista */
 .lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.card .topo { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
 .card h3 { font-size: 19px; font-weight: 700; line-height: 1.2; }
-.card .q { font-size: 12px; color: var(--muted); white-space: nowrap; }
 .card p { margin: 0; font-size: 14px; color: var(--ink2); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 2px 10px; font-size: 12px; cursor: pointer; }
-.tag:hover { border-color: var(--accent); }
+.tag:hover { border-color: var(--foco); }
 .tag b { font-weight: 600; color: var(--muted); font-size: 11px; margin-right: 4px; text-transform: uppercase; letter-spacing: .05em; }
 .pips { display: inline-flex; gap: 3px; vertical-align: middle; }
 .pips i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); display: inline-block; }
-.pips i.f { background: var(--s2); }
-.card details { font-size: 13px; color: var(--ink2); }
-.card summary { cursor: pointer; color: var(--accent); font-weight: 600; }
-.card blockquote { margin: 8px 0 0; padding-left: 10px; border-left: 2px solid var(--axis); }
-.card blockquote b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
-.card .rodape { display: flex; justify-content: space-between; align-items: center; margin-top: auto; font-size: 13px; }
-.card a { color: var(--accent); font-weight: 600; }
+.pips i.f { background: var(--foco); }
+.card .rodape { display: flex; justify-content: space-between; align-items: center; margin-top: auto; font-size: 13px; gap: 8px; }
+.card .abrir { border: 1px solid var(--axis); background: var(--surface); border-radius: 999px; padding: 4px 12px; font-weight: 600; font-size: 13px; cursor: pointer; }
+.card .abrir:hover { border-color: var(--foco); }
 .mais { display: flex; justify-content: center; margin-top: 18px; }
 .mais button { border: 1px solid var(--axis); background: var(--surface); border-radius: 999px; padding: 9px 20px; cursor: pointer; font-weight: 600; }
 .vazio { padding: 32px; text-align: center; color: var(--muted); background: var(--surface); border: 1px dashed var(--axis); border-radius: 14px; }
+
+/* Ficha lateral */
+#veu { position: fixed; inset: 0; z-index: 40; background: rgba(18,16,18,.35); opacity: 0; pointer-events: none; transition: opacity .25s; }
+#veu.on { opacity: 1; pointer-events: auto; }
+.ficha { position: fixed; z-index: 41; top: 0; right: 0; bottom: 0; width: min(460px, 100vw); background: var(--surface); border-left: 2px solid var(--ink); box-shadow: var(--shadow); transform: translateX(105%); transition: transform .3s cubic-bezier(.3,.7,.2,1); display: flex; flex-direction: column; visibility: hidden; }
+.ficha.on { transform: none; visibility: visible; }
+.ficha .barra-f { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.ficha .barra-f button { border: 1px solid var(--axis); background: var(--surface); border-radius: 999px; padding: 4px 12px; cursor: pointer; font-weight: 600; font-size: 13px; }
+.ficha .barra-f .nav-f { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+.ficha .corpo { overflow-y: auto; padding: 18px 20px 28px; }
+.ficha h2 { font-size: 28px; font-weight: 800; line-height: 1.05; margin: 4px 0 10px; }
+.ficha .res { font-size: 16px; color: var(--ink2); margin: 0 0 16px; }
+.ficha dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0 0 18px; font-size: 14px; align-items: center; }
+.ficha dt { color: var(--muted); font-size: 13px; }
+.ficha dd { margin: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.ficha h3 { font-size: 14px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-family: var(--body); font-weight: 700; margin: 6px 0 8px; }
+.ficha blockquote { margin: 0 0 10px; padding: 8px 12px; border-left: 3px solid var(--foco); background: var(--bg); border-radius: 0 8px 8px 0; font-size: 14px; color: var(--ink2); }
+.ficha blockquote b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+.ficha .yt { display: inline-block; margin-top: 10px; color: var(--accent); font-weight: 700; }
+.ficha .item { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); background: none; padding: 10px 4px; cursor: pointer; }
+.ficha .item:hover { background: var(--lime-soft); }
+.ficha .item b { display: block; font-size: 15px; }
+.ficha .item span { font-size: 13px; color: var(--ink2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ficha .ir { margin: 4px 0 14px; border: 2px solid var(--ink); background: var(--yellow); color: var(--black); border-radius: 999px; padding: 6px 14px; font-weight: 700; cursor: pointer; }
 
 /* Método */
 .metodo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .passo { border-top: 2px solid var(--ink); padding-top: 12px; }
 .passo h3 { font-size: 17px; margin-bottom: 6px; }
 .passo p { margin: 0; color: var(--ink2); font-size: 14px; }
+.limites { margin-top: 24px; background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: 18px 22px; }
+.limites ul { margin: 8px 0 0; padding-left: 20px; color: var(--ink2); font-size: 14px; }
+.limites li { margin-bottom: 6px; }
 footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; }
 
-#tip { position: fixed; z-index: 20; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 13px; padding: 7px 10px; border-radius: 8px; max-width: 260px; box-shadow: var(--shadow); line-height: 1.35; }
+#tip { position: fixed; z-index: 60; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 13px; padding: 7px 10px; border-radius: 8px; max-width: 280px; box-shadow: var(--shadow); line-height: 1.35; }
 
 @media (max-width: 860px) {
-  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tile.big { grid-column: 1 / -1; }
+  .topo-nav .marca { font-size: 13px; }
+  .topo-nav .wrap { gap: 12px; }
+  .topo-nav a { font-size: 13px; }
+  .scrolly { display: flex; flex-direction: column; }
+  .palco { order: -1; top: var(--nav); height: 54vh; min-height: 300px; z-index: 1; background: var(--bg); width: 100%; }
+  .passos { margin-top: -54vh; padding-top: 58vh; pointer-events: none; }
+  .passos .caixa { pointer-events: auto; transition: opacity .3s; }
+  .passo-h.passou .caixa { opacity: 0; pointer-events: none; } /* a caixa que já passou não cobre o gráfico novo */
+  .passo-h { min-height: 100vh; min-height: 100svh; align-items: flex-end; padding-bottom: 6vh; }
+  .caixa { opacity: 1; }
+  .pipe { grid-template-columns: minmax(0, 1fr); gap: 8px; align-content: center; }
+  .pcard { padding: 8px 10px; box-shadow: 3px 3px 0 var(--ink); }
+  .pcard h4 { display: none; }
+  .pcard .onda { height: 18px; margin-top: 4px; }
+  .pcard .trans { font-size: 11.5px; padding: 6px; }
+  .pcard dl { font-size: 12px; grid-template-columns: auto 1fr auto 1fr; }
+  .pcard small { display: none; }
   .grade, .metodo { grid-template-columns: minmax(0, 1fr); }
   .busca { flex: 1 1 100%; }
+  .barra { grid-template-columns: minmax(90px, 36%) minmax(0, 1fr) 56px; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 520px) { .topo-nav .marca { display: none; } .topo-nav .wrap { justify-content: space-between; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .pcard { opacity: 1; transform: none; }
+}
 </style>
+</head>
+<body>
+
+<nav class="topo-nav" aria-label="Seções">
+  <div class="wrap">
+    <span class="marca">Raio-X do <i>Picolé de Limão</i></span>
+    <a href="#historia" data-sec="historia">História</a>
+    <a href="#explorar" data-sec="explorar">Explorar</a>
+    <a href="#metodo" data-sec="metodo">Como fizemos</a>
+  </div>
+</nav>
 
 <div class="banda"><header class="hero wrap">
   <div class="kicker">Projeto Integrador · Visualização de Dados · Senac · não oficial</div>
-  <h1>Raio-X do <mark>Picolé de Limão</mark></h1>
-  <p class="recorte">Só o quadro <b>Picolé de Limão</b>, do podcast <b>Não Inviabilize</b>. Os outros quadros (Luz Acesa, Amor nas Redes, Alarme…) ficaram de fora.</p>
-  <p class="lede">Quem é o vilão, como a história termina e de que lado a Déia fica. Cada episódio do Picolé de Limão foi transcrito e depois lido por um modelo de linguagem, que preencheu a mesma ficha para todas as histórias. Clique em qualquer barra para filtrar o painel inteiro.</p>
-  <div class="tiles" id="tiles"></div>
+  <h1>Quem azedou o <mark>picolé?</mark></h1>
+  <p class="recorte" id="recorte"></p>
+  <div class="citacao" id="citacao"></div>
+  <div class="desca">Role para começar <span aria-hidden="true">↓</span></div>
 </header></div>
 
-<div class="filtros" role="region" aria-label="Filtros">
-  <div class="wrap">
-    <span class="conta num" id="conta"></span>
-    <div class="chips" id="chips"></div>
-    <label class="busca" for="busca"><input id="busca" type="search" placeholder="Buscar no título ou resumo" aria-label="Buscar histórias"></label>
-  </div>
-</div>
-
 <main>
-  <section class="bloco"><div class="wrap">
-    <header><div class="kicker">O vilão</div><h2>Quem apronta nas histórias?</h2><p class="leitura" id="ler-vilao"></p></header>
-    <div class="grade">
-      <div class="painel"><h3>Papel do vilão</h3><p class="sub">Histórias por quem causa o conflito</p><div class="barras" id="g-vilao"></div></div>
-      <div class="painel">
-        <h3>Quem conta e quem apronta</h3><p class="sub">Gênero da protagonista e do vilão</p>
-        <div class="seg-grupo"><div><h4>Protagonista</h4><div id="g-gen"></div></div><div><h4>Vilão</h4><div id="g-vgen"></div></div></div>
+  <section class="historia wrap" id="historia" aria-label="História guiada">
+    <div class="scrolly">
+      <div class="passos" id="passos"></div>
+      <div class="palco" id="palco">
+        <svg id="svg" role="img" aria-label="Gráfico da história"><g id="g-ice" class="ice"></g><g id="g-sk" class="sk"></g><g id="g-uni"></g><g id="g-anot" class="anot"></g></svg>
+        <div class="pipe" id="pipe"></div>
       </div>
     </div>
-  </div></section>
+  </section>
 
-  <section class="bloco"><div class="wrap">
-    <header><div class="kicker">O desfecho</div><h2>Como as histórias terminam?</h2><p class="leitura" id="ler-desfecho"></p></header>
-    <div class="grade">
-      <div class="painel largo">
-        <div class="seg-grupo"><div><h4>Desfecho</h4><div id="g-desf"></div></div><div><h4>Teve final feliz?</h4><div id="g-feliz"></div></div></div>
+  <section class="vire wrap" aria-labelledby="vire-t">
+    <div class="kicker">Fim da história guiada</div>
+    <h2 id="vire-t">Agora é com você</h2>
+    <p>Os mesmos dados estão abaixo, com filtros. Comece por uma das perguntas ou clique em qualquer barra, círculo ou quadradinho: tudo se filtra junto, e cada quadradinho abre a ficha do episódio.</p>
+    <div class="presets" id="presets"></div>
+  </section>
+
+  <div id="explorar">
+    <div class="filtros" role="region" aria-label="Filtros">
+      <div class="wrap">
+        <span class="conta num" id="conta"></span>
+        <div class="chips" id="chips"></div>
+        <label class="busca" for="busca"><input id="busca" type="search" placeholder="Buscar no título ou resumo" aria-label="Buscar histórias"></label>
       </div>
-      <div class="painel largo"><h3>O desfecho depende do vilão</h3><p class="sub">Porcentagem de cada linha · os 8 vilões mais frequentes no recorte · clique numa célula para filtrar</p><div class="calor-scroll"><div class="calor" id="g-calor"></div></div></div>
     </div>
-  </div></section>
 
-  <section class="bloco"><div class="wrap">
-    <header><div class="kicker">A Déia</div><h2>De que lado a Déia fica?</h2><p class="leitura" id="ler-deia"></p></header>
-    <div class="grade">
-      <div class="painel"><h3>Posição da Déia</h3><p class="sub">Como ela comenta quem mandou a história</p><div id="g-deia"></div></div>
-      <div class="painel"><h3>Posição da Déia por desfecho</h3><p class="sub">Cada linha soma 100%</p><div class="pilhas" id="g-deia-desf"></div><div class="legenda" id="leg-deia"></div></div>
-    </div>
-  </div></section>
+    <section class="bloco"><div class="wrap">
+      <header><div class="kicker">Explorador</div><h2>Todas as histórias, do seu jeito</h2><p class="leitura" id="ler-exp"></p></header>
+      <div class="grade">
+        <div class="painel largo"><h3>Quem apronta</h3><p class="sub">Cada círculo é um papel de vilão, com área proporcional ao número de histórias. Clique num círculo ou numa etiqueta para filtrar o papel, ou no nome do grupo para filtrar o grupo inteiro.</p><div id="g-pack"></div></div>
+        <div class="painel"><h3>Como termina</h3><p class="sub">Desfecho e final feliz. "Em aberto" = o relato termina sem conclusão.</p><div class="seg-grupo"><div><h4>Desfecho</h4><div id="g-desf"></div></div><div><h4>Teve final feliz?</h4><div id="g-feliz"></div></div></div></div>
+        <div class="painel"><h3>De que lado a Déia fica</h3><p class="sub">Como ela comenta quem mandou a história</p><div id="g-deia"></div><p class="nota" id="nota-deia"></p></div>
+        <div class="painel"><h3>Tema principal</h3><p class="sub">Um tema por história</p><div class="barras" id="g-tema"></div></div>
+        <div class="painel"><h3>Intensidade do conflito</h3><p class="sub">Régua do prompt: 1 = sem conflito real · 3 = briga séria ou quebra de confiança · 5 = violência, crime ou risco à saúde. Cada quadradinho é uma história.</p><div class="int-cols" id="g-int"></div><p class="nota">O modelo concentra as notas em 4; leia diferenças pequenas com cuidado.</p></div>
+        <div class="painel largo"><h3>Temas que andam juntos</h3><p class="sub">Quantas histórias têm os dois temas (principal ou secundário). Clique numa célula para filtrar o par.</p><div class="coo" id="g-coo"></div><p class="nota">Cada história recebeu no máximo 4 temas (1 principal + 3 secundários), um limite do prompt. Por isso a contagem de pares reflete também o desenho da extração.</p></div>
+        <div class="painel largo"><h3>Onde acontece</h3><p class="sub">Cada quadradinho é uma história do ambiente. Em rosa, as que estão no recorte atual.</p><div class="facetas" id="g-amb"></div></div>
+        <div class="painel"><h3>Quem conta e quem apronta</h3><p class="sub">Gênero da protagonista e do vilão</p><div class="seg-grupo"><div><h4>Protagonista</h4><div id="g-gen"></div></div><div><h4>Vilão</h4><div id="g-vgen"></div></div></div></div>
+        <div class="painel"><h3>Orientação de quem conta</h3><p class="sub">Só quando a história dá evidência explícita</p><div class="barras" id="g-orient"></div><p class="nota">Classificação feita pelo modelo de linguagem a partir do relato; não é autodeclaração. Use como filtro, não como conclusão.</p></div>
+      </div>
+    </div></section>
 
-  <section class="bloco"><div class="wrap">
-    <header><div class="kicker">Os temas</div><h2>Sobre o que são as histórias?</h2><p class="leitura" id="ler-tema"></p></header>
-    <div class="grade">
-      <div class="painel"><h3>Tema principal</h3><p class="sub">Um tema por história</p><div class="barras" id="g-tema"></div></div>
-      <div class="painel"><h3>Temas que aparecem junto</h3><p class="sub">Temas secundários citados (uma história pode ter vários)</p><div class="barras" id="g-temas2"></div></div>
-      <div class="painel"><h3>Onde acontece</h3><p class="sub">Ambiente principal da história</p><div class="barras" id="g-amb"></div></div>
-      <div class="painel"><h3>Orientação de quem conta</h3><p class="sub">Só quando a história dá evidência</p><div class="barras" id="g-orient"></div></div>
-    </div>
-  </div></section>
+    <section class="bloco" id="historias"><div class="wrap">
+      <header><div class="kicker">As histórias</div><h2>Leia o que está por trás dos números</h2><p class="leitura">Cada ficha traz o resumo, a classificação e os trechos da transcrição que o modelo usou como justificativa. Clique numa etiqueta para filtrar.</p></header>
+      <div class="lista" id="lista"></div>
+      <div class="mais" id="mais"></div>
+    </div></section>
+  </div>
 
-  <section class="bloco"><div class="wrap">
-    <header><div class="kicker">O barraco</div><h2>Quanto drama tem em cada história?</h2><p class="leitura" id="ler-drama"></p></header>
-    <div class="grade">
-      <div class="painel"><h3>Intensidade do drama</h3><p class="sub">Nota de 1 a 5 dada pelo modelo</p><div class="colunas" id="g-int"></div><div class="col-rot"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><div class="escala-nota"><span>tranquila</span><span>barraco total</span></div></div>
-      <div class="painel"><h3>Intensidade média por tema</h3><p class="sub">Temas com pelo menos 5 histórias no recorte</p><div class="pontos" id="g-int-tema"></div><div class="eixo-pontos"><span></span><div><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><span></span></div></div>
-    </div>
-  </div></section>
-
-  <section class="bloco" id="historias"><div class="wrap">
-    <header><div class="kicker">As histórias</div><h2>Leia o que está por trás dos números</h2><p class="leitura">Cada ficha traz o resumo, a classificação e os trechos da transcrição que o modelo usou como justificativa. Clique numa etiqueta para filtrar por ela.</p></header>
-    <div class="lista" id="lista"></div>
-    <div class="mais" id="mais"></div>
-  </div></section>
-
-  <section class="bloco"><div class="wrap">
+  <section class="bloco" id="metodo"><div class="wrap">
     <header><div class="kicker">Método</div><h2>Como esses dados foram feitos</h2></header>
     <div class="metodo">
       <div class="passo"><h3>1. Transcrição</h3><p>Os episódios do quadro Picolé de Limão foram baixados e transcritos com o Whisper numa GPU T4 do Google Colab. O texto ficou guardado num banco SQLite.</p></div>
       <div class="passo"><h3>2. Ficha por história</h3><p id="met-llm"></p></div>
-      <div class="passo"><h3>3. Limites</h3><p>As categorias são uma leitura automática do texto e podem errar, sobretudo em vilão e desfecho. Erros da transcrição, como nomes trocados, passam para a ficha. Por isso cada classificação vem com o trecho que a justifica.</p></div>
+      <div class="passo"><h3>3. Visualização</h3><p>Esta página é gerada por <code>painel/gerar_painel.py</code>, que embute as fichas no modelo HTML. Todos os números da história são calculados ao abrir a página, a partir das mesmas fichas do explorador.</p></div>
+    </div>
+    <div class="limites">
+      <h3>Limites e cuidados de leitura</h3>
+      <ul id="limites"></ul>
     </div>
   </div></section>
 </main>
 
 <footer class="wrap" id="rodape"></footer>
 <div id="tip" hidden></div>
+<div id="veu"></div>
+<aside class="ficha" id="ficha" role="dialog" aria-modal="false" aria-labelledby="ficha-t" aria-hidden="true">
+  <div class="barra-f"><div class="nav-f" id="ficha-nav"></div><button type="button" id="ficha-fechar" aria-label="Fechar ficha">Fechar ✕</button></div>
+  <div class="corpo" id="ficha-c"></div>
+</aside>
 
 <script>
 const D = __DADOS__;
 const META = __META__;
 
+/* ================= rótulos e utilitários ================= */
 const L = {
   marido:'Marido', nenhum:'Sem vilão', namorado:'Namorado', outro:'Outro', outro_parente:'Outro parente', amiga_amigo:'Amigo(a)',
   irmao_irma:'Irmão/irmã', ex:'Ex', mae:'Mãe', desconhecido:'Desconhecido', sogra:'Sogra', pai:'Pai', esposa:'Esposa',
@@ -289,45 +445,464 @@ const L = {
   religiao:'Religião', dinheiro:'Dinheiro', saude:'Saúde', violencia:'Violência', amizade:'Amizade', trabalho:'Trabalho',
   justica_policia:'Justiça/polícia', viagem:'Viagem', gravidez_filhos:'Gravidez e filhos', heranca:'Herança',
   festa_evento:'Festa/evento', vizinhanca:'Vizinhança', internet_redes:'Internet/redes', escola_faculdade:'Escola/faculdade',
-  casa:'Casa', familia_estendida:'Família estendida', comercio_servico:'Comércio/serviço',
-  picole_de_limao:'Picolé de Limão', luz_acesa:'Luz Acesa', alarme:'Alarme', especial_ferias:'Especial de férias',
-  amor_nas_redes:'Amor nas Redes', mico_meu:'Mico Meu', correntes:'Correntes', especial_natal:'Especial de Natal',
-  detesto:'Detesto', marreta:'Marreta',
+  casa:'Casa', familia_estendida:'Família estendida', comercio_servico:'Comércio/serviço', outros_lugares:'Outros lugares',
+  picole_de_limao:'Picolé de Limão',
   protagonista_venceu:'Protagonista venceu', acordo:'Acordo', em_aberto:'Em aberto', protagonista_perdeu:'Protagonista perdeu',
   ambos_perderam:'Todos perderam', sim:'Sim', agridoce:'Agridoce', nao:'Não',
   apoia_protagonista:'Apoia quem conta', dividida:'Dividida', zona_cinza:'Zona cinza', neutra:'Só narra', critica_protagonista:'Critica quem conta',
   masculino:'Homem', feminino:'Mulher', grupo:'Grupo', nao_se_aplica:'Sem vilão', casal_ou_grupo:'Casal/grupo',
   heterossexual:'Heterossexual', gay:'Gay', lesbica:'Lésbica', bissexual:'Bissexual', outra:'Outra',
-  nao_identificado:'Não identificado'
+  nao_identificado:'Não identificado',
+  /* grupos de vilão (derivados) */
+  outro_parceiro:'Outro parceiro(a)', parceiro:'Parceiro(a)', outros:'Outros vilões', sem_vilao:'Sem vilão'
 };
-const lab = k => L[k] || String(k).replace(/_/g, ' ').replace(/^./, c => c.toUpperCase());
-const NOME_DIM = { o:'Orientação', q:'Quadro', v:'Vilão', vg:'Gênero do vilão', g:'Protagonista', tm:'Tema', ts:'Tema secundário', a:'Ambiente', d:'Desfecho', f:'Final feliz', p:'Déia', i:'Intensidade' };
+const CURTO = { protagonista_venceu:'Venceu', protagonista_perdeu:'Perdeu', ambos_perderam:'Todos perderam', apoia_protagonista:'Apoia', critica_protagonista:'Critica', em_aberto:'Em aberto', outro_parceiro:'Outros parceiros', sem_vilao:'Sem vilão', outros:'Outros', familia_estendida:'Família estendida', outros_lugares:'Outros lugares' };
+const lab = k => {
+  if (String(k).includes('|')) return String(k).split('|').map(lab).join(' + ');
+  return L[k] || String(k).replace(/_/g, ' ').replace(/^./, c => c.toUpperCase());
+};
+const curto = k => CURTO[k] || lab(k);
+const NOME_DIM = { o:'Orientação', v:'Vilão', vf:'Grupo do vilão', vp:'Grupo do vilão', vg:'Gênero do vilão', g:'Protagonista', tm:'Tema', ts:'Tema secundário', tt:'Temas', a:'Ambiente', d:'Desfecho', f:'Final feliz', p:'Déia', i:'Intensidade' };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const pct = (n, t) => t ? Math.round(n / t * 100) : 0;
+const P = (n, t) => pct(n, t) + '%';
+const dec = x => x.toFixed(1).replace('.', ',');
+const fmt = n => n.toLocaleString('pt-BR');
 const $ = id => document.getElementById(id);
+const conta = (rows, pred) => rows.filter(pred).length;
+const media = rows => { const a = rows.filter(r => r.i); return a.length ? a.reduce((s, r) => s + r.i, 0) / a.length : 0; };
 
-D.forEach(r => { r._busca = norm(r.t + ' ' + r.r); });
+const PARCEIROS = ['namorado', 'namorada', 'ex', 'esposa', 'noivo_noiva'];
+const PARENTES = ['mae', 'pai', 'sogra', 'sogro', 'irmao_irma', 'outro_parente', 'filho_filha'];
+const TRAB = ['colega_trabalho', 'chefe', 'empresa_instituicao'];
+const grupoVilao = v => v === 'marido' ? 'marido' : PARCEIROS.includes(v) ? 'outro_parceiro' : PARENTES.includes(v) ? 'familia'
+  : v === 'amiga_amigo' ? 'amizade' : TRAB.includes(v) ? 'trabalho' : v === 'nenhum' ? 'sem_vilao' : 'outros';
+
+function nomeHistoria(r) {
+  // tira o nome do quadro do título (tolera erros de digitação como "PICOLÉ DE LMÃO")
+  const partes = r.t.split(/\s+[-–|]\s+/).filter(p => !/picol|luz acesa|alarme|amor nas redes|mico meu|correntes|detesto|marreta|especial/.test(norm(p)));
+  const s = (partes.join(' – ') || r.t).toLowerCase();
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+D.forEach((r, i) => {
+  r._i = i;
+  r.vf = grupoVilao(r.v);
+  r.vp = (r.vf === 'marido' || r.vf === 'outro_parceiro') ? 'parceiro' : r.vf;
+  const temas = [...new Set([r.tm, ...r.ts])].sort();
+  r._temas = temas;
+  r._tt = [...temas];
+  for (let a = 0; a < temas.length; a++) for (let b = a + 1; b < temas.length; b++) r._tt.push(temas[a] + '|' + temas[b]);
+  r._nome = nomeHistoria(r);
+  r._busca = norm(r.t + ' ' + r.r);
+});
+const N = D.length;
+const porId = id => D.find(r => r.id === id);
 
 const ORD = {
   d: ['protagonista_venceu', 'acordo', 'em_aberto', 'protagonista_perdeu', 'ambos_perderam'],
   f: ['sim', 'agridoce', 'em_aberto', 'nao'],
   p: ['apoia_protagonista', 'dividida', 'zona_cinza', 'neutra', 'critica_protagonista'],
-  vg: ['masculino', 'feminino', 'grupo', 'nao_se_aplica'],
+  vg: ['feminino', 'masculino', 'grupo', 'nao_se_aplica'],
   g: ['feminino', 'masculino', 'casal_ou_grupo', 'nao_identificado'],
+  vf: ['marido', 'outro_parceiro', 'familia', 'amizade', 'trabalho', 'outros', 'sem_vilao'],
+  vp: ['parceiro', 'familia', 'amizade', 'trabalho', 'outros', 'sem_vilao'],
 };
-// cor de fundo, cor do texto por categoria
 const COR = {
   d: { protagonista_venceu:['--pos','var(--on-pos)'], acordo:['--pos2','var(--on-pos2)'], em_aberto:['--neu','var(--on-neu)'], protagonista_perdeu:['--neg','var(--on-neg)'], ambos_perderam:['--neg2','var(--on-neg2)'] },
   f: { sim:['--pos','var(--on-pos)'], agridoce:['--pos2','var(--on-pos2)'], em_aberto:['--neu','var(--on-neu)'], nao:['--neg','var(--on-neg)'] },
   p: { apoia_protagonista:['--pos','var(--on-pos)'], dividida:['--pos2','var(--on-pos2)'], zona_cinza:['--cinza','var(--on-cinza)'], neutra:['--neu','var(--on-neu)'], critica_protagonista:['--neg','var(--on-neg)'] },
-  vg: { masculino:['--s1','var(--on-s1)'], feminino:['--s2','var(--on-s2)'], grupo:['--s3','var(--on-s3)'], nao_se_aplica:['--neu','var(--on-neu)'] },
-  g: { feminino:['--s2','var(--on-s2)'], masculino:['--s1','var(--on-s1)'], casal_ou_grupo:['--s3','var(--on-s3)'], nao_identificado:['--neu','var(--on-neu)'] },
+  vg: { feminino:['--gf','var(--on-gf)'], masculino:['--gm','var(--on-gm)'], grupo:['--gg','var(--on-gg)'], nao_se_aplica:['--neu','var(--on-neu)'] },
+  g: { feminino:['--gf','var(--on-gf)'], masculino:['--gm','var(--on-gm)'], casal_ou_grupo:['--gg','var(--on-gg)'], nao_identificado:['--neu','var(--on-neu)'] },
 };
+const ANCORAS = { abertura: '52GEDvUV5iY', familia: '9pYmQwuJ-QQ', semVilao: 'RmY0nygvsdM', dinheiro: 'jAXGOEvgGNA', calma: '8rCGOyxCH2U', violencia: 'NSnj3qxL2hQ' };
+const ancora = k => porId(ANCORAS[k]);
+const btnEx = (r, rot) => r ? `<button class="ex" data-ficha="${r._i}"><b>${rot || 'Exemplo'}</b>${esc(r._nome)}</button>` : '';
 
-const estado = { f: {}, busca: '', mostrar: 24, abertos: {} };
-const vals = (r, dim) => dim === 'ts' ? r.ts : [String(r[dim])];
+/* ================= números da história (sempre calculados sobre todas as fichas) ================= */
+const S = (() => {
+  const sub = pred => D.filter(pred);
+  const parc = sub(r => r.vp === 'parceiro'), mar = sub(r => r.vf === 'marido'), fam = sub(r => r.vf === 'familia');
+  const casa = sub(r => r.a === 'casa'), fe = sub(r => r.a === 'familia_estendida');
+  const venc = sub(r => r.d === 'protagonista_venceu'), perd = sub(r => r.d === 'protagonista_perdeu');
+  const semV = sub(r => r.vf === 'sem_vilao'), comV = sub(r => r.vf !== 'sem_vilao');
+  const apoio = rows => conta(rows, r => r.p === 'apoia_protagonista');
+  const crit = rows => conta(rows, r => r.p === 'critica_protagonista');
+  const pres = t => conta(D, r => r._temas.includes(t)), princ = t => conta(D, r => r.tm === t);
+  return {
+    fem: conta(D, r => r.g === 'feminino'), masc: conta(D, r => r.g === 'masculino'), casal: conta(D, r => r.g === 'casal_ou_grupo'),
+    parc: parc.length, mar: mar.length, fam: fam.length, semV: semV.length,
+    casa: casa.length, casaParc: conta(casa, r => r.vp === 'parceiro'), fe: fe.length, feFam: conta(fe, r => r.vf === 'familia'),
+    marVenc: conta(mar, r => r.d === 'protagonista_venceu'), marPerd: conta(mar, r => r.d === 'protagonista_perdeu'),
+    famVenc: conta(fam, r => r.d === 'protagonista_venceu'), famPerd: conta(fam, r => r.d === 'protagonista_perdeu'), famAberto: conta(fam, r => r.d === 'em_aberto'),
+    venc: venc.length, sim: conta(D, r => r.f === 'sim'), vencAgri: conta(venc, r => r.f === 'agridoce'),
+    apoio: apoio(D), apoioVenc: apoio(venc), apoioPerd: apoio(perd), perd: perd.length, divPerd: conta(perd, r => r.p === 'dividida'),
+    apoioSemV: apoio(semV), critSemV: crit(semV), critComV: crit(comV), comV: comV.length,
+    dinP: princ('dinheiro'), dinT: pres('dinheiro'), jusP: princ('justica_policia'), jusT: pres('justica_policia'), saudeP: princ('saude'), saudeT: pres('saude'),
+    media: media(D), nota4: conta(D, r => r.i === 4), mediaSemV: media(semV), mediaComV: media(comV), notas1: conta(D, r => r.i === 1), notas1SemV: conta(semV, r => r.i === 1),
+    teto: conta(D, r => r._temas.length >= 4), vOutro: conta(D, r => r.v === 'outro'), aOutro: conta(D, r => r.a === 'outro'),
+    zona: conta(D, r => r.p === 'zona_cinza'),
+  };
+})();
 
+/* ================= passos da história ================= */
+// Cada passo: html (o que os dados mostram), sentido (o que isso significa, em linguagem simples) e ex (episódio de exemplo).
+const PASSOS = [
+  { cena: 'pipe',
+    html: () => { const r = ancora('abertura'); return `<div class="ato">Antes dos números</div><h2>De um áudio a uma ficha</h2>
+      <p>Esta é a história de Rubens, contada no episódio <strong>${esc(r ? r._nome : '')}</strong>. Ela começou como <strong>áudio</strong>, virou <strong>texto</strong> com o Whisper e depois uma <strong>ficha</strong>: um modelo de linguagem leu o texto e respondeu às mesmas perguntas feitas a todas as outras histórias.</p>`; },
+    ex: () => btnEx(ancora('abertura'), 'Abrir a ficha') },
+  { cena: 'waffle',
+    html: () => `<div class="ato">Ato 1 · O universo</div><h2>${fmt(N)} histórias, ${fmt(N)} quadradinhos</h2>
+      <p>Fizemos isso com <strong>${fmt(N)} episódios</strong> do Picolé de Limão. Cada quadradinho é uma história; a do Rubens está em <em class="f">rosa</em>. Passe o mouse ou toque num quadradinho para ver qual é, e clique para abrir a ficha.</p>` },
+  { cena: 'genero',
+    html: () => `<div class="ato">Ato 1 · Quem escreve</div><h2>Quase sempre, uma mulher conta</h2>
+      <p><strong>${P(S.fem, N)}</strong> das histórias têm uma mulher como protagonista. Homens são ${P(S.masc, N)}, e casais ou grupos, ${P(S.casal, N)}.</p>`,
+    sentido: () => `Na prática, o Picolé de Limão é um quadro de histórias vividas por mulheres. Os padrões a seguir descrevem, sobretudo, os conflitos que elas relatam.` },
+  { cena: 'vilao',
+    html: () => `<div class="ato">Ato 2 · O vilão</div><h2>O perigo mora em casa</h2>
+      <p>Em <strong>${P(S.parc, N)}</strong> das histórias quem apronta é o parceiro ou parceira: só o <em class="f">marido</em> aparece em ${P(S.mar, N)}, e namorados, ex, esposas e noivos somam o resto. Parentes vêm bem atrás (${P(S.fam, N)}), e só ${P(S.semV, N)} não têm um vilão claro.</p>`,
+    sentido: () => `O conflito típico do quadro não vem de estranhos, mas de quem divide a vida afetiva com quem conta. Mais da metade dos relatos é sobre um relacionamento que deu errado; a família é a segunda fonte de conflito.` },
+  { cena: 'ambiente',
+    html: () => `<div class="ato">Ato 2 · O lugar</div><h2>E o conflito acontece dentro de casa</h2>
+      <p>Aqui a pergunta é <strong>onde a história se passa</strong>, não quem é o vilão. <strong>${P(S.casa, N)}</strong> das histórias acontecem em casa, e nelas o vilão é o <em class="f">parceiro</em> em ${P(S.casaParc, S.casa)} dos casos. Quando a história se passa no ambiente da família estendida, o vilão costuma ser um parente (${P(S.feFam, S.fe)}).</p>`,
+    sentido: () => `Vilão e lugar andam juntos: o conflito com o parceiro acontece dentro de casa, e o conflito com parentes, no círculo da família. São histórias de convivência, não de encontros ocasionais.` },
+  { cena: 'sk1',
+    html: () => `<div class="ato">Ato 3 · O desfecho</div><h2>Do marido dá para se livrar; da família, nem tanto</h2>
+      <p>Quando o vilão é o <em class="f">marido</em>, a protagonista vence em <strong>${P(S.marVenc, S.mar)}</strong> dos casos e perde em só ${P(S.marPerd, S.mar)}. Contra a <strong>família</strong>, vence em ${P(S.famVenc, S.fam)}; o mais comum é a história ficar <strong>em aberto</strong> (${P(S.famAberto, S.fam)}), ou seja, o relato termina sem uma conclusão.</p>`,
+    sentido: () => `Quando o problema é o marido, existe uma saída, a separação, e a protagonista costuma resolver a situação a seu favor. Com a família, romper é mais difícil, e a história tende a ficar sem solução. É uma hipótese: os dados mostram a diferença, não a causa.`,
+    ex: () => btnEx(ancora('familia')) },
+  { cena: 'sk2',
+    html: () => `<div class="ato">Ato 3 · O final</div><h2>Ganhar não é ser feliz</h2>
+      <p>A protagonista vence em <strong>${P(S.venc, N)}</strong> das histórias, mas só <strong>${P(S.sim, N)}</strong> terminam com um final feliz sem ressalvas. Das <em class="f">vitórias</em>, ${P(S.vencAgri, S.venc)} são <strong>agridoces</strong>.</p>`,
+    sentido: () => `Vencer e terminar bem são coisas diferentes. Muitas vitórias vêm com uma perda junto, como o fim de um casamento ou de uma relação familiar. Boa parte do quadro é sobre esse custo.`,
+    ex: () => btnEx(ancora('abertura'), 'Como o Rubens') },
+  { cena: 'sk3',
+    html: () => `<div class="ato">Ato 4 · A Déia</div><h2>A Déia torce, mas o placar pesa</h2>
+      <p>Ela apoia quem conta em <strong>${P(S.apoio, N)}</strong> das histórias. Esse apoio acompanha o desfecho: <strong>${P(S.apoioVenc, S.venc)}</strong> quando a protagonista vence, <strong>${P(S.apoioPerd, S.perd)}</strong> quando <em class="f">perde</em>. Nas derrotas, ela fica dividida em ${P(S.divPerd, S.perd)} dos casos.</p>`,
+    sentido: () => `A Déia quase sempre acolhe quem escreve, mas o apoio diminui quando a história termina mal. Pode ser um viés de resultado (julgar a decisão pelo que aconteceu depois) ou um efeito do modelo ao classificar a fala dela. Só ouvindo os episódios dá para separar uma coisa da outra.` },
+  { cena: 'sk4',
+    html: () => `<div class="ato">Ato 4 · Sem culpado</div><h2>Quando não há vilão, sobra para quem conta</h2>
+      <p>Nas ${fmt(S.semV)} histórias <em class="f">sem vilão</em>, o apoio da Déia cai para <strong>${P(S.apoioSemV, S.semV)}</strong> e a crítica aberta sobe para <strong>${P(S.critSemV, S.semV)}</strong>, contra ${P(S.critComV, S.comV)} quando há alguém a quem culpar.</p>`,
+    sentido: () => `Sem alguém a quem atribuir a culpa, a avaliação recai sobre as escolhas de quem conta. É nesses relatos que a Déia mais critica a própria protagonista.`,
+    ex: () => btnEx(ancora('semVilao')) },
+  { cena: 'ice',
+    html: () => `<div class="ato">Ato 5 · Os temas</div><h2>Por baixo da superfície, dinheiro</h2>
+      <p><em class="f">Dinheiro</em> é o tema principal de só ${P(S.dinP, N)} das histórias, mas aparece em <strong>${P(S.dinT, N)}</strong> delas. Justiça/polícia quase nunca é o assunto (${P(S.jusP, N)}), mas está no fundo de ${P(S.jusT, N)}; saúde, em ${P(S.saudeT, N)}. Acima da linha d'água, o tema principal; abaixo, onde ele aparece como pano de fundo.</p>`,
+    sentido: () => `Olhar só o tema principal esconde o que move as histórias. Dinheiro raramente é o assunto central, mas acompanha boa parte dos conflitos, muitas vezes junto com família ou golpes. Justiça/polícia e saúde seguem o mesmo padrão: são pano de fundo frequente, não o assunto principal.`,
+    ex: () => btnEx(ancora('dinheiro')) },
+  { cena: 'intensidade',
+    html: () => `<div class="ato">Ato 6 · A intensidade</div><h2>A intensidade só cai quando não há vilão</h2>
+      <p>A intensidade média é <strong>${dec(S.media)} de 5</strong>, mas a escala diz pouco: <strong>${P(S.nota4, N)}</strong> das histórias levaram exatamente nota 4. O contraste que resiste: sem vilão, a média cai para <strong>${dec(S.mediaSemV)}</strong>, contra ${dec(S.mediaComV)} quando há vilão.</p>`,
+    sentido: () => `Quase todo relato do quadro é sério: na régua usada, nota 4 significa rompimento, prejuízo financeiro grande ou traição descoberta. Como quase tudo fica entre 3 e 5, a nota sozinha separa pouco as histórias. Os relatos leves são exceção e, em geral, não têm vilão: das ${S.notas1} histórias com nota 1, ${S.notas1SemV} não têm vilão.`,
+    ex: () => btnEx(ancora('calma'), 'Uma nota 1') },
+];
+
+/* ================= palco: unidades (1 episódio = 1 forma) ================= */
+const svg = $('svg'), gUni = $('g-uni'), gAnot = $('g-anot'), gSk = $('g-sk'), gIce = $('g-ice'), palco = $('palco');
+const NS = 'http://www.w3.org/2000/svg';
+let W = 800, H = 600, cenaAtual = -1;
+const unidades = D.map((r, i) => {
+  const el = document.createElementNS(NS, 'rect');
+  el.setAttribute('width', 1); el.setAttribute('height', 1); el.setAttribute('rx', .18);
+  el.setAttribute('class', 'u'); el.dataset.i = i; el.dataset.tip = r._nome;
+  el.style.transitionDelay = ((i * 7919) % 220) + 'ms';
+  el.style.opacity = 0;
+  gUni.appendChild(el);
+  return el;
+});
+const cssv = v => `var(${v})`;
+
+function grade(n, w, h) {
+  let s = Math.max(3, Math.floor(Math.sqrt(w * h / n)));
+  while (s > 3 && Math.ceil(n / Math.floor(w / s)) * s > h) s--;
+  const cols = Math.max(1, Math.floor(w / s));
+  return { s, cols, rows: Math.ceil(n / cols) };
+}
+function quebra(txt, max = 12) {
+  const pal = String(txt).split(' '); const linhas = [];
+  pal.forEach(p => { const u = linhas[linhas.length - 1]; if (u && (u + ' ' + p).length <= max) linhas[linhas.length - 1] = u + ' ' + p; else linhas.push(p); });
+  return linhas;
+}
+const txt = (x, y, s, cls = '', anchor = 'middle', extra = '') => `<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}" ${extra}>${esc(s)}</text>`;
+const txtL = (x, y, linhas, cls = '', anchor = 'middle', lh = 14) => `<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}">${linhas.map((l, k) => `<tspan x="${x}" dy="${k ? lh : 0}">${esc(l)}</tspan>`).join('')}</text>`;
+
+function legenda(itens, y = 14) {
+  let x = 0, h = '';
+  itens.forEach(([cor, rot]) => { h += `<rect x="${x}" y="${y - 10}" width="11" height="11" rx="2" style="fill:${cor}"></rect>` + txt(x + 16, y, rot, 'forte', 'start'); x += 26 + rot.length * 7.2; });
+  return h;
+}
+
+// Layout 1: waffle de todas as histórias
+function layWaffle({ cor, ordem, topo = 30 }) {
+  const ids = D.map((_, i) => i);
+  if (ordem) ids.sort((a, b) => ordem(D[a]) - ordem(D[b]) || a - b);
+  const h = H - topo - 6, { s, cols, rows } = grade(N, W, h);
+  const ox = (W - cols * s) / 2, oy = topo + (h - rows * s) / 2, pos = [];
+  ids.forEach((i, k) => { pos[i] = { x: ox + (k % cols) * s, y: oy + Math.floor(k / cols) * s, s: s * .84, c: cor(D[i]), o: 1 }; });
+  return pos;
+}
+// Layout 2: colunas de unidades (um bloco por categoria)
+function layColunas({ chave, ordem, cor, prio, rot }) {
+  const grupos = {}; ordem.forEach(k => grupos[k] = []);
+  D.forEach((r, i) => { const k = chave(r); (grupos[k] || (grupos[k] = [])).push(i); });
+  const k = ordem.length, cw = W / k, rodape = 48, topo = 34, gap = Math.min(18, cw * .14);
+  const maxc = Math.max(...ordem.map(c => grupos[c].length));
+  let s = 16;
+  for (; s > 2; s -= .5) { const c = Math.floor((cw - gap) / s); if (c >= 1 && Math.ceil(maxc / c) * s <= H - rodape - topo) break; }
+  const c = Math.max(1, Math.floor((cw - gap) / s)), base = H - rodape, pos = [];
+  let an = '';
+  ordem.forEach((g, j) => {
+    const ids = grupos[g].slice().sort((a, b) => (prio ? prio(D[a]) - prio(D[b]) : 0) || a - b);
+    const x0 = j * cw + (cw - c * s) / 2;
+    ids.forEach((i, n) => { pos[i] = { x: x0 + (n % c) * s, y: base - (Math.floor(n / c) + 1) * s, s: s * .84, c: cor(D[i]), o: 1 }; });
+    const topoCol = base - Math.ceil(ids.length / c) * s;
+    an += txt(j * cw + cw / 2, topoCol - 8, P(ids.length, N), 'grande');
+    an += txtL(j * cw + cw / 2, base + 17, quebra(rot(g), Math.max(8, Math.floor(cw / 7.5))), 'forte');
+  });
+  an += `<line x1="0" x2="${W}" y1="${base + 2}" y2="${base + 2}" style="stroke:var(--axis)"></line>`;
+  return { pos, an };
+}
+// Layout 3: grade de intensidade (linhas = grupo de vilão, colunas = nota)
+function layIntensidade() {
+  const grupos = ORD.vp.map(g => ({ g, rows: D.filter(r => r.vp === g) })).filter(x => x.rows.length);
+  grupos.forEach(x => x.m = media(x.rows));
+  grupos.sort((a, b) => b.m - a.m);
+  const estreito = W < 560, lw = estreito ? 78 : 132, rw = estreito ? 40 : 64, topo = 30;
+  const rh = (H - topo) / grupos.length, cw = (W - lw - rw) / 5;
+  let maxc = 0; grupos.forEach(x => [1,2,3,4,5].forEach(n => { maxc = Math.max(maxc, x.rows.filter(r => r.i === n).length); }));
+  let s = 10;
+  for (; s > 1.5; s -= .25) { const c = Math.floor((cw - 8) / s); if (c >= 1 && Math.ceil(maxc / c) * s <= rh - 10) break; }
+  const c = Math.max(1, Math.floor((cw - 8) / s)), pos = [];
+  let an = [1,2,3,4,5].map(n => txt(lw + (n - .5) * cw, 16, n === 1 ? '1 · leve' : n === 5 ? '5 · grave' : String(n), 'forte')).join('');
+  if (!estreito) an += txt(W, 16, 'média', 'forte', 'end');
+  grupos.forEach((x, j) => {
+    const y0 = topo + j * rh, yb = y0 + rh - 4;
+    [1,2,3,4,5].forEach(n => {
+      x.rows.filter(r => r.i === n).forEach((r, k) => {
+        pos[r._i] = { x: lw + (n - 1) * cw + 4 + (k % c) * s, y: yb - (Math.floor(k / c) + 1) * s, s: s * .84, c: x.g === 'sem_vilao' ? cssv('--foco') : cssv('--uni'), o: 1 };
+      });
+    });
+    an += `<line x1="0" x2="${W}" y1="${yb + 2}" y2="${yb + 2}" style="stroke:var(--line)"></line>`;
+    an += txtL(0, yb - rh / 2 + 4, quebra(curto(x.g), estreito ? 9 : 16), x.g === 'sem_vilao' ? 'forte' : '', 'start');
+    an += txt(W, yb - rh / 2 + 6, dec(x.m), 'grande', 'end');
+  });
+  return { pos, an };
+}
+
+/* Sankey: vilão → desfecho → final → Déia */
+// cada passo mostra só as duas colunas da sua pergunta (ver CENAS sk1–sk4)
+let SK_DIMS = ['vf', 'd'];
+const SK_NOME = { vf: 'Vilão', d: 'Desfecho', f: 'Final feliz?', p: 'A Déia' };
+let skGeo = null;
+function sankeyGeo() {
+  const estreito = W < 560, nodeW = 10, L0 = estreito ? 96 : 118, R = estreito ? 70 : 122, topo = 30, pad = estreito ? 4 : 7;
+  const xs = SK_DIMS.map((_, i) => L0 + i * (W - L0 - R - nodeW) / (SK_DIMS.length - 1));
+  const cols = SK_DIMS.map(dim => ORD[dim].map(k => ({ k, ids: D.filter(r => String(r[dim]) === k).map(r => r._i) })).filter(n => n.ids.length));
+  const nmax = Math.max(...cols.map(c => c.length));
+  const esc_ = (H - topo - 6 - pad * (nmax - 1)) / N;
+  cols.forEach((c, i) => {
+    const alt = N * esc_ + pad * (c.length - 1); let y = topo + (H - topo - 6 - alt) / 2;
+    c.forEach(n => { n.x = xs[i]; n.y0 = y; n.h = n.ids.length * esc_; y += n.h + pad; n.out = 0; n.inn = 0; });
+  });
+  const links = [];
+  for (let i = 0; i < SK_DIMS.length - 1; i++) {
+    const A = cols[i], B = cols[i + 1];
+    A.forEach(a => B.forEach(b => {
+      const ids = a.ids.filter(x => String(D[x][SK_DIMS[i + 1]]) === b.k);
+      if (ids.length) links.push({ i, a, b, ids, h: ids.length * esc_ });
+    }));
+    links.filter(l => l.i === i).forEach(l => { l.sy = l.a.y0 + l.a.out; l.a.out += l.h; });
+    B.forEach(b => links.filter(l => l.i === i && l.b === b).sort((p, q) => A.indexOf(p.a) - A.indexOf(q.a)).forEach(l => { l.ty = b.y0 + b.inn; b.inn += l.h; }));
+  }
+  return { cols, links, esc_, nodeW, xs, estreito };
+}
+function faixa(x0, y0, x1, y1, h) {
+  const xm = (x0 + x1) / 2;
+  return `M${x0},${y0}C${xm},${y0} ${xm},${y1} ${x1},${y1}L${x1},${y1 + h}C${xm},${y1 + h} ${xm},${y0 + h} ${x0},${y0 + h}Z`;
+}
+function desenhaSankey() {
+  skGeo = sankeyGeo();
+  const { cols, links, nodeW, estreito } = skGeo;
+  let h = '';
+  for (let i = 0; i < SK_DIMS.length - 1; i++) {
+    h += `<g class="sk-lk" data-c="${i}">` + links.filter(l => l.i === i).map(l =>
+      `<path d="${faixa(l.a.x + nodeW, l.sy, l.b.x, l.ty, l.h)}" data-sk="${i}|${l.a.k}|${l.b.k}" data-tip="${esc(`${curto(l.a.k)} → ${curto(l.b.k)}: ${l.ids.length} histórias (${P(l.ids.length, l.a.ids.length)} de ${curto(l.a.k)})`)}"></path>`).join('') + '</g>';
+  }
+  cols.forEach((c, i) => {
+    h += `<g class="sk-col" data-c="${i}">` + txt(c[0].x + (i ? nodeW / 2 : nodeW), 14, SK_NOME[SK_DIMS[i]], 'forte', i ? 'middle' : 'end');
+    c.forEach(n => {
+      const cor = COR[SK_DIMS[i]] ? `var(${COR[SK_DIMS[i]][n.k][0]})` : cssv('--uni');
+      h += `<rect x="${n.x}" y="${n.y0}" width="${nodeW}" height="${Math.max(1, n.h)}" style="fill:${cor};stroke:var(--ink);stroke-width:.6px" data-sk="n|${i}|${n.k}" data-tip="${esc(`${lab(n.k)}: ${n.ids.length} histórias (${P(n.ids.length, N)})`)}"></rect>`;
+      const ym = n.y0 + n.h / 2 + 4, rot = `${curto(n.k)} ${n.ids.length}`;
+      const ext = `data-sk="n|${i}|${n.k}"` + (estreito ? ' style="font-size:10.5px"' : '');
+      if (n.h >= (estreito ? 9 : 11) || i === 0) h += i === 0 ? txt(n.x - 6, ym, rot, 'halo', 'end', ext) : txt(n.x + nodeW + 5, ym, rot, 'halo', 'start', ext);
+    });
+    h += '</g>';
+  });
+  h += '<g class="sk-hl" id="sk-hl"></g>';
+  gSk.innerHTML = h;
+}
+let skCols = 2, skSel = null;
+function realceSankey(colsVis, pred) {
+  skCols = colsVis;
+  gSk.querySelectorAll('.sk-col').forEach(g => g.classList.toggle('vis', +g.dataset.c < colsVis));
+  gSk.querySelectorAll('.sk-lk').forEach(g => g.classList.toggle('vis', +g.dataset.c < colsVis - 1));
+  const { links, nodeW } = skGeo;
+  $('sk-hl').innerHTML = pred ? links.filter(l => l.i < colsVis - 1).map(l => {
+    const n = l.ids.filter(x => pred(D[x])).length;
+    return n ? `<path d="${faixa(l.a.x + nodeW, l.sy, l.b.x, l.ty, n * skGeo.esc_)}"></path>` : '';
+  }).join('') : '';
+}
+
+// O que cada categoria significa (definições do prompt de extração, em atributos/llm_extracao.py)
+const DEF = {
+  vf: { marido: 'o vilão é o marido de quem conta.', outro_parceiro: 'o vilão é namorado(a), ex, esposa ou noivo(a) de quem conta.',
+    familia: 'o vilão é um parente: mãe, pai, irmãos, sogros, filhos ou outros.', amizade: 'o vilão é um amigo ou amiga de quem conta.',
+    trabalho: 'o vilão é chefe, colega de trabalho ou uma empresa/instituição.', outros: 'o vilão é um vizinho, um desconhecido ou outro papel.',
+    sem_vilao: 'a história não tem um antagonista claro.' },
+  d: { protagonista_venceu: 'a história termina a favor de quem conta.', protagonista_perdeu: 'a história termina contra quem conta.',
+    acordo: 'os envolvidos chegam a um acordo.', em_aberto: 'o relato termina sem conclusão.', ambos_perderam: 'todos os envolvidos saem perdendo.' },
+  f: { sim: 'quem conta termina bem: feliz, aliviada ou em paz.', nao: 'quem conta termina mal.',
+    agridoce: 'quem conta ganhou algo, mas perdeu algo importante.', em_aberto: 'o relato termina sem conclusão, então não dá para dizer se terminou bem.' },
+  p: { apoia_protagonista: 'a Déia fica do lado de quem conta.', dividida: 'a Déia apoia quem conta em alguns pontos e critica em outros.',
+    zona_cinza: 'a Déia diz que não há certo e errado claro, ou devolve a pergunta aos ouvintes.', neutra: 'a Déia só narra, sem opinar.',
+    critica_protagonista: 'a Déia critica quem conta.' },
+};
+const defin = (c, k) => { const t = (DEF[SK_DIMS[c]] || {})[k]; return t ? `<p class="def"><b>${esc(curto(k))}</b> (${SK_NOME[SK_DIMS[c]].toLowerCase()}): ${esc(t)}</p>` : ''; };
+function selecionaSankey(chave) {
+  // chave: "n|col|categoria" (nome/barra) ou "col|origem|destino" (fluxo); clicar de novo volta ao destaque do texto
+  const caixa = document.querySelector('.passo-h.ativo .sk-info');
+  if (!chave || (skSel && skSel.chave === chave)) {
+    skSel = null; realceSankey(SK_DIMS.length, CENAS[PASSOS[cenaAtual].cena]().sk[1]);
+    gSk.querySelectorAll('.sk-sel').forEach(e => e.classList.remove('sk-sel'));
+    if (caixa) caixa.hidden = true; return;
+  }
+  const p = chave.split('|');
+  let pred, titulo, filtros, cols, defs;
+  if (p[0] === 'n') { const c = +p[1], k = p[2]; pred = r => String(r[SK_DIMS[c]]) === k; titulo = lab(k); filtros = { [SK_DIMS[c]]: k }; cols = [c]; defs = defin(c, k); }
+  else { const c = +p[0], a = p[1], b = p[2]; pred = r => String(r[SK_DIMS[c]]) === a && String(r[SK_DIMS[c + 1]]) === b; titulo = `${curto(a)} → ${curto(b)}`; filtros = { [SK_DIMS[c]]: a, [SK_DIMS[c + 1]]: b }; cols = [c, c + 1]; defs = defin(c, a) + defin(c + 1, b); }
+  const rows = D.filter(pred);
+  skSel = { chave, titulo, ids: rows.map(r => r._i), filtros };
+  realceSankey(skCols, pred);
+  gSk.querySelectorAll('.sk-sel').forEach(e => e.classList.remove('sk-sel'));
+  gSk.querySelectorAll(`[data-sk="${chave}"]`).forEach(e => { if (e.tagName === 'rect' || e.tagName === 'path') e.classList.add('sk-sel'); });
+  if (!caixa) return;
+  const linhas = SK_DIMS.slice(0, skCols).map((dim, c) => {
+    if (cols.includes(c)) return '';
+    const cnt = contar(rows, dim), top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    return `<li><b>${SK_NOME[SK_DIMS[c]]}:</b> ${top.map(([k, n]) => `${esc(curto(k))} ${P(n, rows.length)}`).join(' · ')}</li>`;
+  }).join('');
+  caixa.innerHTML = `${defs}${linhas ? `<ul>${linhas}</ul>` : ''}
+    <div class="acoes"><button data-sklista="1">Ler as ${fmt(rows.length)} histórias</button><button data-skvolta="1">Voltar ao destaque do texto</button></div>`;
+  caixa.hidden = false;
+}
+
+/* Iceberg dos temas */
+function desenhaIceberg() {
+  const k = W < 420 ? 5 : W < 700 ? 7 : 10;
+  const temas = Object.keys(L).filter(t => D.some(r => r.tm === t || r.ts.includes(t)))
+    .map(t => ({ t, p: conta(D, r => r.tm === t), tot: conta(D, r => r._temas.includes(t)) }))
+    .sort((a, b) => b.tot - a.tot).slice(0, k);
+  temas.forEach(x => x.s = x.tot - x.p);
+  const topo = 46, rod = 46, cw = W / k, bw = Math.min(46, cw * .6);
+  const maxA = Math.max(...temas.map(x => x.p)), maxB = Math.max(...temas.map(x => x.s));
+  const e = (H - topo - rod - 30) / (maxA + maxB), wl = topo + 14 + maxA * e;
+  let h = `<rect x="0" y="${wl}" width="${W}" height="${H - rod - wl}" style="fill:var(--agua)"></rect>`;
+  h += `<line x1="0" x2="${W}" y1="${wl}" y2="${wl}" style="stroke:var(--ink);stroke-dasharray:4 3"></line>`;
+  if (W >= 700) h += `<line x1="${W - 118}" x2="${W - 92}" y1="10" y2="10" style="stroke:var(--ink);stroke-dasharray:4 3"></line>` + txt(W, 14, "linha d'água", 'forte', 'end');
+  h += legenda([[cssv('--uni'), 'acima: tema principal'], ['color-mix(in oklab, var(--uni) 35%, var(--agua))', 'abaixo: só como pano de fundo']], 14);
+  temas.forEach((x, j) => {
+    const cx = j * cw + cw / 2, foco = x.t === 'dinheiro';
+    const cA = foco ? cssv('--foco') : cssv('--uni'), cB = foco ? cssv('--foco2') : 'color-mix(in oklab, var(--uni) 35%, var(--agua))';
+    const tip = `${lab(x.t)}: principal em ${x.p}, presente em ${x.tot} histórias (${P(x.tot, N)})`;
+    h += `<rect x="${cx - bw / 2}" y="${wl - x.p * e}" width="${bw}" height="${Math.max(1, x.p * e)}" rx="2" style="fill:${cA}" data-ice="${x.t}" data-tip="${esc(tip)}"></rect>`;
+    h += `<rect x="${cx - bw / 2}" y="${wl}" width="${bw}" height="${Math.max(1, x.s * e)}" rx="2" style="fill:${cB}" data-ice="${x.t}" data-tip="${esc(tip)}"></rect>`;
+    h += txt(cx, wl - x.p * e - 5, x.p, foco ? 'forte' : '');
+    h += txt(cx, wl + x.s * e + 14, '+' + x.s, foco ? 'forte' : '');
+    h += `<g style="font-size:${cw < 80 ? 10 : 12}px">` + txtL(cx, H - rod + 16, quebra(lab(x.t), Math.max(7, Math.floor(cw / 7))), foco ? 'forte' : '', 'middle', 13) + '</g>';
+  });
+  gIce.innerHTML = h;
+}
+
+/* Etapa 0: áudio → texto → ficha */
+function desenhaPipe() {
+  const r = ancora('abertura'); if (!r) return;
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const barras = Array.from({ length: 48 }, (_, k) => `<i style="height:${12 + Math.abs(Math.sin(k / 3.1)) * 60 * rnd() + 8 * rnd()}%"></i>`).join('');
+  const pips = `<span class="pips">${[1,2,3,4,5].map(k => `<i class="${k <= r.i ? 'f' : ''}"></i>`).join('')}</span>`;
+  $('pipe').innerHTML = `
+    <div class="pcard"><div class="et">1 · Áudio</div><h4>Episódio no YouTube</h4><div class="onda" aria-hidden="true">${barras}</div><small>Relato enviado por ouvinte e lido pela Déia.</small></div>
+    <div class="pcard"><div class="et">2 · Texto (Whisper)</div><h4>Transcrição automática</h4><div class="trans">…${esc(r.ed)}… <mark>${esc(r.ev)}</mark>…</div><small>Erros de transcrição passam adiante. Por isso guardamos o trecho original.</small></div>
+    <div class="pcard"><div class="et">3 · Ficha (modelo de linguagem)</div><h4>As mesmas perguntas para todas</h4>
+      <dl><dt>Vilão</dt><dd>${esc(lab(r.v))}</dd><dt>Desfecho</dt><dd>${esc(curto(r.d))}</dd><dt>Final</dt><dd>${esc(lab(r.f))}</dd><dt>Déia</dt><dd>${esc(curto(r.p))}</dd><dt>Tema</dt><dd>${esc(lab(r.tm))}</dd><dt>Drama</dt><dd>${pips}</dd></dl></div>`;
+}
+
+/* Cenas */
+const CENAS = {
+  pipe: () => ({ pipe: true }),
+  waffle: () => ({ pos: layWaffle({ cor: r => r.id === ANCORAS.abertura ? cssv('--foco') : cssv('--uni') }), an: legenda([[cssv('--uni'), '1 história'], [cssv('--foco'), 'a do Rubens']]) }),
+  genero: () => {
+    const ordG = { feminino: 0, masculino: 1, casal_ou_grupo: 2, nao_identificado: 3 };
+    return { pos: layWaffle({ cor: r => `var(${(COR.g[r.g] || COR.g.nao_identificado)[0]})`, ordem: r => ordG[r.g] ?? 4 }),
+      an: legenda([[cssv('--gf'), `Mulher ${P(S.fem, N)}`], [cssv('--gm'), `Homem ${P(S.masc, N)}`], [cssv('--gg'), `Casal/grupo ${P(S.casal, N)}`]]) };
+  },
+  vilao: () => {
+    const { pos, an } = layColunas({ chave: r => r.vp, ordem: ORD.vp, rot: curto, prio: r => r.vf === 'marido' ? 0 : 1,
+      cor: r => r.vf === 'marido' ? cssv('--foco') : r.vf === 'outro_parceiro' ? cssv('--foco2') : cssv('--uni') });
+    return { pos, an: an + legenda([[cssv('--foco'), 'marido'], [cssv('--foco2'), 'outros parceiros'], [cssv('--uni'), 'demais']]) };
+  },
+  ambiente: () => {
+    const amb = r => ['casa', 'familia_estendida', 'trabalho'].includes(r.a) ? r.a : 'outros_lugares';
+    const { pos, an } = layColunas({ chave: amb, ordem: ['casa', 'familia_estendida', 'trabalho', 'outros_lugares'], rot: curto,
+      cor: r => r.vp === 'parceiro' ? cssv('--foco') : r.vf === 'familia' ? cssv('--uni') : cssv('--uni-off'), prio: r => r.vp === 'parceiro' ? 0 : r.vf === 'familia' ? 1 : 2 });
+    return { pos, an: an + legenda([[cssv('--foco'), 'vilão é parceiro(a)'], [cssv('--uni'), 'vilão é parente'], [cssv('--uni-off'), 'outros']]) };
+  },
+  sk1: () => ({ sk: [['vf', 'd'], r => r.vf === 'marido'] }),
+  sk2: () => ({ sk: [['d', 'f'], r => r.d === 'protagonista_venceu'] }),
+  sk3: () => ({ sk: [['d', 'p'], r => r.d === 'protagonista_perdeu'] }),
+  sk4: () => ({ sk: [['vf', 'p'], r => r.vf === 'sem_vilao'] }),
+  ice: () => ({ ice: true }),
+  intensidade: () => layIntensidade(),
+  cautela: () => ({ pos: layWaffle({ cor: r => r.i === 4 ? cssv('--foco') : cssv('--uni-off'), ordem: r => r.i === 4 ? 0 : 1 }),
+    an: legenda([[cssv('--foco'), `nota 4: ${P(S.nota4, N)}`], [cssv('--uni-off'), 'outras notas']]) }),
+};
+const ROTULO_CENA = { pipe: 'Do áudio à ficha', waffle: 'Todas as histórias', genero: 'Quem protagoniza', vilao: 'Histórias por grupo de vilão', ambiente: 'Histórias por ambiente', sk1: 'Fluxo vilão → desfecho', sk2: 'Fluxo desfecho → final feliz', sk3: 'Fluxo desfecho → posição da Déia', sk4: 'Fluxo vilão → posição da Déia', ice: 'Temas principais e de fundo', intensidade: 'Intensidade por grupo de vilão', cautela: 'Histórias com nota 4' };
+
+function aplicaCena(idx, semTransicao = false) {
+  cenaAtual = idx;
+  const nome = PASSOS[idx].cena, c = CENAS[nome]();
+  if (semTransicao) { palco.classList.add('sem-trans'); requestAnimationFrame(() => requestAnimationFrame(() => palco.classList.remove('sem-trans'))); }
+  svg.setAttribute('aria-label', ROTULO_CENA[nome]);
+  $('pipe').classList.toggle('on', !!c.pipe);
+  svg.classList.toggle('sem-u', !c.pos);
+  unidades.forEach((el, i) => {
+    const p = c.pos && c.pos[i];
+    if (p) { el.style.transform = `translate(${p.x}px,${p.y}px) scale(${p.s})`; el.style.fill = p.c; el.style.opacity = p.o; }
+    else el.style.opacity = 0;
+  });
+  gAnot.innerHTML = c.an || '';
+  gIce.style.display = c.ice ? '' : 'none';
+  if (c.ice) desenhaIceberg();
+  gSk.style.display = c.sk ? '' : 'none';
+  if (c.sk) {
+    if (!skGeo || SK_DIMS.join() !== c.sk[0].join()) { SK_DIMS = c.sk[0]; desenhaSankey(); }
+    skSel = null; gSk.querySelectorAll('.sk-sel').forEach(e => e.classList.remove('sk-sel'));
+    realceSankey(SK_DIMS.length, c.sk[1]);
+  }
+  document.querySelectorAll('.passo-h').forEach((p, k) => { p.classList.toggle('ativo', k === idx); p.classList.toggle('passou', k < idx); });
+}
+function medePalco() {
+  const b = palco.getBoundingClientRect();
+  W = Math.max(280, b.width); H = Math.max(260, b.height);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  skGeo = null; if (gSk.innerHTML) desenhaSankey();
+}
+
+/* ================= explorador ================= */
+const estado = { f: {}, busca: '', mostrar: 24, abertos: {}, tocou: false };
+const vals = (r, dim) => dim === 'ts' ? r.ts : dim === 'tt' ? r._tt : [String(r[dim])];
 function filtrar(exceto = []) {
   const ex = Array.isArray(exceto) ? exceto : [exceto];
   const b = norm(estado.busca.trim());
@@ -336,30 +911,25 @@ function filtrar(exceto = []) {
     return !b || r._busca.includes(b);
   });
 }
-function contar(rows, dim) {
-  const c = {};
-  rows.forEach(r => vals(r, dim).forEach(v => { c[v] = (c[v] || 0) + 1; }));
-  return c;
-}
+function contar(rows, dim) { const c = {}; rows.forEach(r => vals(r, dim).forEach(v => { c[v] = (c[v] || 0) + 1; })); return c; }
 function alternar(dim, val) {
   if (estado.f[dim] === val) delete estado.f[dim]; else estado.f[dim] = val;
-  estado.mostrar = 24;
-  render();
+  if (dim === 'vp') delete estado.f.v; if (dim === 'v') delete estado.f.vp;
+  estado.mostrar = 24; estado.tocou = true; render();
+}
+function aplicarFiltros(f, rolar = true) {
+  estado.f = { ...f }; estado.busca = ''; $('busca').value = ''; estado.mostrar = 24; estado.tocou = true; render();
+  if (rolar) $('explorar').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 
-/* ---------- gráficos ---------- */
-function barras(id, dim, { top = 99, fixa = false } = {}) {
+function barras(id, dim, { top = 99 } = {}) {
   const rows = filtrar(dim), c = contar(rows, dim), tot = rows.length, sel = estado.f[dim];
   let ent = Object.entries(c).sort((a, b) => b[1] - a[1] || lab(a[0]).localeCompare(lab(b[0])));
-  if (sel && !c[sel]) ent.push([sel, 0]);
-  const aberto = !!estado.abertos[id];
-  const resto = ent.length - top;
+  const aberto = !!estado.abertos[id], resto = ent.length - top;
   if (!aberto) ent = ent.slice(0, top);
   if (sel && !ent.some(e => e[0] === sel)) ent.push([sel, c[sel] || 0]);
-  const max = Math.max(1, ...ent.map(e => e[1]));
-  const el = $(id);
+  const max = Math.max(1, ...ent.map(e => e[1])), el = $(id);
   el.classList.toggle('sel', !!sel);
-  el.classList.toggle('fixa', fixa);
   el.innerHTML = ent.map(([k, n]) => {
     const tip = `${lab(k)}: ${n} ${n === 1 ? 'história' : 'histórias'} (${pct(n, tot)}% do recorte)`;
     return `<button class="barra ${sel ? (sel === k ? 'on' : 'off') : ''}" data-dim="${dim}" data-val="${esc(k)}" data-tip="${esc(tip)}" aria-pressed="${sel === k}" aria-label="${esc(tip)}">
@@ -372,126 +942,144 @@ function segmentos(id, dim) {
   const rows = filtrar(dim), c = contar(rows, dim), tot = rows.length, sel = estado.f[dim];
   const ordem = ORD[dim].filter(k => c[k] || sel === k);
   const blocos = ordem.map(k => {
-    const n = c[k] || 0, p = pct(n, tot), [bg, fg] = COR[dim][k];
-    const tip = `${lab(k)}: ${n} histórias (${p}%)`;
+    const n = c[k] || 0, p = pct(n, tot), [bg, fg] = COR[dim][k], tip = `${lab(k)}: ${n} histórias (${p}%)`;
     return `<button class="seg ${sel ? (sel === k ? 'on' : 'off') : ''}" style="flex:${n} 1 0;background:var(${bg});color:${fg}" data-dim="${dim}" data-val="${k}" data-tip="${esc(tip)}" aria-pressed="${sel === k}" aria-label="${esc(tip)}">${p >= 7 ? p + '%' : ''}</button>`;
   }).join('');
   const leg = ordem.map(k => `<span><i style="background:var(${COR[dim][k][0]})"></i>${lab(k)} <span class="num" style="color:var(--muted)">${c[k] || 0}</span></span>`).join('');
   $(id).innerHTML = `<div class="seg-bar ${sel ? 'sel' : ''}">${blocos}</div><div class="legenda">${leg}</div>`;
 }
 
-function calor() {
-  const rows = filtrar(['v', 'd']);
-  const cv = contar(rows, 'v');
-  const vil = Object.entries(cv).sort((a, b) => b[1] - a[1]).slice(0, 8).map(e => e[0]);
-  if (estado.f.v && !vil.includes(estado.f.v)) vil.push(estado.f.v);
-  const cols = ORD.d;
-  let h = `<div></div>` + cols.map(d => `<div class="cab">${lab(d)}</div>`).join('');
-  vil.forEach(v => {
-    const rv = rows.filter(r => r.v === v), cd = contar(rv, 'd'), t = rv.length;
-    h += `<div class="rot">${esc(lab(v))} <small class="num">${t}</small></div>`;
-    cols.forEach(d => {
-      const n = cd[d] || 0, p = pct(n, t);
-      const on = estado.f.v === v && estado.f.d === d;
-      const tip = `${lab(v)} → ${lab(d)}: ${n} de ${t} (${p}%)`;
-      h += `<button class="cel ${on ? 'on' : ''}" style="background:color-mix(in oklab, var(--seq1) ${p}%, var(--seq0));color:${p >= 45 ? 'var(--on-hi)' : 'var(--ink)'}" data-par="${v}|${d}" data-tip="${esc(tip)}" aria-label="${esc(tip)}">${n ? p + '%' : '–'}</button>`;
+/* Círculos agrupados (papel do vilão dentro do grupo) */
+function empacota(raios) {
+  const c = raios.map(r => ({ r })), ok = (p, lst) => lst.every(q => Math.hypot(p.x - q.x, p.y - q.y) >= p.r + q.r - 1e-6);
+  c.forEach((p, k) => {
+    if (k === 0) { p.x = 0; p.y = 0; return; }
+    if (k === 1) { p.x = c[0].r + p.r; p.y = 0; return; }
+    const feitos = c.slice(0, k); let best = null;
+    for (let a = 0; a < k; a++) for (let b = a + 1; b < k; b++) {
+      const A = feitos[a], B = feitos[b], ra = A.r + p.r, rb = B.r + p.r, d = Math.hypot(B.x - A.x, B.y - A.y);
+      if (d > ra + rb || d < Math.abs(ra - rb) || !d) continue;
+      const l = (ra * ra - rb * rb + d * d) / (2 * d), hh = Math.sqrt(Math.max(0, ra * ra - l * l));
+      const mx = A.x + l * (B.x - A.x) / d, my = A.y + l * (B.y - A.y) / d;
+      [[mx + hh * (B.y - A.y) / d, my - hh * (B.x - A.x) / d], [mx - hh * (B.y - A.y) / d, my + hh * (B.x - A.x) / d]].forEach(([x, y]) => {
+        const cand = { x, y, r: p.r };
+        if (ok(cand, feitos)) { const dist = Math.hypot(x, y); if (!best || dist < best.d) best = { x, y, d: dist }; }
+      });
+    }
+    if (!best) { const R = Math.max(...feitos.map(q => Math.hypot(q.x, q.y) + q.r)); best = { x: R + p.r, y: 0 }; }
+    p.x = best.x; p.y = best.y;
+  });
+  // recentra o grupo pela caixa envolvente para o raio externo não ficar superestimado
+  const x0 = Math.min(...c.map(q => q.x - q.r)), x1 = Math.max(...c.map(q => q.x + q.r));
+  const y0 = Math.min(...c.map(q => q.y - q.r)), y1 = Math.max(...c.map(q => q.y + q.r));
+  c.forEach(q => { q.x -= (x0 + x1) / 2; q.y -= (y0 + y1) / 2; });
+  const R = Math.max(...c.map(q => Math.hypot(q.x, q.y) + q.r));
+  return { c, R };
+}
+function rotuloCirculo(nome, n, x, y, r) {
+  // escreve o nome dentro do círculo, em até 2 linhas, só se couber; os demais ficam nas etiquetas abaixo do grupo
+  const fs = r > 42 ? 13 : 11, cw = fs * .58;
+  const linhas = quebra(nome, Math.max(4, Math.floor(1.6 * r / cw)));
+  const alt = (linhas.length + 1) * fs * 1.15;
+  if (r < 16 || linhas.length > 2 || alt > 1.7 * r || linhas.some(l => l.length * cw > 1.7 * r)) return '';
+  const y0 = y - alt / 2 + fs * .9;
+  return `<text x="${x}" y="${y0}" text-anchor="middle" style="font-size:${fs}px">${linhas.map((l, k) => `<tspan x="${x}" dy="${k ? fs * 1.15 : 0}">${esc(l)}</tspan>`).join('')}<tspan x="${x}" dy="${fs * 1.15}" style="font-weight:500">${n}</tspan></text>`;
+}
+function pack() {
+  const el = $('g-pack'), w = Math.max(280, el.clientWidth || 600);
+  const rows = filtrar(['v', 'vp']), cv = contar(rows, 'v'), tot = rows.length, selV = estado.f.v, selG = estado.f.vp;
+  const grupos = ORD.vp.map(g => {
+    const papeis = Object.entries(cv).filter(([v]) => grupoVilao(v) === g || (g === 'parceiro' && ['marido', 'outro_parceiro'].includes(grupoVilao(v)))).sort((a, b) => b[1] - a[1]);
+    return { g, papeis, n: papeis.reduce((s, x) => s + x[1], 0) };
+  }).filter(x => x.n);
+  if (!grupos.length) { el.innerHTML = '<div class="dica">Nenhuma história no recorte.</div>'; return; }
+  // mesma escala para todos os grupos: área do círculo proporcional ao número de histórias
+  const base = grupos.map(x => empacota(x.papeis.map(p => Math.sqrt(p[1]))));
+  const maiorD = Math.max(...base.map(b => 2 * b.R)), GAP = 26, MINW = 132;
+  // tenta pôr todos os grupos numa linha só (reduzindo a escala); se não couber, deixa quebrar em linhas
+  const largura = kk => base.reduce((s, b) => s + Math.max(2 * b.R * kk + 4, MINW), 0) + GAP * (base.length - 1);
+  let k = Math.min(w < 560 ? w * .78 : 300, 300) / maiorD;
+  while (largura(k) > w && k * maiorD > 170) k *= .96;
+  const umaLinha = largura(k) <= w;
+  const altFixa = umaLinha ? maiorD * k + 4 : 0;
+  el.innerHTML = '<div class="pk-wrap">' + grupos.map((x, j) => {
+    const { c, R } = base[j], Rk = R * k, lado = 2 * Rk + 4, mw = Math.max(lado, MINW);
+    const grupoOff = selG && selG !== x.g;
+    const circ = c.map((q, n) => {
+      const [v, cnt] = x.papeis[n], cls = selV ? (selV === v ? 'on' : 'off') : (grupoOff ? 'off' : '');
+      const cx = Rk + 2 + q.x * k, cy = Rk + 2 + q.y * k, r = q.r * k, tip = `${lab(v)}: ${cnt} histórias (${P(cnt, tot)} do recorte)`;
+      return `<g class="pack-c ${cls}" data-dim="v" data-val="${v}" data-tip="${esc(tip)}" role="button" tabindex="0" aria-label="${esc(tip)}"><circle cx="${cx}" cy="${cy}" r="${Math.max(1.5, r - .75)}"></circle>${rotuloCirculo(lab(v), cnt, cx, cy, r)}</g>`;
+    }).join('');
+    const chips = x.papeis.map(([v, cnt]) => `<button class="pk-c ${selV ? (selV === v ? 'on' : 'off') : (grupoOff ? 'off' : '')}" data-dim="v" data-val="${v}" aria-pressed="${selV === v}">${esc(lab(v))} <b>${cnt}</b></button>`).join('');
+    return `<div class="pk ${selG === x.g ? 'on' : ''}" style="--mw:${mw}px">
+      <div class="pk-svg" style="height:${Math.max(altFixa, lado)}px"><svg width="${lado}" height="${lado}" viewBox="0 0 ${lado} ${lado}" role="group" aria-label="Papéis de vilão: ${esc(lab(x.g))}">${circ}</svg></div>
+      <button class="pk-t" data-dim="vp" data-val="${x.g}" aria-pressed="${selG === x.g}">${esc(curto(x.g))} · ${P(x.n, tot)}</button>
+      <div class="pk-l">${chips}</div></div>`;
+  }).join('') + '</div>';
+}
+
+/* Coocorrência de temas */
+function coocorrencia() {
+  const rows = filtrar('tt'), sel = estado.f.tt;
+  const pres = {}; rows.forEach(r => r._temas.forEach(t => pres[t] = (pres[t] || 0) + 1));
+  const temas = Object.entries(pres).filter(([t]) => t !== 'outro').sort((a, b) => b[1] - a[1]).slice(0, 11).map(e => e[0]);
+  const el = $('g-coo');
+  if (temas.length < 2) { el.innerHTML = '<div class="dica">Poucas histórias no recorte.</div>'; return; }
+  const par = (a, b) => [a, b].sort().join('|'), cp = contar(rows, 'tt');
+  let max = 1; temas.forEach((a, i) => temas.slice(0, i).forEach(b => { max = Math.max(max, cp[par(a, b)] || 0); }));
+  el.style.gridTemplateColumns = `minmax(90px, 140px) repeat(${temas.length}, minmax(34px, 1fr))`;
+  let h = '<div></div>' + temas.map(t => `<div class="cab" title="${esc(lab(t))}">${esc(lab(t))}</div>`).join('');
+  temas.forEach((a, i) => {
+    h += `<div class="rot" title="${esc(lab(a))}">${esc(lab(a))}</div>`;
+    temas.forEach((b, j) => {
+      if (j > i) { h += '<div></div>'; return; }
+      if (j === i) { h += `<div class="diag" title="${esc(lab(a))}: ${pres[a]} histórias">${pres[a]}</div>`; return; }
+      const k = par(a, b), n = cp[k] || 0, p = n / max * 100, tip = `${lab(a)} + ${lab(b)}: ${n} histórias (${P(n, rows.length)} do recorte)`;
+      h += `<button class="cel ${sel === k ? 'on' : ''}" style="background:color-mix(in oklab, var(--seq1) ${p}%, var(--seq0));color:${p >= 50 ? 'var(--on-hi)' : 'var(--ink)'}" data-dim="tt" data-val="${k}" data-tip="${esc(tip)}" aria-label="${esc(tip)}">${n || '–'}</button>`;
     });
   });
-  const el = $('g-calor');
-  el.style.gridTemplateColumns = `minmax(120px, 1.4fr) repeat(${cols.length}, minmax(64px, 1fr))`;
   el.innerHTML = h;
 }
 
-function deiaPorDesfecho() {
-  const rows = filtrar(['p', 'd']);
-  $('g-deia-desf').innerHTML = ORD.d.map(d => {
-    const rd = rows.filter(r => r.d === d), t = rd.length;
-    if (!t) return '';
-    const c = contar(rd, 'p');
-    const segs = ORD.p.filter(k => c[k]).map(k => {
-      const n = c[k], p = pct(n, t), [bg, fg] = COR.p[k];
-      const tip = `${lab(d)} · ${lab(k)}: ${n} de ${t} (${p}%)`;
-      return `<button class="seg" style="flex:${n} 1 0;background:var(${bg});color:${fg}" data-dim="p" data-val="${k}" data-tip="${esc(tip)}" aria-label="${esc(tip)}">${p >= 12 ? p + '%' : ''}</button>`;
-    }).join('');
-    return `<div class="pilha"><div class="rot">${lab(d)}<small class="num">${t} histórias</small></div><div class="seg-bar">${segs}</div></div>`;
-  }).join('');
-  $('leg-deia').innerHTML = ORD.p.map(k => `<span><i style="background:var(${COR.p[k][0]})"></i>${lab(k)}</span>`).join('');
-}
-
-function colunas() {
-  const rows = filtrar('i'), c = contar(rows, 'i'), tot = rows.length, sel = estado.f.i;
-  const max = Math.max(1, ...['1','2','3','4','5'].map(k => c[k] || 0));
-  const el = $('g-int');
-  el.classList.toggle('sel', !!sel);
-  el.innerHTML = ['1','2','3','4','5'].map(k => {
-    const n = c[k] || 0, tip = `Intensidade ${k}: ${n} histórias (${pct(n, tot)}%)`;
-    return `<button class="col ${sel ? (sel === k ? 'on' : 'off') : ''}" data-dim="i" data-val="${k}" data-tip="${esc(tip)}" aria-pressed="${sel === k}" aria-label="${esc(tip)}"><span class="cv">${n}</span><span class="cf" style="height:${n / max * 78}%"></span></button>`;
+/* Facetas de ambiente: unidades de todas as histórias, rosa = no recorte */
+function facetas(rows) {
+  const dentro = new Set(rows.map(r => r._i)), sel = estado.f.a;
+  const amb = Object.entries(contar(D, 'a')).sort((a, b) => b[1] - a[1]).map(e => e[0]);
+  const s = 7, cols = 24;
+  $('g-amb').innerHTML = amb.map(a => {
+    const lst = D.filter(r => r.a === a).sort((x, y) => (dentro.has(y._i) - dentro.has(x._i)) || x._i - y._i);
+    const k = lst.filter(r => dentro.has(r._i)).length, linhas = Math.ceil(lst.length / cols);
+    const us = lst.map((r, n) => `<rect class="uu" x="${(n % cols) * s}" y="${Math.floor(n / cols) * s}" width="${s - 1.4}" height="${s - 1.4}" rx="1" style="fill:${dentro.has(r._i) ? 'var(--foco)' : 'var(--uni-off)'}" data-i="${r._i}" data-tip="${esc(r._nome)}"></rect>`).join('');
+    return `<div class="faceta ${sel === a ? 'on' : ''}"><h4><button data-dim="a" data-val="${a}" aria-pressed="${sel === a}">${esc(lab(a))}</button><span>${k} de ${lst.length}</span></h4>
+      <svg viewBox="0 0 ${cols * s} ${linhas * s}" style="max-width:${cols * s}px" role="img" aria-label="${esc(lab(a))}: ${k} de ${lst.length} histórias no recorte">${us}</svg></div>`;
   }).join('');
 }
 
-function pontos() {
-  const rows = filtrar('tm'), sel = estado.f.tm;
-  const g = {};
-  rows.forEach(r => { if (r.i) (g[r.tm] = g[r.tm] || []).push(r.i); });
-  let ent = Object.entries(g).filter(([k, a]) => a.length >= 5 || k === sel)
-    .map(([k, a]) => [k, a.reduce((s, x) => s + x, 0) / a.length, a.length]).sort((a, b) => b[1] - a[1]);
-  const el = $('g-int-tema');
-  el.classList.toggle('sel', !!sel);
-  if (!ent.length) { el.innerHTML = '<div class="dica">Poucas histórias no recorte para calcular médias.</div>'; return; }
-  el.innerHTML = ent.map(([k, m, n]) => {
-    const tip = `${lab(k)}: média ${m.toFixed(1).replace('.', ',')} em ${n} histórias`;
-    return `<button class="ponto ${sel ? (sel === k ? 'on' : 'off') : ''}" data-dim="tm" data-val="${k}" data-tip="${esc(tip)}" aria-pressed="${sel === k}" aria-label="${esc(tip)}"><span class="pl">${esc(lab(k))}</span><span class="pt"><span class="pd" style="left:${(m - 1) / 4 * 100}%"></span></span><span class="pv">${m.toFixed(1).replace('.', ',')}</span></button>`;
+/* Termômetro: unidades por nota */
+function termometro() {
+  const rows = filtrar('i'), sel = estado.f.i, col = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+  rows.forEach(r => r.i && col[r.i].push(r));
+  const el = $('g-int'), w = Math.max(40, (el.clientWidth || 400) / 5 - 8);
+  const max = Math.max(1, ...Object.values(col).map(a => a.length));
+  let s = 9; for (; s > 1.5; s -= .25) { const c = Math.floor(w / s); if (Math.ceil(max / c) * s <= 190) break; }
+  const c = Math.max(1, Math.floor(w / s)), alt = Math.ceil(max / c) * s;
+  el.innerHTML = [1,2,3,4,5].map(n => {
+    const lst = col[n], k = String(n), cls = sel ? (sel === k ? 'on' : 'off') : '';
+    const us = lst.map((r, j) => `<rect class="uu" x="${(j % c) * s}" y="${alt - (Math.floor(j / c) + 1) * s}" width="${s * .84}" height="${s * .84}" rx="1" style="fill:${sel && sel !== k ? 'var(--uni-off)' : 'var(--uni)'}" data-i="${r._i}" data-tip="${esc(r._nome)}"></rect>`).join('');
+    return `<div class="int-col ${cls}"><svg viewBox="0 0 ${c * s} ${alt}" style="height:${alt}px" role="img" aria-label="Nota ${n}: ${lst.length} histórias">${us}</svg><small>${lst.length} · ${P(lst.length, rows.length)}</small><button data-dim="i" data-val="${k}" aria-pressed="${sel === k}">${n}</button></div>`;
   }).join('');
 }
 
-/* ---------- textos e números ---------- */
-function tiles(rows) {
+function leitura(rows) {
   const n = rows.length;
-  const comVilao = rows.filter(r => r.vg !== 'nao_se_aplica').length;
-  const t = [
-    ['big', n.toLocaleString('pt-BR'), n === D.length ? 'histórias analisadas' : `histórias no recorte, de ${D.length}`],
-    ['', pct(rows.filter(r => r.g === 'feminino').length, n) + '%', 'das protagonistas são mulheres'],
-    ['', pct(rows.filter(r => r.vg === 'masculino').length, comVilao) + '%', 'dos vilões são homens (entre as histórias com vilão)'],
-    ['', pct(rows.filter(r => r.p === 'apoia_protagonista').length, n) + '%', 'das vezes a Déia apoia quem contou'],
-    ['', pct(rows.filter(r => r.f === 'sim').length, n) + '%', 'terminam com final feliz de verdade'],
-  ];
-  $('tiles').innerHTML = t.map(([c, v, l]) => `<div class="tile ${c}"><span class="v">${v}</span><span class="l">${l}</span></div>`).join('');
-}
-
-function topo(rows, dim, excluir = []) {
-  const c = contar(rows, dim);
-  return Object.entries(c).filter(e => !excluir.includes(e[0])).sort((a, b) => b[1] - a[1])[0] || [null, 0];
-}
-
-function leituras(rows) {
-  const n = rows.length;
-  if (!n) { ['ler-vilao','ler-desfecho','ler-deia','ler-tema','ler-drama'].forEach(id => $(id).textContent = 'Nenhuma história no recorte atual.'); return; }
-  const [v1, nv1] = topo(rows, 'v', ['nenhum', 'outro']);
-  const familia = rows.filter(r => ['mae','pai','sogra','sogro','irmao_irma','outro_parente','filho_filha'].includes(r.v)).length;
-  $('ler-vilao').innerHTML = v1
-    ? `<strong>${lab(v1)}</strong> é o vilão mais comum, presente em ${pct(nv1, n)}% das histórias. Parentes (mãe, pai, sogros, irmãos e outros) somam ${pct(familia, n)}%. Em ${pct(rows.filter(r => r.v === 'nenhum').length, n)}% não há um vilão claro.`
-    : 'Nenhum vilão identificado no recorte.';
-  const venceu = rows.filter(r => r.d === 'protagonista_venceu').length, aberto = rows.filter(r => r.d === 'em_aberto').length;
-  $('ler-desfecho').innerHTML = `A protagonista <strong>vence em ${pct(venceu, n)}%</strong> das histórias, mas só ${pct(rows.filter(r => r.f === 'sim').length, n)}% têm final feliz sem ressalvas. O mais comum é o final <strong>agridoce</strong> (${pct(rows.filter(r => r.f === 'agridoce').length, n)}%). Em ${pct(aberto, n)}% a história fica em aberto, muitas vezes porque a pessoa pede a opinião dos ouvintes.`;
-  const apoia = rows.filter(r => r.p === 'apoia_protagonista').length, crit = rows.filter(r => r.p === 'critica_protagonista').length;
-  $('ler-deia').innerHTML = `A Déia <strong>apoia quem contou em ${pct(apoia, n)}%</strong> das histórias e critica abertamente em ${pct(crit, n)}%. Em <strong>${pct(rows.filter(r => r.p === 'zona_cinza').length, n)}%</strong> ela trata o caso como <strong>zona cinza</strong>: sem certo ou errado claro.` + (() => {
-    const ap = d => { const s = rows.filter(r => r.d === d); return s.length >= 5 ? pct(s.filter(r => r.p === 'apoia_protagonista').length, s.length) : null; };
-    const v = ap('protagonista_venceu'), p = ap('protagonista_perdeu');
-    return v != null && p != null ? ` O apoio é de ${v}% quando a protagonista vence e de ${p}% quando ela perde.` : '';
-  })();
-  const [t1, nt1] = topo(rows, 'tm', ['outro']), [t2, nt2] = topo(rows, 'ts');
-  $('ler-tema').innerHTML = t1
-    ? `<strong>${lab(t1)}</strong> é o tema principal mais frequente (${pct(nt1, n)}%).` + (t2 ? ` Como tema de fundo, <strong>${lab(t2).toLowerCase()}</strong> aparece em ${pct(nt2, n)}% das histórias.` : '')
-    : '';
-  const com = rows.filter(r => r.i), media = com.reduce((s, r) => s + r.i, 0) / (com.length || 1);
-  $('ler-drama').innerHTML = `A intensidade média é <strong>${media.toFixed(1).replace('.', ',')} de 5</strong>. ${pct(rows.filter(r => r.i >= 4).length, n)}% das histórias ganharam nota 4 ou 5.`;
-}
-
-function nomeHistoria(r) {
-  const quadros = ['PICOLE DE LIMAO', 'LUZ ACESA', 'ALARME', 'AMOR NAS REDES', 'MICO MEU', 'CORRENTES', 'DETESTO', 'MARRETA', 'ESPECIAL'];
-  const partes = r.t.split(/\s+[-–|]\s+/).filter(p => !quadros.some(q => norm(p).toUpperCase().includes(q)));
-  const s = (partes.join(' – ') || r.t).toLowerCase();
-  return s.charAt(0).toUpperCase() + s.slice(1);
+  if (!n) { $('ler-exp').textContent = 'Nenhuma história no recorte atual.'; $('nota-deia').textContent = ''; return; }
+  const cv = contar(rows, 'v'); const [v1, nv1] = Object.entries(cv).filter(e => !['nenhum', 'outro'].includes(e[0])).sort((a, b) => b[1] - a[1])[0] || [null, 0];
+  const venc = conta(rows, r => r.d === 'protagonista_venceu'), apoio = conta(rows, r => r.p === 'apoia_protagonista');
+  $('ler-exp').innerHTML = `${n === N ? `Todas as <strong>${fmt(n)}</strong> histórias` : `<strong>${fmt(n)}</strong> de ${fmt(N)} histórias no recorte`}. ` +
+    (v1 ? `O vilão mais comum é <strong>${lab(v1).toLowerCase()}</strong> (${P(nv1, n)}). ` : '') +
+    `A protagonista vence em <strong>${P(venc, n)}</strong> e a Déia apoia quem conta em <strong>${P(apoio, n)}</strong>. Intensidade média: <strong>${dec(media(rows))}</strong>.`;
+  const zc = conta(rows, r => r.p === 'zona_cinza'), crit = conta(rows, r => r.p === 'critica_protagonista');
+  $('nota-deia').textContent = `Crítica aberta em ${P(crit, n)} do recorte` + (zc ? `; ${zc === 1 ? 'uma história tratada' : zc + ' histórias tratadas'} como zona cinza.` : '.');
 }
 
 function lista(rows) {
@@ -500,42 +1088,97 @@ function lista(rows) {
   const tag = (dim, val, pre) => `<button class="tag" data-dim="${dim}" data-val="${esc(val)}"><b>${pre}</b>${esc(lab(val))}</button>`;
   el.innerHTML = rows.slice(0, estado.mostrar).map(r => {
     const pips = r.i ? `<span class="pips" aria-label="Intensidade ${r.i} de 5" title="Intensidade ${r.i} de 5">${[1,2,3,4,5].map(k => `<i class="${k <= r.i ? 'f' : ''}"></i>`).join('')}</span>` : '';
-    const ev = [['Vilão', r.ev], ['Desfecho', r.ed], ['Final', r.ef], ['Déia', r.ep]].filter(e => e[1]);
-    return `<article class="card">
-      <div class="topo"><h3 title="${esc(r.t)}">${esc(nomeHistoria(r))}</h3><span class="q">${esc(lab(r.q))}</span></div>
-      <p>${esc(r.r)}</p>
+    return `<article class="card"><h3 title="${esc(r.t)}">${esc(r._nome)}</h3><p>${esc(r.r)}</p>
       <div class="tags">${tag('v', r.v, 'vilão')}${tag('d', r.d, 'fim')}${tag('p', r.p, 'déia')}${tag('tm', r.tm, 'tema')}</div>
-      ${ev.length ? `<details><summary>Trechos da transcrição</summary>${ev.map(([k, t]) => `<blockquote><b>${k}</b>“${esc(t)}”</blockquote>`).join('')}</details>` : ''}
-      <div class="rodape">${pips}<a href="https://www.youtube.com/watch?v=${encodeURIComponent(r.id)}" target="_blank" rel="noopener">Ouvir no YouTube ↗</a></div>
-    </article>`;
+      <div class="rodape">${pips}<button class="abrir" data-ficha="${r._i}" data-ctx="lista">Abrir ficha →</button></div></article>`;
   }).join('');
   const falta = rows.length - estado.mostrar;
   $('mais').innerHTML = falta > 0 ? `<button id="btn-mais">Mostrar mais ${Math.min(24, falta)} de ${falta}</button>` : '';
 }
 
 function barraFiltros(rows) {
-  $('conta').textContent = `${rows.length} de ${D.length} histórias`;
-  const ativos = Object.entries(estado.f);
-  $('chips').innerHTML = ativos.length
+  $('conta').textContent = `${fmt(rows.length)} de ${fmt(N)} histórias`;
+  const ativos = Object.entries(estado.f), poucos = (ativos.length || estado.busca) && rows.length > 0 && rows.length < 10;
+  $('chips').innerHTML = (ativos.length
     ? ativos.map(([k, v]) => `<button class="chip-f" data-dim="${k}" data-val="${esc(v)}" aria-label="Remover filtro ${esc(NOME_DIM[k])}: ${esc(lab(v))}"><span><b>${NOME_DIM[k]}:</b> ${esc(k === 'i' ? v : lab(v))}</span><span class="x" aria-hidden="true">✕</span></button>`).join('') + `<button class="limpar" id="limpar">Limpar tudo</button>`
-    : '<span class="dica">Clique numa barra, célula ou etiqueta para filtrar</span>';
+    : '<span class="dica">Clique numa barra, círculo, célula ou etiqueta para filtrar</span>')
+    + (poucos ? `<span class="selo" title="Com menos de 10 histórias, cada uma muda as porcentagens em mais de 10 pontos">Amostra pequena: leia como indício</span>` : '');
+}
+
+function sincronizaURL() {
+  if (!estado.tocou) return;
+  const p = new URLSearchParams(); Object.entries(estado.f).forEach(([k, v]) => p.set(k, v)); if (estado.busca) p.set('busca', estado.busca);
+  const q = p.toString();
+  try { history.replaceState(null, '', q ? '#explorar?' + q : '#explorar'); } catch (e) {}
+}
+function leURL() {
+  const h = location.hash; if (!h.startsWith('#explorar?')) return false;
+  const p = new URLSearchParams(h.slice('#explorar?'.length));
+  p.forEach((v, k) => { if (k === 'busca') { estado.busca = v; $('busca').value = v; } else if (NOME_DIM[k]) estado.f[k] = v; });
+  return true;
 }
 
 function render() {
   const rows = filtrar();
-  barraFiltros(rows); tiles(rows); leituras(rows);
-  barras('g-vilao', 'v', { top: 12 });
+  barraFiltros(rows); leitura(rows);
+  pack();
+  segmentos('g-desf', 'd'); segmentos('g-feliz', 'f'); segmentos('g-deia', 'p');
   segmentos('g-gen', 'g'); segmentos('g-vgen', 'vg');
-  segmentos('g-desf', 'd'); segmentos('g-feliz', 'f');
-  calor();
-  segmentos('g-deia', 'p'); deiaPorDesfecho();
-  barras('g-tema', 'tm', { top: 12 }); barras('g-temas2', 'ts', { top: 10 });
-  barras('g-amb', 'a'); barras('g-orient', 'o');
-  colunas(); pontos();
+  barras('g-tema', 'tm', { top: 10 }); barras('g-orient', 'o');
+  termometro(); coocorrencia(); facetas(rows);
   lista(rows);
+  sincronizaURL();
 }
 
-/* ---------- interação ---------- */
+/* ================= ficha lateral ================= */
+const ficha = $('ficha'), veu = $('veu');
+let contexto = null, posCtx = -1, focoAntes = null;
+function abreGaveta() {
+  if (!ficha.classList.contains('on')) focoAntes = document.activeElement;
+  ficha.classList.add('on'); veu.classList.add('on'); ficha.setAttribute('aria-hidden', 'false');
+  $('ficha-c').scrollTop = 0; setTimeout(() => $('ficha-fechar').focus({ preventScroll: true }), 30);
+}
+function fechaGaveta() {
+  ficha.classList.remove('on'); veu.classList.remove('on'); ficha.setAttribute('aria-hidden', 'true');
+  if (focoAntes && focoAntes.focus) focoAntes.focus({ preventScroll: true });
+}
+function navCtx() {
+  if (!contexto || contexto.ids.length < 2 || posCtx < 0) { $('ficha-nav').innerHTML = contexto && contexto.titulo && posCtx >= 0 ? `<button data-volta="1">← ${esc(contexto.titulo)}</button>` : ''; return; }
+  $('ficha-nav').innerHTML = (contexto.titulo ? `<button data-volta="1" title="Voltar à lista">←</button>` : '') +
+    `<button data-pass="-1" ${posCtx <= 0 ? 'disabled' : ''} aria-label="História anterior">‹</button><span class="num">${posCtx + 1} de ${contexto.ids.length}</span><button data-pass="1" ${posCtx >= contexto.ids.length - 1 ? 'disabled' : ''} aria-label="Próxima história">›</button>`;
+}
+function abrirFicha(i, ctx) {
+  const r = D[i]; if (!r) return;
+  if (ctx) contexto = ctx;
+  posCtx = contexto ? contexto.ids.indexOf(i) : -1;
+  const ir = (dim, val, pre) => `<button class="tag" data-ir="${dim}|${esc(val)}" title="Filtrar o explorador por ${esc(lab(val))}"><b>${pre}</b>${esc(lab(val))}</button>`;
+  const pips = r.i ? `<span class="pips" aria-label="Intensidade ${r.i} de 5">${[1,2,3,4,5].map(k => `<i class="${k <= r.i ? 'f' : ''}"></i>`).join('')}</span> <span class="num">${r.i} de 5</span>` : '–';
+  const ev = [['Por que esse vilão', r.ev], ['Como termina', r.ed], ['Sobre o final', r.ef], ['O que a Déia diz', r.ep]].filter(e => e[1]);
+  $('ficha-c').innerHTML = `<div class="kicker">Ficha do episódio</div><h2 id="ficha-t">${esc(r._nome)}</h2><p class="res">${esc(r.r)}</p>
+    <dl>
+      <dt>Vilão</dt><dd>${ir('v', r.v, '')}${r.vg !== 'nao_se_aplica' ? ir('vg', r.vg, 'gênero') : ''}</dd>
+      <dt>Protagonista</dt><dd>${ir('g', r.g, '')}${r.o !== 'nao_identificado' ? ir('o', r.o, '') : ''}</dd>
+      <dt>Desfecho</dt><dd>${ir('d', r.d, '')}</dd>
+      <dt>Final feliz?</dt><dd>${ir('f', r.f, '')}</dd>
+      <dt>A Déia</dt><dd>${ir('p', r.p, '')}</dd>
+      <dt>Tema</dt><dd>${ir('tm', r.tm, '')}${r.ts.map(t => ir('tt', t, '+')).join('')}</dd>
+      <dt>Ambiente</dt><dd>${ir('a', r.a, '')}</dd>
+      <dt>Intensidade</dt><dd>${pips}</dd>
+    </dl>
+    ${ev.length ? `<h3>Trechos da transcrição</h3>${ev.map(([k, t]) => `<blockquote><b>${k}</b>“${esc(t)}”</blockquote>`).join('')}` : ''}
+    <a class="yt" href="https://www.youtube.com/watch?v=${encodeURIComponent(r.id)}" target="_blank" rel="noopener">Ouvir no YouTube ↗</a>`;
+  navCtx(); abreGaveta();
+}
+function abrirLista(titulo, ids, filtros) {
+  contexto = { titulo, ids, filtros }; posCtx = -1; $('ficha-nav').innerHTML = '';
+  const mostra = n => ids.slice(0, n).map(i => `<button class="item" data-abre="${i}"><b>${esc(D[i]._nome)}</b><span>${esc(D[i].r)}</span></button>`).join('');
+  $('ficha-c').innerHTML = `<div class="kicker">Histórias</div><h2 id="ficha-t">${esc(titulo)}</h2><p class="res">${fmt(ids.length)} ${ids.length === 1 ? 'história' : 'histórias'}. Clique numa para abrir a ficha.</p>
+    ${filtros ? `<button class="ir" data-irtodos="1">Ver no explorador →</button>` : ''}<div id="lst-itens">${mostra(60)}</div>
+    ${ids.length > 60 ? `<button class="ir" data-mais-lista="1" style="background:var(--surface)">Mostrar todas</button>` : ''}`;
+  abreGaveta();
+}
+
+/* ================= interação ================= */
 const tip = $('tip');
 function mostrarTip(el, x, y) {
   tip.textContent = el.dataset.tip; tip.hidden = false;
@@ -543,37 +1186,131 @@ function mostrarTip(el, x, y) {
   tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, x + 14)) + 'px';
   tip.style.top = (y - h - 12 < 8 ? y + 18 : y - h - 12) + 'px';
 }
+let hlAtual = null;
+function realcaUnidade(i) {
+  if (hlAtual === i) return;
+  document.querySelectorAll('.hl').forEach(e => e.classList.remove('hl'));
+  hlAtual = i;
+  if (i != null) document.querySelectorAll(`[data-i="${i}"]`).forEach(e => e.classList.add('hl'));
+}
 document.addEventListener('pointermove', e => {
   const el = e.target.closest('[data-tip]');
   if (el && e.pointerType === 'mouse') mostrarTip(el, e.clientX, e.clientY); else tip.hidden = true;
+  const u = e.target.closest('[data-i]'); realcaUnidade(u ? u.dataset.i : null);
 });
 document.addEventListener('focusin', e => {
   const el = e.target.closest('[data-tip]');
   if (el) { const b = el.getBoundingClientRect(); mostrarTip(el, b.left + b.width / 2, b.top); } else tip.hidden = true;
 });
 document.addEventListener('scroll', () => { tip.hidden = true; }, { passive: true });
+
+const PRESETS = [
+  ['Quando a Déia ficou dividida', { p: 'dividida' }],
+  ['Vitórias agridoces', { d: 'protagonista_venceu', f: 'agridoce' }],
+  ['Família e dinheiro', { vf: 'familia', tt: 'dinheiro' }],
+  ['Histórias sem vilão', { vf: 'sem_vilao' }],
+  ['O marido como vilão', { v: 'marido' }],
+];
+$('presets').innerHTML = PRESETS.map(([t], k) => `<button class="preset" data-preset="${k}">${esc(t)} →</button>`).join('');
+
 document.addEventListener('click', e => {
   const t = e.target;
-  if (t.closest('#limpar')) { estado.f = {}; estado.mostrar = 24; render(); return; }
+  if (t.closest('#ficha-fechar') || t === veu) { fechaGaveta(); return; }
+  const fx = t.closest('[data-ficha]');
+  if (fx) { const i = +fx.dataset.ficha; abrirFicha(i, fx.dataset.ctx === 'lista' ? { titulo: '', ids: filtrar().map(r => r._i) } : { titulo: '', ids: [i] }); return; }
+  const ab = t.closest('[data-abre]'); if (ab) { abrirFicha(+ab.dataset.abre); return; }
+  const ps = t.closest('[data-pass]'); if (ps && contexto) { const n = posCtx + +ps.dataset.pass; if (contexto.ids[n] != null) abrirFicha(contexto.ids[n]); return; }
+  if (t.closest('[data-volta]') && contexto) { abrirLista(contexto.titulo, contexto.ids, contexto.filtros); return; }
+  if (t.closest('[data-mais-lista]') && contexto) { $('lst-itens').innerHTML = contexto.ids.map(i => `<button class="item" data-abre="${i}"><b>${esc(D[i]._nome)}</b><span>${esc(D[i].r)}</span></button>`).join(''); t.closest('[data-mais-lista]').remove(); return; }
+  if (t.closest('[data-irtodos]') && contexto && contexto.filtros) { fechaGaveta(); aplicarFiltros(contexto.filtros); return; }
+  const ir = t.closest('[data-ir]');
+  if (ir) { const [dim, ...v] = ir.dataset.ir.split('|'); fechaGaveta(); aplicarFiltros({ [dim]: v.join('|') }); return; }
+  const pr = t.closest('[data-preset]'); if (pr) { aplicarFiltros(PRESETS[+pr.dataset.preset][1]); return; }
+  const sk = t.closest('[data-sk]');
+  if (sk) { selecionaSankey(sk.dataset.sk); return; }
+  if (t.closest('[data-sklista]') && skSel) { abrirLista(skSel.titulo, skSel.ids, skSel.filtros); return; }
+  if (t.closest('[data-skvolta]')) { selecionaSankey(null); return; }
+  const ic = t.closest('[data-ice]');
+  if (ic) { const th = ic.dataset.ice, ids = D.filter(r => r._temas.includes(th)).map(r => r._i); abrirLista(`Histórias com ${lab(th).toLowerCase()}`, ids, { tt: th }); return; }
+  const u = t.closest('[data-i]');
+  if (u) { const i = +u.dataset.i, dentroExp = !!u.closest('#explorar'); abrirFicha(i, dentroExp ? { titulo: '', ids: filtrar().map(r => r._i) } : { titulo: '', ids: [i] }); return; }
+  if (t.closest('#limpar')) { estado.f = {}; estado.mostrar = 24; estado.tocou = true; render(); return; }
   if (t.closest('#btn-mais')) { estado.mostrar += 24; render(); return; }
   const vm = t.closest('[data-abrir]');
   if (vm) { const k = vm.dataset.abrir; estado.abertos[k] = !estado.abertos[k]; render(); return; }
-  const par = t.closest('[data-par]');
-  if (par) {
-    const [v, d] = par.dataset.par.split('|');
-    if (estado.f.v === v && estado.f.d === d) { delete estado.f.v; delete estado.f.d; } else { estado.f.v = v; estado.f.d = d; }
-    estado.mostrar = 24; render(); return;
-  }
   const b = t.closest('[data-dim]');
-  if (b && !b.closest('.fixa')) alternar(b.dataset.dim, b.dataset.val);
+  if (b) alternar(b.dataset.dim, b.dataset.val);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && ficha.classList.contains('on')) { fechaGaveta(); return; }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('svg [role="button"]')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
 });
 let espera;
 $('busca').addEventListener('input', e => {
   clearTimeout(espera);
-  espera = setTimeout(() => { estado.busca = e.target.value; estado.mostrar = 24; render(); }, 150);
+  espera = setTimeout(() => { estado.busca = e.target.value; estado.mostrar = 24; estado.tocou = true; render(); }, 150);
 });
 
-$('met-llm').textContent = `Cada transcrição foi enviada ao Claude (${META.modelo}, prompt ${META.prompt}), que devolveu uma ficha com formato fixo: vilão, desfecho, final feliz, posição da Déia, temas, ambiente e intensidade do drama, sempre com um trecho da transcrição como justificativa.`;
-$('rodape').innerHTML = `Dados: ${D.length} histórias de saida/atributos_llm.csv · página gerada em ${META.gerado} por painel/gerar_painel.py<br>Trabalho acadêmico independente, sem vínculo com o Não Inviabilize; as cores homenageiam a identidade visual do canal.`;
+/* ================= montagem ================= */
+(function abertura() {
+  const r = ancora('abertura');
+  $('recorte').innerHTML = `Analisamos <b>${fmt(N)} histórias</b> do quadro <b>Picolé de Limão</b>, do podcast <b>Não Inviabilize</b>. No quadro, Déia Freitas lê relatos reais enviados por ouvintes.`;
+  $('citacao').innerHTML = r ? `<div class="quem">Episódio “${esc(r._nome)}”</div><p>${esc(r.r)}</p><button data-ficha="${r._i}">Abrir a ficha desta história</button>` : '';
+})();
+$('passos').innerHTML = PASSOS.map((p, k) => `<div class="passo-h" data-passo="${k}"><div class="caixa">${p.html()}` +
+  (p.sentido ? `<div class="sentido"><b>O que isso significa</b><p>${p.sentido()}</p></div>` : '') +
+  (p.cena.startsWith('sk') ? `<p class="sk-dica">Clique num nome ou num fluxo do gráfico para destacar outro grupo.</p><div class="sk-info" hidden></div>` : '') +
+  (p.ex ? p.ex() : '') + `</div></div>`).join('');
+desenhaPipe();
+medePalco();
+aplicaCena(0, true);
+
+// A cena ativa é a do último passo cuja caixa de texto já passou da linha de gatilho:
+// metade da tela no computador; no celular, abaixo do gráfico fixo (que ocupa o topo).
+const caixas = [...document.querySelectorAll('.passo-h .caixa')];
+let pedidoPasso = false;
+function passoAtivo() {
+  pedidoPasso = false;
+  const linha = innerHeight * (matchMedia('(max-width: 860px)').matches ? 0.72 : 0.5);
+  let k = 0;
+  caixas.forEach((c, i) => { if (c.getBoundingClientRect().top <= linha) k = i; });
+  if (k !== cenaAtual) aplicaCena(k);
+}
+addEventListener('scroll', () => { if (!pedidoPasso) { pedidoPasso = true; requestAnimationFrame(passoAtivo); } }, { passive: true });
+passoAtivo();
+
+const secoes = ['historia', 'explorar', 'metodo'];
+const obsNav = new IntersectionObserver(ents => {
+  ents.forEach(en => { if (en.isIntersecting) document.querySelectorAll('.topo-nav a').forEach(a => a.classList.toggle('on', a.dataset.sec === en.target.id)); });
+}, { rootMargin: '-45% 0px -50% 0px' });
+secoes.forEach(id => obsNav.observe($(id)));
+
+let espRes, larguraExp = 0;
+new ResizeObserver(() => {
+  clearTimeout(espRes);
+  espRes = setTimeout(() => {
+    medePalco(); aplicaCena(Math.max(0, cenaAtual), true); passoAtivo();
+    const w = $('g-pack').clientWidth; if (w !== larguraExp) { larguraExp = w; pack(); termometro(); }
+  }, 120);
+}).observe(document.body);
+
+$('met-llm').textContent = `Cada transcrição foi enviada ao Claude (${META.modelo}, prompt ${META.prompt}), que devolveu uma ficha com formato fixo: vilão, desfecho, final feliz, posição da Déia, temas, ambiente e intensidade do conflito, sempre com um trecho da transcrição como justificativa.`;
+$('limites').innerHTML = [
+  `<b>Não há erro amostral, mas há erro de classificação.</b> As ${fmt(N)} fichas cobrem todos os episódios transcritos do quadro; o risco está na leitura automática do modelo, sobretudo em vilão e desfecho.`,
+  String(META.prompt).includes(',') ? `<b>Mais de uma versão do prompt</b> (${esc(META.prompt)}) convive na base. Diferenças entre versões podem aparecer como diferenças entre histórias.`
+    : `<b>Uma única versão do prompt</b> (${esc(META.prompt)}) e um único modelo (${esc(META.modelo)}) classificaram todas as fichas, o que deixa a base consistente, mas não elimina os erros do próprio modelo.`,
+  `<b>A escala de intensidade é concentrada:</b> ${P(S.nota4, N)} das histórias têm nota 4. Diferenças de décimos na média não são confiáveis.`,
+  `<b>Teto de temas:</b> ${P(S.teto, N)} das histórias têm 4 temas, o máximo permitido pelo prompt. A coocorrência reflete também esse limite.`,
+  `<b>Categorias "outro":</b> ${P(S.vOutro, N)} dos vilões e ${P(S.aOutro, N)} dos ambientes caíram em "outro".` + (S.zona ? ` Só ${S.zona} ${S.zona === 1 ? 'história foi classificada' : 'histórias foram classificadas'} como "zona cinza" na posição da Déia.` : ''),
+  `<b>Recortes pequenos:</b> com menos de 10 histórias, cada uma muda as porcentagens em mais de 10 pontos. O explorador avisa quando isso acontece.`,
+  `<b>Erros da transcrição</b> (nomes trocados, palavras ouvidas errado) passam para a ficha. Cada ficha traz o trecho que justifica a classificação.`,
+].map(x => `<li>${x}</li>`).join('');
+$('rodape').innerHTML = `Dados: ${fmt(N)} histórias de saida/atributos_llm.csv · página gerada em ${esc(META.gerado)} por painel/gerar_painel.py<br>Trabalho acadêmico independente, sem vínculo com o Não Inviabilize; as cores homenageiam a identidade visual do canal.`;
+
+const veioDeLink = leURL();
 render();
+larguraExp = $('g-pack').clientWidth;
+if (veioDeLink) { estado.tocou = true; requestAnimationFrame(() => $('explorar').scrollIntoView()); }
 </script>
+</body>
+</html>

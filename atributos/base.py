@@ -1,6 +1,7 @@
-import sqlite3, re, unicodedata, sys
+import os, sqlite3, re, unicodedata, sys
 sys.stdout.reconfigure(encoding='utf-8')
-DB = 'C:/Users/typer/Documents/Senac/PI6/podcast.db'
+# podcast.db fica na raiz do projeto, um nível acima desta pasta (funciona em qualquer computador)
+DB = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'podcast.db')).replace(os.sep, '/')
 
 def rows():
     c = sqlite3.connect(f'file:{DB}?mode=ro', uri=True)
