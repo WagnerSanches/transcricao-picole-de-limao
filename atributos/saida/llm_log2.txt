@@ -1,0 +1,70 @@
+183 já extraídos, 157 na fila (modelo=opus, effort=medium, paralelo=4)
+[1/157] piIKNl9yUjU PICOLÉ DE LIMÃO - PROTEÇÃO               ok  marido             em_aberto
+[2/157] LtB3NKXphcs PICOLÉ DE LIMÃO - ESCADINHA              ok  marido             protagonista_perdeu
+[3/157] TGm8SAn7ocs PICOLÉ DE LIMÃO - ARTEIRO                ok  amiga_amigo        protagonista_venceu
+[4/157] AlBdWdlXcMQ PICOLÉ DE LIMÃO - CAIXA                  ok  outro_parente      protagonista_venceu
+[5/157] VTLwME4wsc0 LUZ ACESA - SOCORRO                      ok  nenhum             em_aberto
+[6/157] _zVKXJ-dL48 PICOLÉ DE LIMÃO - MANAS                  ok  namorado           protagonista_venceu
+[7/157] eprP9956L7g PICOLÉ DE LIMÃO - BONZÃO                 ok  outro              em_aberto
+[8/157] oL1gK7JF6cc LUZ ACESA - MISSA                        ok  nenhum             em_aberto
+[9/157] lFezGc1MoiQ PICOLÉ DE LIMÃO - RIVAL                  ok  mae                protagonista_venceu
+[10/157] tAdN0QosqS8 PICOLÉ DE LIMÃO - VAGA PERFEITA          ok  marido             protagonista_venceu
+[11/157] VACt7Ps9cfc PICOLÉ DE LIMÃO - CAÇULA                 ok  outro_parente      protagonista_perdeu
+[12/157] zgkNTOnsmFg ALARME - DIFÍCIL DE ENGOLIR              ok  nenhum             protagonista_venceu
+[13/157] MZ2A92g8Bfg PICOLÉ DE LIMÃO - PIPA                   ok  marido             em_aberto
+[14/157] s9Vzr42ybA0 PICOLÉ DE LIMÃO - DESABAFO               ok  irmao_irma         protagonista_venceu
+[15/157] tQh1JtOAeww PICOLÉ DE LIMÃO - DECISÃO                ok  namorado           em_aberto
+[16/157] vxvcE9tfCJ4 PICOLÉ DE LIMÃO - MUDADO                 ok  pai                protagonista_perdeu
+[17/157] LFq-jgwaoHM ALARME - NOVA MULHER                     ok  nenhum             protagonista_venceu
+[18/157] If6IgaFRgwM PICOLÉ DE LIMÃO - CARLINHOS              ok  outro_parente      protagonista_venceu
+[19/157] wSpuPXwzMCc PICOLÉ DE LIMÃO - CHORINHO               ok  nenhum             protagonista_perdeu
+[20/157] -7kCuydh-Vw PICOLÉ DE LIMÃO - CORRIDINHA             ok  marido             protagonista_venceu
+[21/157] q_4EzAIXqHM PICOLÉ DE LIMÃO - QUENTINHA              ok  chefe              protagonista_venceu
+[22/157] slioVFmND1o PICOLÉ DE LIMÃO - VITÓRIA                ok  marido             protagonista_venceu
+[23/157] 7mPK7zAal7E PICOLÉ DE LIMÃO - PANEPONEI              ok  outro_parente      em_aberto
+[24/157] iUbiaPv_Rxo PICOLÉ DE LIMÃO - LIVRE                  ok  marido             protagonista_venceu
+[25/157] DJLNPXW3ki8 LUZ ACESA - PATINHOS                     ok  colega_trabalho    protagonista_venceu
+[26/157] ULWaZ6mMiWU PICOLÉ DE LIMÃO - SUPER PAI              ok  namorado           protagonista_perdeu
+[27/157] jPiYC09U3eg PICOLÉ DE LIMÃO - PRIORIDADE             ok  mae                protagonista_venceu
+[28/157] 8TOfZ4zA7GA LUZ ACESA - CIGARRO                      ok  desconhecido       protagonista_venceu
+[29/157] -0OetMGvJH0 PICOLÉ DE LIMÃO - DIVISÃO                ok  marido             protagonista_venceu
+[30/157] AYzAXNbPzNk PICOLÉ DE LIMÃO - FEIA                   ok  namorado           protagonista_venceu
+[31/157] WvPP1FtHBUs LUZ ACESA - FUMO                         ok  nenhum             em_aberto
+[32/157] yr_R9b3Levc PICOLÉ DE LIMÃO - COITADA                ok  mae                em_aberto
+[33/157] UA0d8BxH9uQ ALARME - SEM CHEIRO                      ok  nenhum             protagonista_venceu
+[34/157] NiDrmHOM5Yk PICOLÉ DE LIMÃO - INÚTIL                 ok  marido             protagonista_venceu
+[35/157] 4Eb8jZBl_GI PICOLÉ DE LIMÃO - ESCAMOSA               ok  outro_parente      protagonista_venceu
+[36/157] 3LQ9O8Di8e4 DEZ MIL - PICOLÉ DE LIMÃO                ok  outro_parente      protagonista_venceu
+[37/157] FiIMM9KdBUM EGOÍSTA? - PICOLÉ DE LIMÃO               ok  esposa             em_aberto
+[38/157] pYsQ_MDBT3U CABELOS - PICOLÉ DE LIMÃO                ok  marido             em_aberto
+[39/157] Tl9Qnfk0iHo UNHA - PICOLÉ DE LIMÃO                   ok  marido             protagonista_venceu
+[40/157] yqlFWku-8HY DRAGA - PICOLÉ DE LIMÃO                  ok  esposa             em_aberto
+[41/157] SMjaNiy0GIo ATESTADO - PICOLÉ DE LIMÃO               ok  amiga_amigo        em_aberto
+[42/157] ZS0H063OllA ESQUEMA - PICOLÉ DE LIMÃO                ok  outro_parente      em_aberto
+[43/157] leTTkssNVLA ARMADILHA - PICOLÉ DE LIMÃO              ok  sogra              protagonista_perdeu
+[44/157] Ldv57yp4_m0 BRINCO - PICOLÉ DE LIMÃO                 ok  amiga_amigo        ambos_perderam
+[45/157] I03WkHNbvPo PRINCESA - PICOLÉ DE LIMÃO               ok  outro              protagonista_perdeu
+[46/157] DGAVjesKi0c AUXÍLIO - PICOLÉ DE LIMÃO                ok  marido             protagonista_venceu
+[47/157] S2WbYTmulcg DEZOITO - PICOLÉ DE LIMÃO                ok  pai                protagonista_perdeu
+[48/157] kIIjnK0D9Lk ACNE - ALARME                            ok  nenhum             protagonista_venceu
+[49/157] BYrUjuPNOCM BOYZINHO - PICOLÉ DE LIMÃO               ok  namorado           em_aberto
+[50/157] nMiSNpq2suY TIMIDEZ - PICOLÉ DE LIMÃO                ok  nenhum             em_aberto
+[51/157] Uv58YPNHfVo EDUCADO - PICOLÉ DE LIMÃO                ok  outro              protagonista_venceu
+[52/157] uMo2tNyK5BI INDEFESAS - PICOLÉ DE LIMÃO              ok  namorado           protagonista_venceu
+[53/157] XEH24ytBkFU COLCHÃO - PICOLÉ DE LIMÃO                ok  namorado           protagonista_perdeu
+[54/157] Jjyi9xuMUz4 DEPRESSÃO - ALARME                       ok  nenhum             protagonista_venceu
+[55/157] EvpdaSVwtfA CHÁ REVELAÇÃO - PICOLÉ DE LIMÃO          ok  outro              em_aberto
+[56/157] Q35t_L0yoRs PICOLÉ DE LIMÃO   BOLO                   ok  sogra              protagonista_perdeu
+[57/157] uiH8Sj7p008 NOIVO - PICOLÉ DE LIMÃO                  ok  noivo_noiva        protagonista_venceu
+[58/157] bSrSCv2Guio RESPONSA - PICOLÉ DE LIMÃO               ok  marido             protagonista_venceu
+
+Cota da assinatura esgotada ou limite atingido: You've hit your 5-hour limit · resets 1:30am (America/Sao_Paulo)
+Rode de novo mais tarde; o script continua de onde parou.
+[59/157] jrdL4ixvdAc GENITORA - PICOLÉ DE LIMÃO               ok  mae                em_aberto
+
+Cota da assinatura esgotada ou limite atingido: You've hit your 5-hour limit · resets 1:30am (America/Sao_Paulo)
+Rode de novo mais tarde; o script continua de onde parou.
+[60/157] XWwHI3VHrvM QUIETINHA - PICOLÉ LIMÃO                 ok  ex                 em_aberto
+
+60 ok, 0 com erro, 126 s
+CSV: C:\Users\typer\Documents\Senac\PI6\atributos\saida\atributos_llm.csv (243 episódios)

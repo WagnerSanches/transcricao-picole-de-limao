@@ -1,0 +1,52 @@
+490 já extraídos, 47 na fila (modelo=claude-sonnet-5-5, effort=low, paralelo=3)
+[1/47] An64HzQDwfs BENS - PICOLÉ DE LIMÃO                   ok  outro              protagonista_perdeu
+[2/47] F3a_3DdIPKo DESQUITE - PICOLÉ DE LIMÃO               ok  outro_parente      protagonista_venceu
+[3/47] 51PML8-HzME LEGIÃO - LUZ ACESA                       ok  outro              em_aberto
+[4/47] mmkom9uT-hw FUNILARIA - PICOLÉ DE LIMÃO              ok  marido             protagonista_venceu
+[5/47] QSxokpVhCUQ LIDIANE - LUZ ACESA                      ok  marido             protagonista_venceu
+[6/47] JjJ9BknWD5c SALÁRIO - PICOLÉ DE LIMÃO                ok  esposa             em_aberto
+[7/47] Vg6lzOXHbVI FUNDO DE GARRAFA - PICOLÉ DE LIMÃO       ok  colega_trabalho    protagonista_venceu
+[8/47] hWsCXGB3Pz8 GISELDA - PICOLÉ DE LIMÃO                ok  marido             protagonista_venceu
+[9/47] nLPNidIuUPI ESPETO - PICOLÉ DE LIMÃO                 ok  nenhum             protagonista_venceu
+[10/47] kPuIA1V0GjE INQUILINA - PICOLÉ DE LIMÃO              ok  marido             protagonista_perdeu
+[11/47] yW-6ot3edOM NEUSA - PICOLÉ DE LIMÃO                  ok  marido             protagonista_venceu
+[12/47] J_-3-p8vWyM BIANCA - PICOLÉ DE LIMÃO                 ok  pai                protagonista_venceu
+[13/47] yXvIWcQV_mg LISA - PICOLÉ DE LIMÃO                   ok  desconhecido       protagonista_venceu
+[14/47] 9JY-dWMGa1E TÔ DE OLHO - PICOLÉ DE LIMÃO             ok  namorado           protagonista_perdeu
+[15/47] BiX7DoyCmsU ATITUDE - PICOLÉ DE LIMÃO                ok  outro              acordo
+[16/47] pjfkfln6ceU CONSEQUÊNCIAS - PICOLÉ DE LIMÃO          ok  marido             protagonista_venceu
+[17/47] BWx0wqRbuWY CHEIRO DE TOURO - PICOLÉ DE LIMÃO        ok  esposa             em_aberto
+[18/47] PjoUrHDULac ROSA - PICOLÉ DE LIMÃO                   ok  pai                protagonista_perdeu
+[19/47] dzB12dBMEVM PALHA DE MILHO - PICOLÉ DE LIMÃO         ok  marido             protagonista_venceu
+[20/47] siI1pUl7u68 DOIS E SETENTA - PICOLÉ DE LIMÃO         ok  namorado           protagonista_venceu
+[21/47] KvWXIwEu3TU JOÃOZINHO - PICOLÉ DE LIMÃO              ok  marido             protagonista_perdeu
+[22/47] l1nOqeVt20E JACINTO MUITO - PICOLÉ DE LIMÃO          ok  namorado           protagonista_perdeu
+[23/47] HYNXYSzIVzc MADRASTA - PICOLÉ DE LIMÃO               ok  nenhum             em_aberto
+[24/47] ZpaMPwUhGZw GELADEIRA - PICOLÉ DE LIMÃO              ok  outro_parente      ambos_perderam
+[25/47] nvUksOv6WPE SERES - DETESTO                          ok  outro              em_aberto
+[26/47] XtFGR7WwGiA CHEIRO DE LIXO - LUZ ACESA               ok  desconhecido       protagonista_venceu
+[27/47] ZoCx5IexhJs HERDEIRO - PICOLÉ DE LIMÃO               ok  marido             protagonista_perdeu
+[28/47] 6fhB1Euc4aY AGASALHO - PICOLÉ DE LIMÃO               ok  pai                protagonista_venceu
+[29/47] SGikjlKwNeM NOTÍCIA - PICOLÉ DE LIMÃO                ok  filho_filha        em_aberto
+[30/47] 87rU5CxtuiM CAVALO DOIDO - PICOLÉ DE LIMÃO           ok  amiga_amigo        protagonista_venceu
+[31/47] zUQ6Ca2pt9Y SÓCIOS - PICOLÉ DE LIMÃO                 ok  marido             em_aberto
+[32/47] gAeqKM9hzfo FOME - LUZ ACESA                         ok  nenhum             protagonista_venceu
+[33/47] RgrduX-nFJw ABDUZIDO - DETESTO                       ok  marido             protagonista_venceu
+[34/47] kq2-p18Erug FÍGADO - PICOLÉ DE LIMÃO                 ok  marido             protagonista_venceu
+[35/47] efJgNwdUYh0 FOTOS - PICOLÉ DE LIMÃO                  ok  marido             em_aberto
+[36/47] LWa5FESDp-Y LÍQUIDOS - PICOLÉ DE LIMÃO               ok  vizinho            protagonista_venceu
+[37/47] q5QCOFX7sZo MOTOCICLETA - PICOLÉ DE LIMÃO            ok  marido             em_aberto
+[38/47] kiX-sAUTES0 SUGESTÃO - PICOLÉ DE LIMÃO               ok  marido             protagonista_perdeu
+[39/47] zjV3kTQplQI PITOCO - PICOLÉ DE LIMÃO                 ok  outro_parente      protagonista_venceu
+[40/47] MBw1g_VJzm0 GIVANEIDE - PICOLÉ DE LIMÃO              ok  marido             protagonista_venceu
+[41/47] 4NRel--CApE POTE - PICOLÉ DE LIMÃO                   ok  nenhum             acordo
+[42/47] t2i5AW_uC3U MAQUININHA - PICOLÉ DE LIMÃO             ok  irmao_irma         protagonista_perdeu
+[43/47] u82-6KVyV6k APARÊNCIAS - PICOLÉ DE LIMÃO             ok  namorado           em_aberto
+[44/47] OLu9Wp3jFGs COMBO - PICOLÉ DE LIMÃO                  ok  namorado           em_aberto
+[45/47] QgRf-9k6MRk COVA - MICO MEU                          ok  nenhum             protagonista_perdeu
+[46/47] nMU7S8s3Z8c AVISO - LUZ ACESA                        ok  desconhecido       em_aberto
+[47/47] ARBHMya1v7A SUOR DA CARNE - PICOLÉ DE LIMÃO          ok  outro              protagonista_venceu
+
+47 ok, 0 com erro, 138 s
+CSV: C:\Users\typer\Documents\Senac\PI6\atributos\saida\atributos_llm.csv (537 episódios)
+536 histórias -> C:\Users\typer\Documents\Senac\PI6\atributos\painel\painel.html (413 KB)

@@ -1,0 +1,16 @@
+537 já extraídos, 11 na fila (modelo=claude-sonnet-5-5, effort=low, paralelo=3)
+[1/11] xd8O-la1BIU MINHAS COISINHAS DA DEMOCRACIA           ok  nenhum             em_aberto
+[2/11] SZVapICv278 SOBRE O NOVO APLICATIVO DO PODCAST - MIN ok  nenhum             em_aberto
+[3/11] Eb--YPbQCtc TERREMOTO NO JAPÃO                       ok  nenhum             protagonista_venceu
+[4/11] FG8uVwJFmZs EPISÓDIO 4 -  2ª TEMPORADA               ok  pai                protagonista_venceu
+[5/11] i-xC8FMlv7o EPISÓDIO 5 - 2ª TEMPORADA                ok  nenhum             protagonista_venceu
+[6/11] 6yGn5TqO5Uo EPISÓDIO 3 - 2ª TEMPORADA                ok  nenhum             protagonista_venceu
+[7/11] vcq61AneU9A MINHAS COISINHAS DE 1° PRIMEIRO          ok  nenhum             em_aberto
+[8/11] S9nb3wR9v28 EPISÓDIO 2 - 2ª TEMPORADA                ok  outro              protagonista_venceu
+[9/11] GEde7St_Sfw EPISÓDIO 1 - 2ª TEMPORADA                ok  nenhum             protagonista_venceu
+[10/11] Wsc4TExcsm8 POR QUE UM PEDREIRO TEM QUE IR PARA PARI ok  nenhum             em_aberto
+[11/11] JSJPH7TgWOM VOU CONTAR UMA HISTÓRIA AQUI PRA VOCÊS - ok  nenhum             protagonista_venceu
+
+11 ok, 0 com erro, 25 s
+CSV: C:\Users\typer\Documents\Senac\PI6\atributos\saida\atributos_llm.csv (548 episódios)
+543 histórias -> C:\Users\typer\Documents\Senac\PI6\atributos\painel\painel.html (418 KB)

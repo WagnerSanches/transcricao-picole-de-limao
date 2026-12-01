@@ -1,0 +1,72 @@
+470 já extraídos, 67 na fila (modelo=claude-sonnet-5-5, effort=low, paralelo=3)
+[1/67] ucReLp4tgc8 ANÔNIMO - PICOLÉ DE LIMÃO                ok  namorado           protagonista_perdeu
+[2/67] Nux8ME9Zewk LAPTOP - PICOLÉ DE LIMÃO                 ok  amiga_amigo        protagonista_venceu
+[3/67] VIMv6s1S1zs VERGONHA - PICOLÉ DE LIMÃO               ok  filho_filha        protagonista_venceu
+[4/67] ekWLeKojmnk PELOTA - LUZ ACESA                       ok  amiga_amigo        protagonista_venceu
+[5/67] Pt5INVva99M TOC TOC - LUZ ACESA                      ok  outro              protagonista_venceu
+[6/67] 2a7_K8FOURI DETETIVE - PICOLÉ DE LIMÃO               ok  marido             protagonista_venceu
+[7/67] M7SAQql4Gxs RAVE - PICOLÉ DE LIMÃO                   ok  sogra              em_aberto
+[8/67] nyEOOswGyB0 CARRO VELHO - PICOLÉ DE LIMÃO            ok  namorado           protagonista_perdeu
+[9/67] 2n0OOC6Vqfk BARCO - PICOLÉ DE LIMÃO                  ok  namorado           protagonista_perdeu
+[10/67] PCtoiS8QmCQ HUNTINGTON - ALARME                      ok  nenhum             em_aberto
+[11/67] lfibcXaWS4U CONVÊNIO - PICOLÉ DE LIMÃO               ok  marido             protagonista_venceu
+[12/67] mNSWwj8P4rU PALHACITO - PICOLÉ DE LIMÃO              ok  nenhum             protagonista_perdeu
+[13/67] YYI-XoFgaOg LIQUIDIFICADOR - PICOLÉ DE LIMÃO         ok  amiga_amigo        protagonista_venceu
+[14/67] q3o24haARiA COPO - LUZ ACESA                         ok  outro              protagonista_perdeu
+[15/67] VNGvFLZRB1A MANGA - PICOLÉ DE LIMÃO                  ok  namorado           protagonista_venceu
+[16/67] dsy4j6wNiOs TEM DOGS - PICOLÉ DE LIMÃO               ok  nenhum             protagonista_venceu
+[17/67] hITpgbDD0ho FISIO - PICOLÉ DE LIMÃO                  ok  vizinho            protagonista_venceu
+[18/67] kd_8y_bp43o SENHA - PICOLÉ DE LIMÃO                  ok  namorado           em_aberto
+[19/67] An64HzQDwfs BENS - PICOLÉ DE LIMÃO                   ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[20/67] 51PML8-HzME LEGIÃO - LUZ ACESA                       ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[21/67] F3a_3DdIPKo DESQUITE - PICOLÉ DE LIMÃO               ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[22/67] mmkom9uT-hw FUNILARIA - PICOLÉ DE LIMÃO              ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[23/67] QSxokpVhCUQ LIDIANE - LUZ ACESA                      ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[24/67] JjJ9BknWD5c SALÁRIO - PICOLÉ DE LIMÃO                ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[25/67] Vg6lzOXHbVI FUNDO DE GARRAFA - PICOLÉ DE LIMÃO       ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[26/67] hWsCXGB3Pz8 GISELDA - PICOLÉ DE LIMÃO                ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[27/67] nLPNidIuUPI ESPETO - PICOLÉ DE LIMÃO                 ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[28/67] yW-6ot3edOM NEUSA - PICOLÉ DE LIMÃO                  ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[29/67] kPuIA1V0GjE INQUILINA - PICOLÉ DE LIMÃO              ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[30/67] J_-3-p8vWyM BIANCA - PICOLÉ DE LIMÃO                 ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[31/67] yXvIWcQV_mg LISA - PICOLÉ DE LIMÃO                   ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[32/67] 9JY-dWMGa1E TÔ DE OLHO - PICOLÉ DE LIMÃO             ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[33/67] BiX7DoyCmsU ATITUDE - PICOLÉ DE LIMÃO                ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[34/67] PjoUrHDULac ROSA - PICOLÉ DE LIMÃO                   ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[35/67] BWx0wqRbuWY CHEIRO DE TOURO - PICOLÉ DE LIMÃO        ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[36/67] pjfkfln6ceU CONSEQUÊNCIAS - PICOLÉ DE LIMÃO          ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[37/67] siI1pUl7u68 DOIS E SETENTA - PICOLÉ DE LIMÃO         ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[38/67] dzB12dBMEVM PALHA DE MILHO - PICOLÉ DE LIMÃO         ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[39/67] KvWXIwEu3TU JOÃOZINHO - PICOLÉ DE LIMÃO              ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[40/67] HYNXYSzIVzc MADRASTA - PICOLÉ DE LIMÃO               ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[41/67] XtFGR7WwGiA CHEIRO DE LIXO - LUZ ACESA               ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[42/67] l1nOqeVt20E JACINTO MUITO - PICOLÉ DE LIMÃO          ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[43/67] ZpaMPwUhGZw GELADEIRA - PICOLÉ DE LIMÃO              ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[44/67] nvUksOv6WPE SERES - DETESTO                          ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[45/67] ZoCx5IexhJs HERDEIRO - PICOLÉ DE LIMÃO               ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[46/67] 6fhB1Euc4aY AGASALHO - PICOLÉ DE LIMÃO               ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[47/67] SGikjlKwNeM NOTÍCIA - PICOLÉ DE LIMÃO                ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[48/67] 87rU5CxtuiM CAVALO DOIDO - PICOLÉ DE LIMÃO           ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[49/67] zUQ6Ca2pt9Y SÓCIOS - PICOLÉ DE LIMÃO                 ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[50/67] gAeqKM9hzfo FOME - LUZ ACESA                         ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[51/67] kq2-p18Erug FÍGADO - PICOLÉ DE LIMÃO                 ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[52/67] RgrduX-nFJw ABDUZIDO - DETESTO                       ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[53/67] efJgNwdUYh0 FOTOS - PICOLÉ DE LIMÃO                  ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[54/67] LWa5FESDp-Y LÍQUIDOS - PICOLÉ DE LIMÃO               ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[55/67] q5QCOFX7sZo MOTOCICLETA - PICOLÉ DE LIMÃO            ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[56/67] kiX-sAUTES0 SUGESTÃO - PICOLÉ DE LIMÃO               ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[57/67] 4NRel--CApE POTE - PICOLÉ DE LIMÃO                   ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[58/67] zjV3kTQplQI PITOCO - PICOLÉ DE LIMÃO                 ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[59/67] MBw1g_VJzm0 GIVANEIDE - PICOLÉ DE LIMÃO              ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[60/67] t2i5AW_uC3U MAQUININHA - PICOLÉ DE LIMÃO             ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[61/67] u82-6KVyV6k APARÊNCIAS - PICOLÉ DE LIMÃO             ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[62/67] OLu9Wp3jFGs COMBO - PICOLÉ DE LIMÃO                  ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[63/67] nMU7S8s3Z8c AVISO - LUZ ACESA                        ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[64/67] ARBHMya1v7A SUOR DA CARNE - PICOLÉ DE LIMÃO          ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[65/67] QgRf-9k6MRk COVA - MICO MEU                          ERRO [WinError 216] This version of %1 is not compatible with the version of Windows 
+[66/67] 4gmZQYlZBvg BARRA DA SAIA - PICOLÉ DE LIMÃO          ok  noivo_noiva        protagonista_venceu
+[67/67] Mtvog0MvT78 BELA - PICOLÉ DE LIMÃO                   ok  namorada           protagonista_perdeu
+
+20 ok, 47 com erro, 91 s
+CSV: C:\Users\typer\Documents\Senac\PI6\atributos\saida\atributos_llm.csv (490 episódios)
+489 histórias -> C:\Users\typer\Documents\Senac\PI6\atributos\painel\painel.html (380 KB)

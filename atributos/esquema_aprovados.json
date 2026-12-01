@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Atributos por episodio - Nao Inviabilize (todos os quadros)",
+  "description": "Gerado por atributos/extracao.py (regex + listas de palavras, sem LLM). Dois niveis de confianca: 'x-nivel': 100 = regra conferida em todos os casos da base sem nenhum erro (saida/atributos_nivel_100.csv); 'x-nivel': 90 = precisao >= 90% em amostra conferida a mao (saida/atributos_nivel_90.csv, que contem tambem as colunas de nivel 100). Transcricoes com menos de 300 palavras recebem nao_identificado nos atributos de conteudo. Comentarios de ouvintes foram retirados a pedido.",
+  "type": "object",
+  "$defs": {
+    "bool_ni": {
+      "type": "string",
+      "enum": [
+        "true",
+        "false",
+        "nao_identificado"
+      ]
+    },
+    "bool": {
+      "type": "string",
+      "enum": [
+        "true",
+        "false"
+      ]
+    }
+  },
+  "properties": {
+    "id_video": {
+      "type": "string"
+    },
+    "titulo": {
+      "type": "string"
+    },
+    "quadro": {
+      "x-nivel": 100,
+      "type": "string",
+      "enum": [
+        "picole_de_limao",
+        "luz_acesa",
+        "alarme",
+        "especial_ferias",
+        "especial_natal",
+        "amor_nas_redes",
+        "correntes",
+        "mico_meu",
+        "marreta",
+        "detesto",
+        "outro"
+      ],
+      "description": "Palavra-chave no titulo. Conferido nos 216 titulos."
+    },
+    "qtd_palavras": {
+      "x-nivel": 100,
+      "type": "integer",
+      "description": "Coluna original do banco."
+    },
+    "versao_libras": {
+      "x-nivel": 100,
+      "$ref": "#/$defs/bool",
+      "description": "Abertura 'conteudo de podcast adaptado em libras para o YouTube'. 8/8 conferidos."
+    },
+    "transcricao_com_loop": {
+      "x-nivel": 100,
+      "$ref": "#/$defs/bool",
+      "description": "Mesmo 6-grama repetido >= 5 vezes (alucinacao do Whisper). 4/4."
+    },
+    "transcricao_sem_pontuacao": {
+      "x-nivel": 100,
+      "$ref": "#/$defs/bool",
+      "description": "Menos de 1 sinal (. ? !) a cada 100 palavras (metrica direta)."
+    },
+    "genero_protagonista": {
+      "x-nivel": 100,
+      "type": "string",
+      "enum": [
+        "feminino",
+        "masculino",
+        "misto",
+        "nao_identificado"
+      ],
+      "description": "Artigo no bordao 'vou contar pra voces a historia DA/DO X' ('de dona/seu X'; 'da X e do Y' = misto). Em todas as aberturas lidas o artigo concorda com o nome. Nunca usa a concordancia em 1a pessoa (contaminada pela voz da Deia)."
+    },
+    "tem_anuncio": {
+      "x-nivel": 100,
+      "$ref": "#/$defs/bool_ni",
+      "description": "Marca do dicionario dentro de 250 caracteres de uma pista de anuncio (comigo hoje, cupom, 'valeu <Marca>', link na descricao, % de desconto) OU 'nao to sozinha, meu publico' na abertura. Os 42 negativos foram lidos: nenhum anuncio perdido."
+    },
+    "patrocinador_principal": {
+      "x-nivel": 100,
+      "type": "string",
+      "description": "Marca logo apos 'quem ta aqui comigo hoje e...' (ou a primeira marca anunciada). Dicionario de 35 marcas/podcasts com grafias do Whisper ('EBAQ' -> ebac; 'Alivã'/'Levup' -> liv_up; 'Rochengar' -> hostgator). Marca fora do dicionario -> nao_identificado.",
+      "examples": [
+        "petlove",
+        "airbnb",
+        "hidrabene",
+        "ebac",
+        "contabilizei",
+        "liv_up",
+        "emma",
+        "la_guapa",
+        "banco_do_brasil",
+        "sanofi",
+        "unfpa",
+        "podcast_posso_mandar_audio",
+        "nenhum",
+        "nao_identificado"
+      ]
+    },
+    "marcas_anunciadas": {
+      "x-nivel": 100,
+      "type": "string",
+      "description": "Todas as marcas anunciadas no episodio, separadas por '|' (inicio e fim)."
+    },
+    "qtd_marcas": {
+      "x-nivel": 100,
+      "type": "integer"
+    },
+    "setor_patrocinador": {
+      "x-nivel": 100,
+      "type": "string",
+      "enum": [
+        "pets",
+        "turismo",
+        "cosmeticos",
+        "financas",
+        "alimentacao",
+        "educacao",
+        "casa",
+        "saude",
+        "varejo",
+        "livros_audio",
+        "tecnologia",
+        "institucional",
+        "divulgacao_podcast",
+        "automotivo_transporte",
+        "entretenimento_cultura",
+        "nenhum",
+        "nao_identificado"
+      ],
+      "description": "Tabela marca -> setor (deterministica)."
+    },
+    "tipo_anuncio": {
+      "x-nivel": 100,
+      "type": "string",
+      "description": "comercial, institucional, divulgacao_podcast (combinacoes com '|'), nenhum ou nao_identificado."
+    },
+    "usa_anonimizacao_ponei": {
+      "x-nivel": 90,
+      "$ref": "#/$defs/bool_ni",
+      "description": "A Deia usa 'Ponei' para anonimizar empresa, cidade, loja etc. (abertura + relato, sem cupons). 74/75 positivos corretos (erro: 'quero um outro ponei', o animal)."
+    },
+    "palavras_ponei": {
+      "x-nivel": 90,
+      "type": "string",
+      "description": "Formas distintas, normalizadas (minusculas, sem acento), separadas por '|': compostas ('ponebras', 'poneilandia', 'poneidonals') e expressoes ('ponei casa', 'ponei de acucar', 'termas do ponei'). O Whisper grafa a mesma invencao de jeitos diferentes ('poneigran'/'ponegrao' = Instagram). Inventario em saida/palavras_ponei.csv."
+    },
+    "qtd_palavras_ponei": {
+      "x-nivel": 90,
+      "type": "integer"
+    },
+    "zona_cinza": {
+      "x-nivel": 90,
+      "$ref": "#/$defs/bool_ni",
+      "description": "'zona cinza' no trecho da Deia (antes dos comentarios) e nao negada. 12/13."
+    },
+    "tem_alerta_gatilho": {
+      "x-nivel": 90,
+      "$ref": "#/$defs/bool_ni",
+      "description": "'conteudo sensivel' / 'gatilho' / 'somos contra violencia' na abertura. 15/15 (n pequeno)."
+    },
+    "qtd_palavras_relato": {
+      "x-nivel": 90,
+      "type": [
+        "integer",
+        "string"
+      ],
+      "description": "Palavras entre 'vamos de historia' e 'o que voces acham?'; nao_identificado se faltar um marcador."
+    },
+    "tema_traicao": {
+      "x-nivel": 90,
+      "$ref": "#/$defs/bool_ni",
+      "description": ">= 3 termos (trai*, amante, chifre, corno...) no relato. 14/14."
+    },
+    "tema_dinheiro": {
+      "x-nivel": 90,
+      "$ref": "#/$defs/bool_ni",
+      "description": ">= 6 termos (reais, dinheiro, divida, pix, salario, heranca...). 17/17."
+    },
+    "tema_casamento": {
+      "x-nivel": 90,
+      "$ref": "#/$defs/bool_ni",
+      "description": ">= 6 termos (casamento, marido, esposa, noiv*, divorcio...). 18/18."
+    },
+    "tema_saude": {
+      "x-nivel": 90,
+      "$ref": "#/$defs/bool_ni",
+      "description": ">= 4 termos (hospital, medic*, doenca, cirurgia, terapia...). ~16,5/17."
+    },
+    "tema_golpe": {
+      "x-nivel": 90,
+      "$ref": "#/$defs/bool_ni",
+      "description": ">= 3 termos (golpe*, golpista, enganou, estelionato, piramide). 7/7."
+    },
+    "tema_gravidez_filhos": {
+      "x-nivel": 90,
+      "$ref": "#/$defs/bool_ni",
+      "description": ">= 3 termos (gravida, gravidez, bebe COM acento, parto...). 17/18 (erro corrigido)."
+    }
+  },
+  "required": [
+    "id_video",
+    "quadro",
+    "genero_protagonista",
+    "tem_anuncio",
+    "patrocinador_principal"
+  ]
+}

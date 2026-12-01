@@ -1,0 +1,389 @@
+59 já extraídos, 172 na fila (modelo=claude-sonnet-5-5, effort=low, paralelo=2)
+[1/172] HZMSeOFEUjg PICOLÉ DE LIMÃO - MUITO FAMÍLIA          ok  sogra              ambos_perderam
+[2/172] vDDrjoU3BtU PICOLÉ DE LIMÃO - FILHO DO DONO          ok  ex                 protagonista_perdeu
+[3/172] GAiRIAgB9Nc OCEANO - PICOLÉ DE LIMÃO                 ok  namorado           em_aberto
+[4/172] m9l0wU-SZaw NUDE - PICOLÉ DE LIMÃO                   ok  namorado           em_aberto
+[5/172] 1eVrYyASqQQ MENTIROSO - PICOLÉ DE LIMÃO              ok  pai                em_aberto
+[6/172] IrjzxXHMIe8 CRIATURA - PICOLÉ DE LIMÃO               ok  namorado           protagonista_venceu
+[7/172] CTTh_UcID28 JUQUINHA - PICOLÉ DE LIMÃO               ok  outro              protagonista_perdeu
+[8/172] vaMtxp4x5s8 INVENTANDO ANNA - PICOLÉ DE LIMÃO        ok  amiga_amigo        protagonista_perdeu
+[9/172] rbTTB5WRlNI FLAT - PICOLÉ DE LIMÃO                   ok  outro              protagonista_perdeu
+[10/172] ngdJUtizQjU MALA - PICOLÉ DE LIMÃO                   ok  amiga_amigo        em_aberto
+[11/172] w5Y-KB2q1tk CARRINHOS - PICOLÉ DE LIMÃO              ok  marido             em_aberto
+[12/172] zeXocO3XwwU MILHÕES - PICOLÉ DE LIMÃO                ok  colega_trabalho    em_aberto
+[13/172] RwkF4iOvT68 ENERGIA - PICOLÉ DE LIMÃO                ok  outro              protagonista_venceu
+[14/172] UgcwnE54k1Q CUIDADO - PICOLÉ DE LIMÃO                ok  desconhecido       protagonista_venceu
+[15/172] PV72f6ah-Bs IDENTIDADE ROUBADA - PICOLÉ DE LIMÃO     ok  desconhecido       em_aberto
+[16/172] nDL6heTi2ak PRESTATIVA - PICOLÉ DE LIMÃO             ok  colega_trabalho    protagonista_venceu
+[17/172] d8OS718RX1A BONEQUINHA - PICOLÉ DE LIMÃO             ok  ex                 em_aberto
+[18/172] 0ZgmkTyYDak ANNA - PICOLÉ DE LIMÃO                   ok  nenhum             protagonista_perdeu
+[19/172] NmDBIDJjj7w SAQUES - PICOLÉ DE LIMÃO                 ok  outro_parente      protagonista_venceu
+[20/172] JHa9WIwCEGg NICOLE - PICOLÉ DE LIMÃO                 ok  namorado           protagonista_venceu
+[21/172] M8riOtMotUw CANAVIAL - PICOLÉ DE LIMÃO               ok  outro_parente      acordo
+[22/172] Go_TuO2mT0A MASSAS - PICOLÉ DE LIMÃO                 ok  outro              protagonista_perdeu
+[23/172] eh7_zUiHQyc SURPRESA ZEN - PICOLÉ DE LIMÃO           ok  namorado           ambos_perderam
+[24/172] lV2ziP-MNaw CARTÃO CORPORATIVO - PICOLÉ DE LIMÃO     ok  colega_trabalho    protagonista_venceu
+[25/172] hDrYGWEu_Xk MEU TESOURO - PICOLÉ DE LIMÃO            ok  namorada           protagonista_venceu
+[26/172] uPahuoZSSQo TERRENO - PICOLÉ DE LIMÃO                ok  outro_parente      protagonista_venceu
+[27/172] h0DxgL4xH-M ENGOMADINHO - PICOLÉ DE LIMÃO            ok  namorado           protagonista_perdeu
+[28/172] vt2g8ZX5fBU TREZENTOS - PICOLÉ DE LIMÃO              ok  nenhum             em_aberto
+[29/172] 7H4dZ4wX0xI MENINO - PICOLÉ DE LIMÃO                 ok  marido             protagonista_venceu
+[30/172] XF60gmbZqUo DNA - PICOLÉ DE LIMÃO                    ok  ex                 protagonista_venceu
+[31/172] fpEOqkRK0E8 WEBNAMORO - PICOLÉ DE LIMÃO              ok  outro              em_aberto
+[32/172] CGITF3RAWRM PÔNEIS DO RANCHO - PICOLÉ DE LIMÃO       ok  marido             protagonista_venceu
+[33/172] XYEf6ySOtz8 O LEGALZÃO - PICOLÉ DE LIMÃO             ok  namorado           protagonista_venceu
+[34/172] OjugqLMl4CY BOTÂNICO - PICOLÉ DE LIMÃO               ok  outro              protagonista_perdeu
+[35/172] kNVWCSDR1Og DESMAZELADO - PICOLÉ DE LIMÃO            ok  namorado           protagonista_venceu
+[36/172] XilaSB4Zafs JAPÃO DE VASCONCELOS - PICOLÉ DE LIMÃO   ok  namorado           em_aberto
+[37/172] WXhldLM83R0 A CHEFE - PICOLÉ DE LIMÃO                ok  chefe              protagonista_venceu
+[38/172] t8kO4YKnO1w OLHARES - PICOLÉ DE LIMÃO                ok  nenhum             em_aberto
+[39/172] DZmx9_zOb4E COLEGA DE APARTAMENTO - PICOLÉ DE LIMÃO  ok  amiga_amigo        protagonista_perdeu
+[40/172] QmXvfFyanFw BRILHO - PICOLÉ DE LIMÃO                 ok  amiga_amigo        em_aberto
+[41/172] wSxOrmwQPVA PADRINHO - PICOLÉ DE LIMÃO               ok  amiga_amigo        em_aberto
+[42/172] H794kQmb86Q SERENATA - PICOLÉ DE LIMÃO               ok  ex                 em_aberto
+[43/172] oGZ-Xld0OQY CURIOSA - PICOLÉ DE LIMÃO                ok  nenhum             em_aberto
+[44/172] o0Gt78MIz4c DESONESTA - PICOLÉ DE LIMÃO              ok  namorada           em_aberto
+[45/172] dBTML7xakec SENSITIVA - PICOLÉ DE LIMÃO              ok  outro_parente      em_aberto
+[46/172] 5llubn0FTnA COMBINADO - PICOLÉ DE LIMÃO              ok  sogra              em_aberto
+[47/172] 1-vF_Eg62L4 TAMPÃO - PICOLÉ DE LIMÃO                 ok  marido             em_aberto
+[48/172] ZNmmNZB4iys BEIJOCA - PICOLÉ DE LIMÃO                ok  marido             em_aberto
+[49/172] 1mq33d-qHLs PRIMA - PICOLÉ DE LIMÃO                  ok  outro_parente      em_aberto
+[50/172] 6xWGCdWzHzE DANIEL - PICOLÉ DE LIMÃO                 ok  outro              em_aberto
+[51/172] Ms_OKiX0Alw MASCATE - PICOLÉ DE LIMÃO                ok  namorado           protagonista_venceu
+[52/172] bgnKZovzcmg COISA RUIM - PICOLÉ DE LIMÃO             ok  namorado           em_aberto
+[53/172] hSty6KE6lGs DEMÔNIA - PICOLÉ DE LIMÃO                ok  outro_parente      em_aberto
+[54/172] ukcngHlXKL0 BOCA ROSA - PICOLÉ DE LIMÃO              ok  marido             em_aberto
+[55/172] _YuX-g8z55E GOLPE ANTIGO - PICOLÉ DE LIMÃO           ok  outro              em_aberto
+[56/172] qoGMFA_RMwc DESTINO - PICOLÉ DE LIMÃO                ok  namorado           em_aberto
+[57/172] -uyONd9szok BUMERANGUE - PICOLÉ DE LIMÃO             ok  marido             em_aberto
+[58/172] Tv8qR7_aSBk LUTO - PICOLÉ DE LIMÃO                   ok  namorado           protagonista_perdeu
+[59/172] EDx-xuMohKU DIA DAS MÃES - PICOLÉ DE LIMÃO           ok  ex                 protagonista_perdeu
+[60/172] 3xGfSglJXG0 AMIZADES - PICOLÉ DE LIMÃO               ok  amiga_amigo        em_aberto
+[61/172] j3E-kFs0-V4 PASSAPORTE - PICOLÉ DE LIMÃO             ok  noivo_noiva        protagonista_venceu
+[62/172] Z-vS6l4c1fE BOMBEIRO - PICOLÉ DE LIMÃO               ok  namorado           protagonista_perdeu
+[63/172] b21w-YUHIwg MANO - PICOLÉ DE LIMÃO                   ok  nenhum             protagonista_perdeu
+[64/172] 55YFfU-XZ1I RIM - PICOLÉ DE LIMÃO                    ok  ex                 protagonista_perdeu
+[65/172] NyqqOFzTy7M BANHO DE ESPONJA - PICOLÉ DE LIMÃO       ok  pai                em_aberto
+[66/172] _ctLRbfdKI4 MARMANJO ESPERANÇA - PICOLÉ DE LIMÃO     ok  namorado           protagonista_perdeu
+[67/172] PU6D9pl77Yg CHEFIA - PICOLÉ DE LIMÃO                 ok  marido             em_aberto
+[68/172] KUp97nctU6s GUADALUPE - PICOLÉ DE LIMÃO              ok  sogra              protagonista_perdeu
+[69/172] VFnImKeY1uA AMOR PROFUNDO - PICOLÉ DE LIMÃO          ok  namorado           protagonista_venceu
+[70/172] _n5uW-t1dT0 LEITINHO - PICOLÉ DE LIMÃO               ok  marido             em_aberto
+[71/172] tGThICci7Hw SINALZINHO - PICOLÉ DE LIMÃO             ok  outro_parente      em_aberto
+[72/172] 74Jl4JWYGnE DESAFINADA - PICOLÉ DE LIMÃO             ok  nenhum             em_aberto
+[73/172] KJ7ytsRl07I IMUNDO - PICOLÉ DE LIMÃO                 ok  marido             protagonista_venceu
+[74/172] wK6aUL1miQg ENFERMEIRA - PICOLÉ DE LIMÃO             ok  marido             protagonista_venceu
+[75/172] SbyQlGCb1XA NOIVAZILLA - PICOLÉ DE LIMÃO             ok  amiga_amigo        em_aberto
+[76/172] Cfhz6hwcFb4 PAI FOLGADO - PICOLÉ DE LIMÃO            ok  ex                 protagonista_venceu
+[77/172] g83dTECkIQ0 DONA NEIDE - PICOLÉ DE LIMÃO             ok  marido             em_aberto
+[78/172] Z60hEIUSA8g PERUCA - PICOLÉ DE LIMÃO                 ok  outro              em_aberto
+[79/172] 1YojUButjS8 TREM DAS ONZE - PICOLÉ DE LIMÃO          ok  namorado           protagonista_perdeu
+[80/172] 4dxBZZQnPi4 GOIABINHA - PICOLÉ DE LIMÃO              ok  ex                 protagonista_venceu
+[81/172] DhVspEJVfgg SERVENTE DE PEDREIRO - PICOLÉ DE LIMÃO   ok  sogro              protagonista_perdeu
+[82/172] 6VarEMNFxmo VAMPIRO - PICOLÉ DE LIMÃO                ok  namorado           protagonista_venceu
+[83/172] n0UQFA80mNI SOGRO - PICOLÉ DE LIMÃO                  ok  nenhum             em_aberto
+[84/172] hbuOkeBzxqQ URGENTE - PICOLÉ DE LIMÃO                ok  marido             em_aberto
+[85/172] 3heTGQViRs8 TAPIOCA - PICOLÉ DE LIMÃO                ok  namorado           protagonista_venceu
+[86/172] xzkj7lgnlCs ENGAJADO - PICOLÉ DE LIMÃO               ok  namorado           protagonista_venceu
+[87/172] dSHuvnOZKI8 BEBÊ - PICOLÉ DE LIMÃO                   ok  pai                em_aberto
+[88/172] 7fCMGmLLNO8 PUDIM DE BANANA - PICOLÉ DE LIMÃO        ok  outro              em_aberto
+[89/172] xT0gaTirlxI O JOGO VIROU - PICOLÉ DE LIMÃO           ok  ex                 protagonista_venceu
+[90/172] iISMFRsQvw0 SANDRINHO - PICOLÉ DE LIMÃO              ok  namorado           protagonista_perdeu
+[91/172] Gobka6Cn9PI DENTUÇA - PICOLÉ DE LIMÃO                ok  namorado           protagonista_venceu
+[92/172] By7OVLhd1_8 FALSO UNGIDO - PICOLÉ DE LIMÃO           ok  namorado           protagonista_venceu
+[93/172] 35kK6WpmEj8 RUIVO - PICOLÉ DE LIMÃO                  ok  namorado           em_aberto
+[94/172] ys5nRzuxw78 INDECISA - PICOLÉ DE LIMÃO               ok  outro_parente      em_aberto
+[95/172] gsqdLiy7HMw CONTAMINADOS - PICOLÉ DE LIMÃO           ok  colega_trabalho    protagonista_venceu
+[96/172] ZJJjGTeXrio MOTO - PICOLÉ DE LIMÃO                   ok  ex                 em_aberto
+[97/172] 1Cg3FTZTjEM QUINTAL - PICOLÉ DE LIMÃO                ok  marido             protagonista_venceu
+[98/172] hy03tUZzcwA VENDEDORA - PICOLÉ DE LIMÃO              ok  amiga_amigo        protagonista_venceu
+[99/172] P61e6R1sjM4 SIGILO - PICOLÉ DE LIMÃO                 ok  namorado           em_aberto
+[100/172] GNyqfb1hj0U AQUELE CHÁ - PICOLÉ DE LIMÃO             ok  namorada           em_aberto
+[101/172] bQ1RkEN8Ut8 VOVÓ QUERIDA - PICOLÉ DE LIMÃO           ok  filho_filha        protagonista_perdeu
+[102/172] kADGPikGPZ4 PRINCESAS - PICOLÉ DE LIMÃO              ok  namorada           em_aberto
+[103/172] V0sEQaJgfXw CHEIRO DE PÔNEI - PICOLÉ DE LIMÃO        ok  marido             em_aberto
+[104/172] vAMbrJuO-TI PROMOVIDA - PICOLÉ DE LIMÃO              ok  nenhum             protagonista_venceu
+[105/172] RTmh4moizxE SURRA - PICOLÉ DE LIMÃO                  ok  outro              protagonista_venceu
+[106/172] qL4GgEu82P8 DONA MOGRA - PICOLÉ DE LIMÃO             ok  sogra              protagonista_venceu
+[107/172] Ac683KWqwRs CANECA - PICOLÉ DE LIMÃO                 ok  chefe              protagonista_venceu
+[108/172] TuHjNrXv7E8 UM LANCE - PICOLÉ DE LIMÃO               ok  namorado           ambos_perderam
+[109/172] Rh-eubtO7t0 FAQUEIRO DE PÔNEI - PICOLÉ DE LIMÃO      ok  outro_parente      protagonista_venceu
+[110/172] cD1AtRhXi6s BRICOLAGEM - PICOLÉ DE LIMÃO             ok  marido             protagonista_venceu
+[111/172] J3w3tJdq27s PINDUCA - PICOLÉ DE LIMÃO                ok  namorado           acordo
+[112/172] Y16Bk8ZRgx4 VASILHAS - PICOLÉ DE LIMÃO               ok  outro              em_aberto
+[113/172] fMwQjJAL3b8 ORQUÍDEAS - PICOLÉ DE LIMÃO              ok  mae                protagonista_perdeu
+[114/172] IbSFdMb0I5Q TRIGÊMEOS - PICOLÉ DE LIMÃO              ok  ex                 em_aberto
+[115/172] 5R45oPQSYec AS ROSAS NÃO FALAM - PICOLÉ DE LIMÃO     ok  marido             em_aberto
+[116/172] zXttyQAZGEs NARIZ - PICOLÉ DE LIMÃO                  ok  marido             protagonista_venceu
+[117/172] ssBMwzrvISw PEDRA NO RIM - PICOLÉ DE LIMÃO           ok  namorada           em_aberto
+[118/172] WpHAMAii6Ds BOMBINHA - PICOLÉ DE LIMÃO               ok  namorado           protagonista_perdeu
+[119/172] gUn1Q3lg624 CREDIÁRIO - PICOLÉ DE LIMÃO              ok  amiga_amigo        em_aberto
+[120/172] mBYoM9Tgxp4 DEPOIMENTO - PICOLÉ DE LIMÃO             ok  namorado           em_aberto
+[121/172] NXHBkmF9kT4 LEILA - PICOLÉ DE LIMÃO                  ok  ex                 em_aberto
+[122/172] 1M_s0kA16WA VESTIDO DE NOIVA - PICOLÉ DE LIMÃO       ok  amiga_amigo        em_aberto
+[123/172] rKroIW8c5pM ANGU - PICOLÉ DE LIMÃO                   ok  namorado           protagonista_venceu
+[124/172] x4hJMBCGcqE TRÊS É DEMAIS - PICOLÉ DE LIMÃO          ok  nenhum             protagonista_perdeu
+[125/172] Pmr8S3UmTyg MARLON & EU - PICOLÉ DE LIMÃO            ok  namorado           em_aberto
+[126/172] _jU_O4j9lRs CASINHA - PICOLÉ DE LIMÃO                ok  marido             em_aberto
+[127/172] HM6AYB6ryUw ADUBO - PICOLÉ DE LIMÃO                  ok  outro_parente      protagonista_venceu
+[128/172] LD42q_Q6kn4 COLOMBA PASCAL - PICOLÉ DE LIMÃO ESPECIA ok  colega_trabalho    protagonista_perdeu
+[129/172] uOKXQGb74ZU FANTASIA DE COELHO - PICOLÉ DE LIMÃO ESP ok  ex                 em_aberto
+[130/172] C7E4tU2Bw94 PRATO PRINCIPAL - PICOLÉ DE LIMÃO ESPECI ok  sogra              protagonista_venceu
+[131/172] IS7UzFUEDxg ALERGIA - PICOLÉ DE LIMÃO ESPECIAL DE PÁ ok  namorado           protagonista_perdeu
+[132/172] GBMOZR28pfI JESUS CRUCIFICADO - PICOLÉ DE LIMÃO ESPE ok  namorado           protagonista_venceu
+[133/172] S4furl8CLhE OVO DE PÁSCOA - PICOLÉ DE LIMÃO ESPECIAL ok  nenhum             protagonista_perdeu
+[134/172] dweXkwKmoIk BISTRÔ - PICOLÉ DE LIMÃO ESPECIAL DE PÁS ok  namorado           em_aberto
+[135/172] 1lQhUP4_gzg MAGIA - PICOLÉ DE LIMÃO                  ok  vizinho            em_aberto
+[136/172] i3k3R6RRWcw BINGO - PICOLÉ DE LIMÃO                  ok  ex                 protagonista_venceu
+[137/172] nOumZDMMwQ0 PRESENTES - PICOLÉ DE LIMÃO              ok  marido             em_aberto
+[138/172] wuNRZMcaEjU CHÁ DA TARDE - PICOLÉ DE LIMÃO           ok  amiga_amigo        em_aberto
+[139/172] U5D95z3a9Sc BOLETO - PICOLÉ DE LIMÃO                 ok  esposa             em_aberto
+[140/172] jdYE0LQvzh0 AMOR PRA SEMPRE - PICOLÉ DE LIMÃO        ok  namorada           em_aberto
+[141/172] sj_irBAVk-c SUPLEMENTO - PICOLÉ DE LIMÃO             ok  namorado           em_aberto
+[142/172] 0TLQWjOjjOI CELULAR NOVO - PICOLÉ DE LIMÃO           ok  namorado           em_aberto
+[143/172] xK5xeavilAY CARTÃO - PICOLÉ DE LIMÃO                 ok  namorada           em_aberto
+[144/172] KKgpf2mNHsQ SOBRINHO - PICOLÉ DE LIMÃO               ok  irmao_irma         em_aberto
+[145/172] 0dZZjV2M5K8 ALUGUEL - PICOLÉ DE LIMÃO                ok  namorada           em_aberto
+[146/172] rbaakumpmAM VASECTOMIA - PICOLÉ DE LIMÃO             ok  namorado           em_aberto
+[147/172] ZwePpwxZyh8 ESTEPE - PICOLÉ DE LIMÃO                 ok  marido             em_aberto
+[148/172] zYQJvuWYwlo PARAQUEDAS - PICOLÉ DE LIMÃO ESPECIAL FÉ ok  namorado           protagonista_perdeu
+[149/172] GHolhdGTby8 ÁGUAS - PICOLÉ DE LIMÃO ESPECIAL FÉRIAS  ok  marido             em_aberto
+[150/172] lVYxs98raLU PISCINA - PICOLÉ DE LIMÃO ESPECIAL FÉRIA ok  outro_parente      em_aberto
+[151/172] qzxl5u5SJB4 BIQUINI - PICOLÉ DE LIMÃO ESPECIAL FÉRIA ok  namorado           em_aberto
+[152/172] v2hleyE44bI FAROFA - PICOLÉ DE LIMÃO ESPECIAL FÉRIAS ok  outro_parente      protagonista_venceu
+[153/172] CG9d1i3NuFk BELICHE - PICOLÉ DE LIMÃO ESPECIAL FÉRIA ok  pai                em_aberto
+[154/172] d_Ahfy0EpOo CAMPOS DO JORDÃO - PICOLÉ DE LIMÃO ESPEC ok  namorada           protagonista_perdeu
+[155/172] JZOd2S-U4ko TRILHA - PICOLÉ DE LIMÃO ESPECIAL FÉRIAS ok  nenhum             em_aberto
+[156/172] TR4yIgZUAFI CASA DE PRAIA - PICOLÉ DE LIMÃO ESPECIAL ok  namorado           em_aberto
+[157/172] CRPQIRLE2zI VIAGEM EM FAMÍLIA - PICOLÉ DE LIMÃO ESPE ok  sogra              em_aberto
+[158/172] 5m_9tSNaY84 SÍTIO - PICOLÉ DE LIMAO ESPECIAL FÉRIAS  ok  outro_parente      acordo
+[159/172] Kr9daP3VYrY DISNEY - PICOLÉ DE LIMÃO ESPECIAL FÉRIAS ok  nenhum             protagonista_perdeu
+[160/172] xDhFvSdPdrE CACHORRO-QUENTE - PICOLÉ DE LIMÃO        ok  ex                 em_aberto
+[161/172] 2WL8OIJzDa4 DENTINHO - PICOLÉ DE LIMÃO               ok  namorada           em_aberto
+[162/172] E6DkqQTcJmU TURBANTE - PICOLÉ DE LIMÃO               ok  sogra              em_aberto
+[163/172] 6XyVj1gaaa8 CUNHADA - PICOLÉ DE LIMÃO                ok  nenhum             em_aberto
+[164/172] O5FWMBbRFJE CAGADA - PICOLÉ DE LIMÃO                 ok  nenhum             em_aberto
+[165/172] xTLnRcJbG38 HOSTEL - PICOLÉ DE LIMÃO                 ok  namorada           em_aberto
+[166/172] MQxcOmvQRG0 PERDIDOS NA NOITE - PICOLÉ DE LIMÃO      ok  namorada           protagonista_perdeu
+[167/172] ku8b2GngW0s BRUXO - PICOLÉ DE LIMÃO                  ok  outro              protagonista_perdeu
+[168/172] CDEdOh72PNA PORTUGAL - PICOLÉ DE LIMÃO               ok  namorado           em_aberto
+[169/172] yr66E90vn-U COLEGAS DE CASA - PICOLÉ DE LIMÃO        ok  amiga_amigo        em_aberto
+[170/172] kU95rrNR3x4 QUEIJO - PICOLÉ DE LIMÃO                 ok  namorado           em_aberto
+[171/172] WJiBtgt7KaE CLEMENTINA - PICOLÉ DE LIMÃO             ok  namorada           protagonista_perdeu
+[172/172] hi-h8NseEyM TELEVISÃO - PICOLÉ DE LIMÃO              ok  sogra              ambos_perderam
+
+172 ok, 0 com erro, 546 s
+CSV: C:\Users\typer\Documents\Senac\PI6\atributos\saida\atributos_llm.csv (851 episódios)
+231 já extraídos, 620 na fila (modelo=claude-sonnet-5-5, effort=low, paralelo=2)
+[1/620] XEH24ytBkFU COLCHÃO - PICOLÉ DE LIMÃO                ok  namorado           protagonista_perdeu
+[2/620] uMo2tNyK5BI INDEFESAS - PICOLÉ DE LIMÃO              ok  namorado           protagonista_venceu
+[3/620] EvpdaSVwtfA CHÁ REVELAÇÃO - PICOLÉ DE LIMÃO          ok  outro              em_aberto
+[4/620] uiH8Sj7p008 NOIVO - PICOLÉ DE LIMÃO                  ok  noivo_noiva        protagonista_venceu
+[5/620] Q35t_L0yoRs PICOLÉ DE LIMÃO   BOLO                   ok  sogra              protagonista_perdeu
+[6/620] bSrSCv2Guio RESPONSA - PICOLÉ DE LIMÃO               ok  marido             protagonista_venceu
+[7/620] jrdL4ixvdAc GENITORA - PICOLÉ DE LIMÃO               ok  mae                em_aberto
+[8/620] a6wIMrVZ11Q MODOS - PICOLÉ DE LIMÃO                  ok  noivo_noiva        em_aberto
+[9/620] XWwHI3VHrvM QUIETINHA - PICOLÉ LIMÃO                 ok  namorada           em_aberto
+[10/620] 0_zsNvOM0Ek PROVEDOR - PICOLÉ LIMÃO                  ok  esposa             em_aberto
+[11/620] HrcJIYrdAcY NENÊ - PICOLÉ DE LIMÃO                   ok  outro              protagonista_venceu
+[12/620] WMozThUJaUI PABLO - PICOLÉ DE LIMÃO                  ok  mae                protagonista_perdeu
+[13/620] 3Mh-ZNn0MXE MESADA - PICOLÉ DE LIMÃO                 ok  marido             em_aberto
+[14/620] UWQWR3Nrhlk VÂNIA - PICOLÉ DE LIMÃO                  ok  nenhum             em_aberto
+[15/620] hSeRosBefUI COMPATÍVEL - PICOLÉ DE LIMÃO             ok  namorado           protagonista_venceu
+[16/620] pvUpnnt9z8Q AMORECO - PICOLÉ DE LIMÂO                ok  marido             em_aberto
+[17/620] AT2ZHO6Im1g RESORT - PICOLÉ DE LIMÃO                 ok  marido             ambos_perderam
+[18/620] qwXdSSagxXg RECAUCHUTADA - PICOLÉ DE LIMÂO           ok  marido             protagonista_venceu
+[19/620] JkqjuoGQDtM COLAR - PICOLÉ DE LIMÃO                  ok  marido             protagonista_venceu
+[20/620] 7weSH0A2hfc BÊBADO - PICOLÉ DE LIMÃO                 ok  marido             protagonista_perdeu
+[21/620] ctR4ndCTR6k CAFETINA - PICOLÉ DE LIMÃO               ok  sogra              protagonista_venceu
+[22/620] 2NEKwrKvZng DEPRÊ  - PICOLE DE LIMÃO                 ok  amiga_amigo        protagonista_venceu
+[23/620] Vc3_UWcRNCw PARCERIA - PICOLÉ DE LIMÃO               ok  marido             em_aberto
+[24/620] nJLhrZPJBmM GÊMEOS - PICOLÉ DE LIMÃO                 ok  ex                 em_aberto
+[25/620] KsAFqp8OM4M FOMINHA - PICOLÉ DE LIMÃO                ok  outro_parente      protagonista_venceu
+[26/620] 0wHayGq3m6Y ANJINHA - PICOLÉ DE LIMÃO                ok  esposa             em_aberto
+[27/620] ltDrnKgL0H8 BRAÇO - PICOLÉ DE LIMÃO                  ok  esposa             acordo
+[28/620] L_RPQwzsYO4 DOZE DIAS - PICOLÉ DE LIMÃO              ok  sogra              protagonista_venceu
+[29/620] -yKlzmycCG8 TÁXI - PICOLÉ DE LIMÃO                   ok  marido             protagonista_venceu
+[30/620] 5tG8fjbggpA SUJEIRADA - PICOLÉ DE LIMÃO              ok  marido             ambos_perderam
+[31/620] wWWK2ZAvdHk BRANCO - PICOLÉ DE LIMÃO                 ok  sogra              em_aberto
+[32/620] iY8Vec-DCLA ISOLADO - PICOLÉ DE LIMÃO                ok  outro_parente      protagonista_venceu
+[33/620] 24a4uZ97pqc TRISTINHA - PICOLÉ DE LIMÃO              ok  marido             em_aberto
+[34/620] qtbohqEuris GRAVIDINHA - PICOLÉ DE LIMÃO             ok  amiga_amigo        em_aberto
+[35/620] kzlQDqs2E0k POMBAL - PICOLÉ DE LIMÃO                 ok  filho_filha        ambos_perderam
+[36/620] vG6lpWbydBQ TIJOLO - PICOLÉ DE LIMÃO                 ok  marido             protagonista_venceu
+[37/620] ZenKNj4vSPk LANCHONETE - PICOLÉ DE LIMÃO             ok  marido             em_aberto
+[38/620] Dqbg77t1xDs LAR - PICOLÉ DE LIMÃO                    ok  chefe              protagonista_perdeu
+[39/620] WgWeuH7bMtE CADERNINHO - PICOLÉ DE LIMÃO             ok  namorado           protagonista_venceu
+[40/620] ICZVIITnTPw METÓDICO - PICOLÉ DE LIMÃO               ok  marido             em_aberto
+[41/620] D4BgKFN25wc FOCADO - PICOLÉ DE LIMÃO                 ok  desconhecido       em_aberto
+[42/620] ooXH8ILslyY ONDAS - PICOLÉ DE LIMÃO                  ok  namorado           protagonista_perdeu
+[43/620] iLGQUTYjBkw TÉRMICA - PICOLÉ DE LIMÃO                ok  namorada           protagonista_perdeu
+[44/620] K2YgD0lfDxk CHAMPANHOTA - PICOLÉ DE LIMÃO            ok  namorado           em_aberto
+[45/620] axW2SLlhUSE RUFINO - PICOLÉ DE LIMÃO                 ok  outro_parente      acordo
+[46/620] VEM729u0sCE PALAVRAS - PICOLÉ DE LIMÃO               ok  sogra              protagonista_venceu
+[47/620] vaob4xtTvh4 MANJEDOURA - PICOLÉ DE LIMÃO             ok  marido             em_aberto
+[48/620] Tk4hvCmfKME DENIS - PICOLÉ DE LIMÃO                  ok  nenhum             em_aberto
+[49/620] AnRYsPrSYgU ORGANIZADA - PICOLÉ DE LIMÃO             ok  marido             protagonista_venceu
+[50/620] _uWbJESUAcE COMEDOR - PICOLÉ DE LIMÃO                ok  outro              protagonista_venceu
+[51/620] kDtxHOAqtDw PAULADA - PICOLÉ DE LIMÃO                ok  amiga_amigo        protagonista_venceu
+[52/620] XfmqIE_FOFE FILHOTA - PICOLÉ DE LIMÃO                ok  outro              em_aberto
+[53/620] bT0YJFho860 MÍNIMO - PICOLÉ DE LIMÃO                 ok  outro              em_aberto
+[54/620] AnoFvohIMOU TAREFAS - PICOLÉ DE LIMÃO                ok  marido             em_aberto
+[55/620] xBxqw2Ev7DQ HUMILHADA - PICOLÉ DE LIMÃO              ok  namorado           protagonista_venceu
+[56/620] N1RjKVONfpc HABIBI - PICOLÉ DE LIMÃO                 ok  chefe              protagonista_venceu
+[57/620] SN5Ru0md4bY BARBEIRO - PICOLÉ DE LIMÃO               ok  irmao_irma         em_aberto
+[58/620] IwK_MgdctT8 TAXAS - PICOLÉ DE LIMÃO                  ok  irmao_irma         em_aberto
+[59/620] OKjpv370r1U SUA CAMINHADA - PICOLÉ DE LIMÃO          ok  namorado           em_aberto
+[60/620] QCtNXsF1lBk ORGULHOSA - PICOLÉ DE LIMÃO              ok  outro              em_aberto
+[61/620] sp0IijDfNig GATA - PICOLÉ DE LIMÃO                   ok  marido             protagonista_venceu
+[62/620] vfIFq1Tngjo VAN - PICOLÉ DE LIMÃO                    ok  outro_parente      protagonista_venceu
+[63/620] LNsaOdmFxnY PROFESSORA - PICOLÉ DE LIMÃO             ok  marido             em_aberto
+[64/620] UrBmpunphiI PRAZO - PICOLÉ DE LIMÃO                  ok  namorado           em_aberto
+[65/620] mApgfEq00D8 PREJUÍZO - PICOLÉ DE LIMÃO               ok  outro_parente      em_aberto
+[66/620] 8349_ytvTZA INOCENTE - PICOLÉ DE LIMÃO               ok  outro              protagonista_venceu
+[67/620] 9pYmQwuJ-QQ EDÍCULA - PICOLÉ DE LIMÃO                ok  esposa             protagonista_perdeu
+[68/620] wEkfyPlgenY MOMENTO - PICOLÉ DE LIMÃO                ok  marido             em_aberto
+[69/620] W-6p_8MSQIw VIDINHA - PICOLÉ DE LIMÃO                ok  marido             em_aberto
+[70/620] PbyrTNYbRTQ PICOLÉ DE LIMÃO - NÉVOA                  ok  ex                 protagonista_venceu
+[71/620] 9C3tTJZ5cJQ PICOLÉ DE LIMÃO - JACARÉ                 ok  marido             protagonista_venceu
+[72/620] p6_SxYkuRwQ PICOLÉ DE LIMÃO - AMORECAS               ok  nenhum             protagonista_perdeu
+[73/620] zZwSshjE6iM PICOLÉ DE LIMÃO - INCOMPETENTE           ok  marido             em_aberto
+[74/620] T9tO7yylsbg PICOLÉ DE LIMÃO - CHOCADEIRA             ok  mae                protagonista_venceu
+[75/620] QyeVRnOgBNo PICOLÉ DE LIMÃO - ZÉ DO GRILO            ok  mae                protagonista_venceu
+[76/620] f3hIyyOkF9o PICOLÉ DE LIMÃO - FESTÃO                 ok  sogro              protagonista_perdeu
+[77/620] nC8O9EqWBPY PICOLÉ DE LIMÃO - INTELIGENTE            ok  filho_filha        protagonista_perdeu
+[78/620] Hb5n_0GoAa8 PICOLÉ DE LIMÃO - GURI                   ok  outro              acordo
+[79/620] Mdw8srIGMg0 PICOLÉ DE LIMÃO - JOGO DE QUARTO         ok  amiga_amigo        protagonista_perdeu
+[80/620] TPQvJymZIgk PICOLÉ DE LIMÃO - PULSEIRINHA            ok  amiga_amigo        protagonista_venceu
+[81/620] PS_X4kUGBRU PICOLÉ DE LIMÃO - INGRATO                ok  filho_filha        ambos_perderam
+[82/620] nQDqjZRk1-Y PICOLÉ DE LIMÃO - MAÇANETA               ok  vizinho            protagonista_venceu
+[83/620] BHgWwpWRHvc PICOLÉ DE LIMÃO - PENTEADEIRA            ok  amiga_amigo        protagonista_venceu
+[84/620] pplKdQz-8Ak PICOLÉ DE LIMÃO - PACO                   ok  pai                protagonista_perdeu
+[85/620] zPKKH6z7ojI INFLUENCER - PICOLÉ DE LIMÃO             ok  ex                 protagonista_perdeu
+[86/620] eIHbsNC0stY VESTIDO COLORIDO - PICOLÉ LIMÃO          ok  sogra              protagonista_venceu
+[87/620] O2wgmJ3klpo CREPIROCA - PICOLÉ DE LIMÃO              ok  marido             protagonista_venceu
+[88/620] 8OcgCSZ2bOo VIÚVO - PICOLÉ DE LIMÃO                  ok  nenhum             protagonista_perdeu
+[89/620] 6QMOdbtZK5s MAURINHO - PICOLÉ DE LIMÃO               ok  marido             protagonista_venceu
+[90/620] 9PRILOwLm_g BABÁ - PICOLÉ DE LIMÃO                   ok  marido             protagonista_venceu
+[91/620] yqkmU7_vNpk CERVEJINHA - PICOLÉ DE LIMÃO             ok  marido             em_aberto
+[92/620] 4RWps9Uq4gc PONEIRELA - PICOLÉ DE LIMÃO              ok  pai                protagonista_venceu
+[93/620] umt3RVz5g6c MÁGOA - PICOLÉ DE LIMÃO                  ok  filho_filha        ambos_perderam
+[94/620] 0LxOnicW-aw FILHOS - PICOLÉ DE LIMÃO                 ok  marido             protagonista_perdeu
+[95/620] O7eIIhBTBYk CÂMERAS - PICOLÉ DE LIMÃO                ok  mae                protagonista_perdeu
+[96/620] 8uK0S8Pj7mU TIARA - PICOLÉ DE LIMÃO                  ok  noivo_noiva        em_aberto
+[97/620] wOSVHJvjNVU RELIGIOSOS - PICOLÉ DE LIMÃO             ok  outro              protagonista_perdeu
+[98/620] rv3ZaHToLe4 SEVERO - PICOLÉ DE LIMÃO                 ok  filho_filha        acordo
+[99/620] uRYPtu6alFQ MENTIRAS - PICOLÉ DE LIMÃO               ok  filho_filha        em_aberto
+[100/620] PcV8Ccb8LVg NATY - PICOLÉ DE LIMÃO                   ok  marido             protagonista_venceu
+[101/620] ANoZ_F0WY9M JAQUETINHA - PICOLÉ DE LIMÃO             ok  namorado           em_aberto
+[102/620] gjZuBeM_OrY FOTOGÊNICA - PICOLÉ DE LIMÃO             ok  namorado           protagonista_venceu
+[103/620] SybwFnSWhUA PELADONA - PICOLÉ DE LIMÃO               ok  vizinho            em_aberto
+[104/620] qqpXVzHp3DQ MOTINHA - PICOLÉ DE LIMÃO                ok  outro              protagonista_perdeu
+[105/620] aEs1seqO_Gk LIMPEZA - PICOLÉ DE LIMÃO                ok  namorado           em_aberto
+[106/620] EV6vYRptS9M STEPHANIE - PICOLÉ DE LIMÃO              ok  ex                 em_aberto
+[107/620] HqdEf-NkdO4 PICOLÉ DE LIMÃO - TURMONA                ok  amiga_amigo        protagonista_venceu
+[108/620] O0RXTfR-B5c PICOLÉ DE LIMÃO - SEBOSO                 ok  marido             protagonista_venceu
+[109/620] cxu2IxVpWjM PICOLÉ DE LIMÃO - PERDOADAS              ok  irmao_irma         protagonista_perdeu
+[110/620] bkH2Gh8WMGw PICOLÉ DE LIMÃO - SUPERPROTEÇÃO          ok  irmao_irma         protagonista_perdeu
+[111/620] NU5xBT6pOyI PICOLÉ DE LIMÃO - BÔNUS                  ok  colega_trabalho    protagonista_perdeu
+[112/620] hpuG9UKAqcw PICOLÉ DE LIMÃO - DIVERTIDÃO             ok  marido             em_aberto
+[113/620] VI46y3EYd0M PICOLÉ DE LIMÃO - POMPOSO                ok  namorado           protagonista_perdeu
+[114/620] DiSePuiaQo4 PICOLÉ DE LIMÃO - FOFUCHA                ok  chefe              protagonista_venceu
+[115/620] BFAQMpgIRc4 PICOLÉ DE LIMÃO - SHEILINHA              ok  outro              em_aberto
+[116/620] 8BJTQPzu5XY PICOLÉ DE LIMÃO - CAPRI                  ok  namorado           protagonista_venceu
+[117/620] DPikQjB0pzg PICOLÉ DE LIMÃO - PADRINHOS              ok  amiga_amigo        em_aberto
+[118/620] 8ZQzn1Gyb0w PICOLÉ DE LIMÃO - ALARMISTA              ok  marido             em_aberto
+[119/620] CNUzHv32cMg PICOLÉ DE LIMÃO - CULPADA?               ok  ex                 em_aberto
+[120/620] vxGsOD6Ff9o PICOLÉ DE LIMÃO - DESISTO                ok  outro_parente      protagonista_venceu
+[121/620] mhce3msqbos PICOLÉ DE LIMÃO - DEDO DELE              ok  marido             em_aberto
+[122/620] dVrhhfDTw_Q PISCININHA - PICOLÉ DE LIMÃO             ok  outro_parente      protagonista_venceu
+[123/620] hINQugbOs_I PICOLÉ DE LIMÃO - ATRAPALHADO            ok  namorado           em_aberto
+[124/620] jit-phVF7Xo PICOLÉ DE LIMÃO - GRAVETO                ok  colega_trabalho    protagonista_venceu
+[125/620] 5cFMoK011bU PICOLÉ DE LIMÃO - SOGRETA                ok  sogra              protagonista_venceu
+[126/620] c2Fc-csTgHU PICOLÉ DE LIMÃO - SOBRINHOS              ok  outro_parente      protagonista_perdeu
+[127/620] RkU_FVFuWJc PICOLÉ DE LIMÃO - NOME                   ok  marido             protagonista_perdeu
+[128/620] RdWk6GKY6JA PICOLÉ DE LIMÃO - MARQUINHOS             ok  filho_filha        em_aberto
+[129/620] LbRaDXeC1Gw PICOLÉ DE LIMÃO - BANDA                  ok  esposa             em_aberto
+[130/620] 8Z4p2RlbmkE PICOLÉ DE LIMÃO - PÔNEI LANCHES          ok  outro              protagonista_venceu
+[131/620] 1NPJ9F_l4PE PICOLÉ DE LIMÃO - FRIACA                 ok  nenhum             ambos_perderam
+[132/620] gaMMv7H2FGI PICOLÉ DE LIMÃO - CARTÃO ADICIONAL       ok  sogra              protagonista_venceu
+[133/620] XklX990Pr4g PICOLÉ DE LIMÃO - TINTA                  ok  amiga_amigo        ambos_perderam
+[134/620] 1jAkpu8xXdA PICOLÉ DE LIMÃO - TESTAMENTO             ok  irmao_irma         em_aberto
+[135/620] andvU2wrKrU PICOLÉ DE LIMÃO - X9                     ok  outro              protagonista_venceu
+[136/620] 6yxXRbo-oHc PICOLÉ DE LIMÃO - REDES SOCIAIS          ok  marido             em_aberto
+[137/620] 2fVhlVPM9_g PICOLÉ DE LIMÃO - BICICLETINHA           ok  sogro              protagonista_venceu
+[138/620] PbLiU4d64cw PICOLÉ DE LIMÃO - RESPONSÁVEL            ok  mae                em_aberto
+[139/620] 8Vwd8tQxVzM PICOLÉ DE LIMÃO - ADESÃO                 ok  pai                em_aberto
+[140/620] Qbb4eDE4sSI PICOLÉ DE LIMÃO - SAFADO                 ok  marido             ambos_perderam
+[141/620] exBKwfzqswc PICOLÉ DE LIMÃO - BRITNEY                ok  marido             acordo
+[142/620] sL5X5RLEnfE PICOLÉ DE LIMÃO - TEMPO?                 ok  nenhum             em_aberto
+[143/620] _DRK0sqOeUk PICOLÉ DE LIMÃO - JOANINHA               ok  namorada           protagonista_venceu
+[144/620] i557Beeq0rQ PICOLÉ DE LIMÃO - AMIGÃO                 ok  amiga_amigo        protagonista_perdeu
+[145/620] 7XIVnRbeUbw PICOLÉ DE LIMÃO - RIVAIS                 ok  marido             protagonista_venceu
+[146/620] 1tvHXD38k4o PICOLÉ DE LIMÃO - SEM PERDÃO             ok  pai                protagonista_venceu
+[147/620] y-dk_k8r-hM PICOLÉ DE LIMÃO - INVEJINHA              ok  marido             protagonista_venceu
+[148/620] fXjChc_iaeg PICOLÉ DE LIMÃO - PRESENTÃO              ok  outro              em_aberto
+[149/620] qhA37DIsmnM NOJO - PICOLÉ DE LIMÃO                   ok  marido             em_aberto
+[150/620] KPbGgp9JtJk PONEIDÁRIOS - PICOLÉ DE LIMÃO            ok  marido             protagonista_venceu
+[151/620] vtE9wf15zTo ABENÇOADO - PICOLÉ DE LIMÃO              ok  marido             protagonista_venceu
+[152/620] mT2VpWt9ZIY TALIANE - PICOLÉ DE LIMÃO                ok  desconhecido       protagonista_venceu
+[153/620] q1OAYv0uvak TRADER - PICOLÉ DE LIMÃO                 ok  outro_parente      em_aberto
+[154/620] 9Z-nRrLm3oA JEITINHO - PICOLÉ DE LIMÃO               ok  sogra              protagonista_venceu
+[155/620] i77UgnykqZk O PICOLÉ DE LIMÃO VAI VIRAR SÉRIE? #deia ok  nenhum             em_aberto
+[156/620] Qn5gXKfPC5Y NA IGREJA - PICOLÉ DE LIMÃO              ok  outro              ambos_perderam
+[157/620] 7JQ4O3tFK2o LEI - PICOLÉ DE LIMÃO                    ok  ex                 protagonista_venceu
+[158/620] MyGXzM1k0_E PÔNEI PRETO - PICOLÉ DE LIMÃO            ok  nenhum             protagonista_venceu
+[159/620] TByCGWOqKaw PLANOS - PICOLÉ DE LIMÃO                 ok  nenhum             protagonista_perdeu
+[160/620] YDBRkkGVhww SURTO - PICOLÉ DE LIMÃO                  ok  irmao_irma         protagonista_venceu
+[161/620] VBAbm1_SoJk ESCOLHIDA - PICOLÉ DE LIMÃO              ok  irmao_irma         protagonista_perdeu
+[162/620] ASkVKv9lDqE ALERTA - PICOLÉ DE LIMÃO                 ok  amiga_amigo        protagonista_venceu
+[163/620] eK-QtJ0Wr5I ALTA - PICOLÉ DE LIMÃO                   ok  namorado           em_aberto
+[164/620] ZGN34OmlwJI DESGRAÇADO - PICOLÉ DE LIMÃO             ok  ex                 em_aberto
+[165/620] 43bQa8Rk36k ANULAÇÃO - PICOLÉ DE LIMÃO               ok  marido             em_aberto
+[166/620] E-dTz0sK8Go MOSCAS - PICOLÉ DE LIMÃO                 ok  sogra              em_aberto
+[167/620] H3_EyIET0XE COLCHA DE RETALHOS - PICOLÉ DE LIMÃO     ok  ex                 protagonista_venceu
+[168/620] B5Jb5p63yoE BEBEZUCO - PICOLÉ DE LIMÃO               ok  amiga_amigo        protagonista_venceu
+[169/620] 4fD_KDsGAdQ SURPRESA DE UVA - PICOLÉ DE LIMÃO        ok  nenhum             protagonista_perdeu
+[170/620] Wdqm4KB6fF4 BANJO - PICOLÉ DE LIMÃO                  ok  pai                em_aberto
+[171/620] G94rJRSV3QE MARÉ - PICOLÉ DE LIMÃO                   ok  desconhecido       protagonista_perdeu
+[172/620] rTYqn3MSryE ADMIRADOR SECRETO - PICOLÉ DE LIMÃO      ok  outro_parente      em_aberto
+[173/620] MPFrkMdspVo DANADO - PICOLÉ DE LIMÃO                 ok  namorada           em_aberto
+[174/620] VRcdyYF9dYM PIRRACENTO - PICOLÉ DE LIMÃO             ok  filho_filha        em_aberto
+[175/620] WDoIGrsvnH4 CONTRATO - PICOLÉ DE LIMÃO               ok  namorada           em_aberto
+[176/620] 4NvYsqN8kwc TENTATIVA - PICOLÉ DE LIMÃO              ok  namorado           em_aberto
+[177/620] 20sBexfBb0c CAIXA 2 - PICOLÉ DE LIMÃO                ok  chefe              protagonista_venceu
+[178/620] kmRWCHmXhio MEIA-IRMÃ - PICOLÉ DE LIMÃO              ok  outro_parente      em_aberto
+[179/620] pGQvVCeanC0 MERT - PICOLÉ DE LIMÃO                   ok  nenhum             ambos_perderam
+[180/620] 30mRxS-IO0U CONVERSADOR - PICOLÉ DE LIMÃO            ok  nenhum             acordo
+[181/620] -pdB-aRD2qU BELÍSSIMO - PICOLÉ DE LIMÃO              ok  nenhum             protagonista_perdeu
+[182/620] UwqZ6_EkoC4 BEIJÃO - PICOLÉ DE LIMÃO                 ok  nenhum             em_aberto
+[183/620] UfaTPVTAmB8 TOQUE - PICOLÉ DE LIMÃO                  ok  nenhum             em_aberto
+[184/620] iVYs910N7NI DINDOS - PICOLÉ DE LIMÃO                 ok  amiga_amigo        em_aberto
+[185/620] j1P-Aopuhxw CUIDADOS - PICOLÉ DE LIMÃO               ok  irmao_irma         em_aberto
+[186/620] G8CQqIdkAuI ÁLBUM - PICOLÉ DE LIMÃO                  ok  outro_parente      protagonista_venceu
+[187/620] d_BAkkgLQ1Y GRAVIDEZ DE RISCO - PICOLÉ DE LIMÃO      ok  irmao_irma         em_aberto
+[188/620] oA-cCNrblF8 VOCAÇÃO - PICOLÉ DE LIMÃO                ok  nenhum             em_aberto
+[189/620] flUIhSsrkdY CATARINA - PICOLÉ DE LIMÃO               ok  namorado           protagonista_venceu
+[190/620] g-QUr2_klaM INVISÍVEL - PICOLÉ DE LIMÃO              ok  mae                em_aberto
+[191/620] wBFCeUrD3fQ MÉNAGE - PICOLÉ DE LIMÃO                 ok  chefe              protagonista_venceu
+[192/620] jdLrbZOtl7U ALTA - PICOLÉ DE LIMÃO                   ok  namorado           em_aberto
+[193/620] lFhnmErZJ8o HÉTERA - PICOLÉ DE LIMÃO                 ok  esposa             em_aberto
+[194/620] s8prNNlYInY PUG - PICOLÉ DE LIMÃO                    ok  namorado           em_aberto
+[195/620] vUtiudE8_iU RENDA - PICOLÉ DE LIMÃO                  ok  marido             acordo
+[196/620] ItFTuR3AnDY KART - PICOLÉ DE LIMÃO                   ok  marido             em_aberto
+[197/620] j5JG6ytWgQ8 MOTOBOYS - PICOLÉ DE LIMÃO               ok  marido             protagonista_venceu
+[198/620] anNY9lqj1L8 BIG PÔNEI - PICOLÉ DE LIMÃO              ok  empresa_instituicao protagonista_perdeu
+[199/620] 2M7RNJpaXUI APROXIMAÇÃO - PICOLÉ DE LIMÃO            ok  nenhum             protagonista_perdeu
+[200/620] XrwXXdlSul0 NERVOSO - PICOLÉ DE LIMÃO                ok  noivo_noiva        em_aberto
+[201/620] j6nXD2Iw8L8 PROMOÇÃO - PICOLÉ DE LIMÃO               ok  marido             em_aberto
+[202/620] ayPJTy-kf9E SUSTENTADA - PICOLÉ DE LIMÃO             ok  mae                em_aberto
+[203/620] 6YgcHzxBbj0 CLÃ - PICOLÉ DE LIMÃO                    ok  marido             acordo
+[204/620] cvien_WK7jo CORAÇÃO - PICOLÉ DE LIMÃO                ok  irmao_irma         protagonista_perdeu
+[205/620] OV9DHorewRo CORNETA - PICOLÉ DE LIMÃO                ok  namorado           protagonista_venceu
+
+Cota da assinatura esgotada ou limite atingido: You've hit your 5-hour limit · resets 2:50pm (America/Sao_Paulo)
+Rode de novo mais tarde; o script continua de onde parou.
+[206/620] 1UMsUqye3es BEM FEITO - PICOLÉ DE LIMÃO              ok  ex                 protagonista_venceu
+
+206 ok, 0 com erro, 656 s
+CSV: C:\Users\typer\Documents\Senac\PI6\atributos\saida\atributos_llm.csv (851 episódios)
